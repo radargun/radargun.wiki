@@ -1,17 +1,12 @@
-== What is CBF? ==
-
-CBF is a framework that helps one comparing the performance of different clustering products(e.g. infinispan, ehcache, coherence), in different scenarios (benchmarks).
-
-
 == 1. Install ==
- Go [https://sourceforge.net/projects/cachebenchfwk/ here] and download the distribution. [[BR]]
- Then install it:  
+Go [https://sourceforge.net/projects/cachebenchfwk/ here] and download the distribution.
+ 
+Then install it:  
 
 {{{
 unzip CacheBenchFwk-1.0.0-GA.zip
 cd CacheBenchFwk-1.0.0-GA
 }}}
-
 
 == 2. now take a look at the configuration file conf/benchmark.xml ==
 
