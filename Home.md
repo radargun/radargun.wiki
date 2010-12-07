@@ -13,14 +13,17 @@ We use GitHub for source control.
 
 Please use [GitHub's IssueTracker](https://github.com/infinispan/radargun/issues).
 
-## Users Documentation
+## Documentation
+All documentation for the project is maintained on this wiki.
 
+### Users Documentation
 * [[Five Minute Tutorial]]
 * [[Using The Scripts]]
 * [[Coherence Plugin Setup]]
 * [[Distributed Benchmarks]]
 * [[Web Session Benchmark]]
 * [[Writing Custom Plugins]]
-* [[Developers Documentation]]
+
+### Developers Documentation
 * [[Design Doc]]
 * [[Build Binaries]]
