@@ -6,7 +6,7 @@ The *cachebenchfwk* is thought as a generic benchmarking mechanism in which both
 1. The first thing to do is to get the source code from GIT (a plugin can also be built based on binaries, but this is the simplest way to do it). In order to do that, refer to "Download source code" section from BuildBinaries wiki page. [[BR]]
 2. Add new product plugin dir. A new folder should be added under <CBF>/plugins directory. The used naming convention is <product-name><major-version>, e.g. infinispan4, jbosscache3 etc. All the plugin-related stuff will be added under this directory. *Important:_' this dir name will identify the product and will be used in configuration files. E.g.  in the following snippet from benchmark.xml, both '''coherence3''' and '_infinispan4* correspond to existing plugin directories <CBF>/plugins/coherence3 and <CBF>/plugins/infinispan4.
 	
-	#!xml
+```xml
 	<bench-config> 
 	     ...
 	    <products>
@@ -28,13 +28,13 @@ The *cachebenchfwk* is thought as a generic benchmarking mechanism in which both
 	   </reports>
 	    ...   
 	</bench-config>
-	
+```	
 	
 1. Add maven support. It's going to be [maven](http://maven.apache.org) that will do the building and assembly, so maven configuration files will be required. Add pom.xml in the root of the newly created module. Bellow is a snippet of the pom.xml from infinispan4 plugin, annotated with comments:
 
 
 	
-	#!xml
+```xml
 	<?xml version="1.0"?>
 	<project xmlns="http://maven.apache.org/POM/4.0.0"
 	         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -61,7 +61,7 @@ The *cachebenchfwk* is thought as a generic benchmarking mechanism in which both
 	      </dependency>
 	   </dependencies>
 	</project>
-	
+```	
 	
 1. Implement the [CacheWrapper](http://cachebenchfwk.git.sourceforge.net/git/gitweb.cgi?p=cachebenchfwk/cachebenchfwk;a=blob;f=framework/src/main/java/org/cachebench/CacheWrapper.java). This is an abstraction of a distributed cache, and the CBF is only aware of this abstraction. Follow the javadocs for more details of the API.Useful help might come from existing implementation as well. This newly added class should be placed under *<CBF>/plugins/<new-plugin>/src/main/java_' so that it will be seen by maven. As an example, if the plugin class is org.cachebench.ProductXyzWrapper, then the file location relative to CBF root is:  _<CBF>/plugins/<new-plugin>/src/main/java/org/cachebench/ProductXyzWrapper.java*[[BR]]
 1. Specify the plugin implementation. Following mandatory  (CBF won't use your plugin otherwise) file should be added under _<CBF>/plugins/<new-plugin>/src/main/resources/cacheprovider.properties_. This file should contain following entry(replace org.cachebench.ProductXyzWrapper with the appropriate class name):
@@ -78,7 +78,7 @@ After all the above steps are done, you'll have to re-build a distribution that 
 
 
 	
-	#!xml
+```xml
 	   <modules>
 	      <module>framework</module>
 	<!-- add the plugin bellow, as an module element-->
@@ -89,11 +89,9 @@ After all the above steps are done, you'll have to re-build a distribution that 
 	      <module>plugins/ehcache17</module>
 	      <module>plugins/terracotta3</module>
 	   </modules>
-	
-	
+```	
 
 After that follow the stept described in the _Compile and build distribution_ section of BuildBinaries.
-
 
 # Commit back
 If it is not for a proprietary clustering  solution, we request you to commit back the wrapper to the CBF, so that other people can use it for other benchmarks as well. Look [here](http://sourceforge.net/project/memberlist.php?group_id=134461) for becoming a contributor.
