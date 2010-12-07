@@ -3,12 +3,12 @@
 The *cachebenchfwk* is thought as a generic benchmarking mechanism in which both the benchmark (i.e. the data access pattern used) and the product that needs to be benchmarked are pluggable. This page describes the way in which new products (i.e. plugins, in CBF talk) can be added to the framework.  
 
 # Adding the directory structure
-1. The first thing to do is to get the source code from GIT (a plugin can also be built based on binaries, but this is the simplest way to do it). In order to do that, refer to "Download source code" section from BuildBinaries wiki page. [[BR]]
+1. The first thing to do is to get the source code from GIT (a plugin can also be built based on binaries, but this is the simplest way to do it). In order to do that, refer to "Download source code" section from [[Build Binaries]] wiki page.
 2. Add new product plugin dir. A new folder should be added under <CBF>/plugins directory. The used naming convention is <product-name><major-version>, e.g. infinispan4, jbosscache3 etc. All the plugin-related stuff will be added under this directory. *Important:_' this dir name will identify the product and will be used in configuration files. E.g.  in the following snippet from benchmark.xml, both '''coherence3''' and '_infinispan4* correspond to existing plugin directories <CBF>/plugins/coherence3 and <CBF>/plugins/infinispan4.
 	
-```xml
-    <bench-config> 
-	     ...
+``` xml
+   <bench-config> 
+	     <!-- ... -->
 	    <products>
 	      <coherence3>
 	         <config name="replicated"/>
@@ -26,7 +26,7 @@ The *cachebenchfwk* is thought as a generic benchmarking mechanism in which both
 	         <item product="coherence3" config="replicated"/>
 	      </report>
 	   </reports>
-	    ...   
+	     <!-- ... -->
 	</bench-config>
 ```	
 	
