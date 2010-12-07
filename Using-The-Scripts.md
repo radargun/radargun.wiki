@@ -7,8 +7,9 @@ RadarGun ships with a number of scripts to help you deploy the framework across 
   * Java, Maven and git installed and on the user's path on all of the nodes
 
 _Important_
-1. the scripts that start master/slaves must be run from the distribution directory (i.e. one level up from '''bin'''). This is because the resulting processes will look up classed from '''plugin''' directory, and they depend on the relative location of it.
-1. for all the scripts, when run "-h" argument will print a help message.
+
+1. the scripts that start master/slaves must be run from the distribution directory (i.e. one level up from ``bin``). This is because the resulting processes will look up classed from ``plugin`` directory, and they depend on the relative location of it.
+1. for all the scripts, when run ``-h`` argument will print a help message.
 
 ## slave.sh
 Designed to be run on each slave, to start up the local slave process. Slaves need to be aware of the IP[:port] of the master. Master must be running before starting a slave. 
