@@ -53,16 +53,16 @@ Master will open its sever socket at that address (host/port) and wait for conne
 ```
 
 In this section we define two two things:
-- on how many nodes the benchmark will run. In this example, the benchmark will run on 2 nodes (initSize), 3 then 4 nodes (maxSize). After each run, the cluster size is incremented with "increment", until the "maxSize" is reached.
-- The other important aspect defined here is the stages that defines the benchmark[[BR]]
-     1. DestroyWrapper - this will make sure that the cluster is shut down between runs, e.g. after the benchmark is run on 3 nodes, before starting the 4 nodes cluster make sure that the 3 nodes one is off.[[BR]]
-     2. StartCluster - this will start the cluster on an appropriate number of nodes (initSize <= nr. nodes <= maxSize).[[BR]]
-     3. ClusterValidation - verifies weather the cluster is formed. Each nodes does a put in the cluster on a unique key, and makes sure that it sees the values added by all other nodes. "partialReplication" set to true, will not wait for all elements to replicate, but acknowledge cluster formation when at least a key is seen.
-     4. Warmup. This will warmup the node by running "operationCount" writes and then "operationCount" reads on the node.
-     5. WebSessionBenchmark is the actual benchmark. Follow the link for an exact description of it.
-     6. CsvReportGeneration this will generate a csv file with the result of WebSessionBenchmark. This file corresponds to an (clusterSize, product) touple, will be further used by report generation. It corespondent to a point in the sample graphical report bellow.
-*Product configuration*
+* on how many nodes the benchmark will run. In this example, the benchmark will run on 2 nodes (initSize), 3 then 4 nodes (maxSize). After each run, the cluster size is incremented with "increment", until the "maxSize" is reached.
+* The other important aspect defined here is the stages that defines the benchmark
+  * DestroyWrapper - this will make sure that the cluster is shut down between runs, e.g. after the benchmark is run on 3 nodes, before starting the 4 nodes cluster make sure that the 3 nodes one is off.[[BR]]
+  * StartCluster - this will start the cluster on an appropriate number of nodes (initSize <= nr. nodes <= maxSize).[[BR]]
+  * ClusterValidation - verifies weather the cluster is formed. Each nodes does a put in the cluster on a unique key, and makes sure that it sees the values added by all other nodes. "partialReplication" set to true, will not wait for all elements to replicate, but acknowledge cluster formation when at least a key is seen.
+  * Warmup. This will warmup the node by running "operationCount" writes and then "operationCount" reads on the node.
+  * WebSessionBenchmark is the actual benchmark. Follow the link for an exact description of it.
+  * CsvReportGeneration this will generate a csv file with the result of WebSessionBenchmark. This file corresponds to an (clusterSize, product) touple, will be further used by report generation. It corespondent to a point in the sample graphical report bellow.
 
+### Product configuration
 	
 ```xml
 	<products>
