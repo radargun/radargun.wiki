@@ -34,22 +34,23 @@ Here is where you can find the complete example: CompleteConfigurationExample. T
 An important aspect is the fact that the configuration will only be defined on the master, and it basically defines the way in which the master coordinates the slaves.
 *Master configuration*
 	
-	#!xml
+```xml
 	<master bindAddress="${127.0.0.1:bind.address}" port="2103"/>
+```
 	
 Master will open its sever socket at that address (host/port) and wait for connections from slaves. "${127.0.0.1:bind.address}" syntax can be read: if there is a system property named "bind.address" the use that one; otherwise default to "127.0.0.1". This way of specifying values can be used for all XML attributes.[[BR]][[BR]]
 *Benchmark configuration*
 	
-	#!xml
-	   <benchmark initSize="2" maxSize="4" increment="1">
-	      <DestroyWrapper runOnAllSlaves="true"/>
-	      <StartCluster/>
-	      <ClusterValidation partialReplication="false"/>
-	      <Warmup operationCount="100000"/>
-	      <WebSessionBenchmark numberOfRequestsPerThread="50000" opsCountStatusLog="10000" numOfThreads="5"/>
-	      <CsvReportGeneration/>
-	   </benchmark>
-	
+```xml
+	<benchmark initSize="2" maxSize="4" increment="1">
+	  <DestroyWrapper runOnAllSlaves="true"/>
+	  <StartCluster/>
+	  <ClusterValidation partialReplication="false"/>
+	  <Warmup operationCount="100000"/>
+	  <WebSessionBenchmark numberOfRequestsPerThread="50000" opsCountStatusLog="10000" numOfThreads="5"/>
+	  <CsvReportGeneration/>
+	</benchmark>
+```	
 In this section we define two two things:
 - on how many nodes the benchmark will run. In this example, the benchmark will run on 2 nodes (initSize), 3 then 4 nodes (maxSize). After each run, the cluster size is incremented with "increment", until the "maxSize" is reached.
 - The other important aspect defined here is the stages that defines the benchmark[[BR]]
@@ -62,7 +63,7 @@ In this section we define two two things:
 *Product configuration*
 
 	
-	#!xml
+```xml
 	   <products>
 	      <infinispan4>
 	         <config name="repl-async.xml"/>
@@ -77,12 +78,13 @@ In this section we define two two things:
 	         <config name="mvcc/mvcc-repl-async.xml"/>
 	      </jbosscache3>
 	   </products>
+```
 	
 In this section we configure what products we want to benchmark, and which configuration for this products we want to benchmark.
 In this example we benchmark two products: infinispan4 and jbosscache3. For each product we benchmark different configurations, each defined by an "config" element. The benchmark as defined in the previous section will be run against every (product, config) combo: infinispan4 configured with "repl-async.xml" file will be run on a cluster of 2, then 3, then 4 nodes. Once this is finished, CBF will run the next infinispan4 configuration (repl-sync.xml) on 2,3 the 4 nodes. After all infinispan4 configurations are done, jbosscache3's "mvcc/mvcc-repl-sync.xml" will be used on 2-4 nodes cluster, etc. There's no restriction on the number of configured products or configurations. 
 *Report generation*
 	
-	#!xml
+```xml
 	   <reports>
 	      <report name="sync-repl">
 	         <item product="infinispan4" config="repl-sync.xml"/>
@@ -97,7 +99,7 @@ In this example we benchmark two products: infinispan4 and jbosscache3. For each
 	      </report>
 	      <report name="all_included" includeAll="true"/>
 	   </reports>
-	
+```	
 
 In this last section report generation is configured. For each "report" element and graphical report will be generated that will only contain the specified items. The sample report presented in the Context section (at the top of the page) correspond to the first report configuration, named "sync-repl". This way of organizing reports, allows one to compare similar configuration of products, e.g.  
 it doesn't really makes sense to compare performance of sync replication for infinispan4 with the one of a async replication of jbosscache3. If you want all the items to be placed on the same report, use "includeAll" attribute - see "all-included" report.
@@ -114,4 +116,4 @@ The sequence in which CBF should be started is the following:[[BR]]
 CBF comes with a number of scripts that help starting the master and the nodes. They are present in the distribution: [[BR]]
 - see BuildBinaries for obtaining a distribution and about its content [[BR]]
 - and UsingTheScripts for information on what each scripts does and how it should be launched [[BR]]
-[[BR]]
+
