@@ -6,7 +6,7 @@ The *cachebenchfwk* is thought as a generic benchmarking mechanism in which both
 1. The first thing to do is to get the source code from GIT (a plugin can also be built based on binaries, but this is the simplest way to do it). In order to do that, refer to "Download source code" section from [[Build Binaries]] wiki page.
 2. Add new product plugin dir. A new folder should be added under <CBF>/plugins directory. The used naming convention is <product-name><major-version>, e.g. infinispan4, jbosscache3 etc. All the plugin-related stuff will be added under this directory. *Important:_' this dir name will identify the product and will be used in configuration files. E.g.  in the following snippet from benchmark.xml, both '''coherence3''' and '_infinispan4* correspond to existing plugin directories <CBF>/plugins/coherence3 and <CBF>/plugins/infinispan4.
 	
-``` xml
+```xml
    <bench-config> 
 	     <!-- ... -->
 	    <products>
