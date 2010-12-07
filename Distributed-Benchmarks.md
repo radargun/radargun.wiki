@@ -16,14 +16,16 @@ Generally speaking, a benchmark on a distributed cache is performed as follows:[
 # Architecture
 
 In order to be able to benchmark distributed caches, CBF is using a client/server architecture, in which the server (*Master_') is coordinating multiple '_slave*s. Each slave runs as an independent process, that handles one of the nodes of the benchmarked cluster. [[BR]]
-The Master has the following responsibilities: [[BR]]
-- parse the configuration(see Configuration section bellow), and based on that give work to slaves[[BR]]
-- the unit of work the master gives to slaves is named *stage*. E.g. here are the stages that might constitute an benchmark run:
-            1. StartCluster - master broadcasts this stage to all slaves. Each slave will start an distributed cache node, and, after it it started acknowledge to the master. Once master has acknowledgment from all slaves it will move to the next stage.[[BR]]
-            2. ClusterValidation. Now that all the nodes are started, the master will ask all the slaves to verify that they are part of the cluster. Each slave verifies and acknowledge to the master. . Once master has acknowledgment from all slaves it will move to the next stage.[[BR]]
-            3. Warmup. When the slaves receive this stage, they will execute an set of read and write operations on each node of the cluster. The purpose of this is to to simulate a production environment by allowing the hot spot to kick in.
-            4. BenchmarkStage. this is the actual test that will be monitored for performance. [[BR]]
-- after broadcasting a stage to all slave, the master will block until all stages acknowledge the termination of it. Only after that the master will move to the next stage. If an error appears at any point (e.g. one of the nodes don't pass ClusterValidation stage) then the benchmark will be skipped.
+The Master has the following responsibilities:
+
+* parse the configuration(see Configuration section bellow), and based on that give work to slaves[[BR]]
+* the unit of work the master gives to slaves is named *stage*. E.g. here are the stages that might constitute an benchmark run:
+  * StartCluster - master broadcasts this stage to all slaves. Each slave will start an distributed cache node, and, after it it started acknowledge to the master. Once master has acknowledgment from all slaves it will move to the next stage.[[BR]]
+  * ClusterValidation. Now that all the nodes are started, the master will ask all the slaves to verify that they are part of the cluster. Each slave verifies and acknowledge to the master. . Once master has acknowledgment from all slaves it will move to the next stage.[[BR]]
+  * Warmup. When the slaves receive this stage, they will execute an set of read and write operations on each node of the cluster. The purpose of this is to to simulate a production environment by allowing the hot spot to kick in.
+  * BenchmarkStage. this is the actual test that will be monitored for performance. [[BR]]
+* after broadcasting a stage to all slave, the master will block until all stages acknowledge the termination of it. Only after that the master will move to the next stage. If an error appears at any point (e.g. one of the nodes don't pass ClusterValidation stage) then the benchmark will be skipped.
+
 
 For a complete reference of the architecture behind CBF please refer to the [Design document](https://sourceforge.net/apps/trac/cachebenchfwk/wiki/DesignDoc). 
 
@@ -53,6 +55,7 @@ Master will open its sever socket at that address (host/port) and wait for conne
 ```
 
 In this section we define two two things:
+
 * on how many nodes the benchmark will run. In this example, the benchmark will run on 2 nodes (initSize), 3 then 4 nodes (maxSize). After each run, the cluster size is incremented with "increment", until the "maxSize" is reached.
 * The other important aspect defined here is the stages that defines the benchmark
   * DestroyWrapper - this will make sure that the cluster is shut down between runs, e.g. after the benchmark is run on 3 nodes, before starting the 4 nodes cluster make sure that the 3 nodes one is off.[[BR]]
