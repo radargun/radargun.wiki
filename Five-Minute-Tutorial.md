@@ -6,7 +6,7 @@
 
 ## 2. Edit your configuration.
 This is in the ``conf/benchmark.xml`` config file.
-
+```xml
     <bench-config>
       <master bindAddress="${127.0.0.1:master.address}" port="${2103:master.port}"/>
       <benchmark initSize="2" maxSize="${4:slaves}" increment="1">
@@ -42,7 +42,7 @@ This is in the ``conf/benchmark.xml`` config file.
       <report name="All" includeAll="true"/>
    </reports>
     </bench-config>
-
+```
 
 Some notes about the configuration file:
 
@@ -105,7 +105,8 @@ When the benchmark is finished you should see something line this:
  All the reports are generated in the ``reports`` directory. We are interested in ``./reports/*.png`` files: they correspond to the reports defined in the xml configuration: 
 
     $ ls reports/*.png
-    reports/All_GET.png		reports/All_PUT.png		reports/Distributed_GET.png	reports/Distributed_PUT.png	    reports/Replicated_GET.png	reports/Replicated_PUT.png 
+      reports/All_GET.png		reports/All_PUT.png		reports/Distributed_GET.png	
+      reports/Distributed_PUT.png reports/Replicated_GET.png	reports/Replicated_PUT.png 
 
 A pair of files has been generated for each ``report`` element defined within the xml configuration. Below is Replicated_PUT.png as it was generated on my machine for this run.
 
