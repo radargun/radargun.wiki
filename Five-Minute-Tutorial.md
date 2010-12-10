@@ -1,8 +1,8 @@
 ## 1. Install
-[Download](https://github.com/radargun/radargun/archives/master) one of the archives first, and then install it as follows:
+[Download](https://github.com/radargun/radargun/archives/master) RadarGun-1.0.0-FINAL.zip and then install it as follows:
 
-    $ unzip radargun-1.0.0.zip
-    $ cd radargun-1.0.0
+    $ unzip RadarGun-1.0.0-FINAL.zip
+    $ cd RadarGun-1.0.0-FINAL
 
 ## 2. Edit your configuration.
 This is in the ``conf/benchmark.xml`` config file.
@@ -40,8 +40,8 @@ This is in the ``conf/benchmark.xml`` config file.
          <item product="infinispan4" config="dist-*"/>
       </report>
       <report name="All" includeAll="true"/>
-   </reports>
-    </bench-config>
+     </reports>
+ </bench-config>
 ```
 
 Some notes about the configuration file:
@@ -110,7 +110,7 @@ When the benchmark is finished you should see something line this:
 
 A pair of files has been generated for each ``report`` element defined within the xml configuration. Below is Replicated_PUT.png as it was generated on my machine for this run.
 
-[[http://master.dl.sourceforge.net/project/cachebenchfwk/WikiImages/Replicated_PUT_for_5minsstartup.png]]
+[[https://github.com/downloads/radargun/radargun/Replicated_PUT_for_5minsstartup.png]]
 
 The graphic contain a performance comparison between JBossCache and Infinispan, both configured for total replication. It shows performance PUT operation performance based on the number of nodes in the cluster.
 
