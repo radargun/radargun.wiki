@@ -11,7 +11,7 @@ We use GitHub for source control. You can get the source code [here](https://git
 
 ## Reporting Bugs
 
-Please use [GitHub's IssueTracker](https://github.com/infinispan/radargun/issues).
+Please use [GitHub's IssueTracker](https://github.com/radargun/radargun/issues).
 
 ## Documentation
 All documentation for the project is maintained on this wiki.
