@@ -7,7 +7,7 @@ We currently haven't made any formal releases.  You might also want to try our [
 
 ## Source Control
 
-We use GitHub for [source control](https://github.com/radargun/radargun).
+We use GitHub for source control. You can get sources [here](https://github.com/radargun/radargun).
 
 ## Reporting Bugs
 
