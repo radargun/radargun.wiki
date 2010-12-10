@@ -1,5 +1,5 @@
 ## 1. Install
-[Download](https://github.com/infinispan/radargun/archives/master) one of the archives first, and then install it as follows:
+[Download](https://github.com/radargun/radargun/archives/master) one of the archives first, and then install it as follows:
 
     $ unzip radargun-1.0.0.zip
     $ cd radargun-1.0.0
