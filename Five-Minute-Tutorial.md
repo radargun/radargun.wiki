@@ -114,7 +114,7 @@ A pair of files has been generated for each ``report`` element defined within th
 
 The graphic contain a performance comparison between JBossCache and Infinispan, both configured for total replication. It shows performance PUT operation performance based on the number of nodes in the cluster.
 
-*Note* this benchmark was run on laptop and on a small data set. A real-world benchmark would distribute the nodes on several machines over a network. Such a benchmark will be added/can be found on the [infinispan blog](http://infinispan.blogspot.com).
+*Note* this benchmark was run on laptop and on a small data set. A real-world benchmark would distribute the nodes on several machines over a network. Such a benchmark will be added/can be found on the [infinispan blog](http://infinispan.blogspot.com/search/label/benchmarks).
 
 ## 7. Where do we go from here
 For more details on how to configure and run the benchmarks go to [[Distributed Benchmarks]] and [[Web Session Benchmark]].
