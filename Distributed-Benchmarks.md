@@ -3,8 +3,11 @@
 
 One of the most important purposes of RadarGun is to support benchmarking of distributed caches/data grids.
 Generally speaking, a benchmark on a distributed cache is performed as follows:
+
 * a number of nodes is started, each living in it's own process. A node is instance of such a distributed cache. 
+
 * RadarGun waits until all these nodes see each other and form a cluster
+
 * once the cluster is formed, RadarGun will warm up the cluster: run a set of operations (read+write) against each node in the cluster. This is in order to allow the hotspot to kick in (reproduce production like environment)
 * after the warm up is finished the actual benchmark is executed. Same benchmark code will be executed against each node within the cluster. Each benchmark stress the node and records performance information, e.g. average write/read duration
 * optionally, same benchmark might be run again on greater number of nodes. This is useful for observing how performance is affected by the cluster size (i.e. how does the distributed cache scale)
@@ -14,7 +17,7 @@ Generally speaking, a benchmark on a distributed cache is performed as follows:
 
 # Architecture
 
-In order to be able to benchmark distributed caches, RadarGun is using a client/server architecture, in which the server (*Master_') is coordinating multiple '_slave*s. Each slave runs as an independent process, that handles one of the nodes of the benchmarked cluster. 
+In order to be able to benchmark distributed caches, RadarGun is using a client/server architecture, in which the server (*Master*) is coordinating multiple *slave*s. Each slave runs as an independent process, that handles one of the nodes of the benchmarked cluster. 
 The Master has the following responsibilities:
 
 * parse the configuration(see Configuration section bellow), and based on that give work to slaves
