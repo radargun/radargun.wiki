@@ -6,6 +6,7 @@ The *cachebenchfwk* is thought as a generic benchmarking mechanism in which both
 1. The first thing to do is to get the source code from GIT (a plugin can also be built based on binaries, but this is the simplest way to do it). In order to do that, refer to "Download source code" section from [[Build Binaries]] wiki page.
 2. Add new product plugin dir. A new folder should be added under <RadarGun>/plugins directory. The used naming convention is <product-name><major-version>, e.g. infinispan4, jbosscache3 etc. All the plugin-related stuff will be added under this directory. *Important:_' this dir name will identify the product and will be used in configuration files. E.g.  in the following snippet from benchmark.xml, both '''coherence3''' and '_infinispan4* correspond to existing plugin directories <RadarGun>/plugins/coherence3 and <RadarGun>/plugins/infinispan4.
 ```xml
+<!-- other stuff here-->
 <bench-config> 
 	    <products>
 	      <coherence3>
@@ -59,7 +60,6 @@ The *cachebenchfwk* is thought as a generic benchmarking mechanism in which both
 	   </dependencies>
 	</project>
 ```	
-	
 1. Implement the [CacheWrapper](http://cachebenchfwk.git.sourceforge.net/git/gitweb.cgi?p=cachebenchfwk/cachebenchfwk;a=blob;f=framework/src/main/java/org/cachebench/CacheWrapper.java). This is an abstraction of a distributed cache, and the RadarGun is only aware of this abstraction. Follow the javadocs for more details of the API.Useful help might come from existing implementation as well. This newly added class should be placed under *<RadarGun>/plugins/<new-plugin>/src/main/java_' so that it will be seen by maven. As an example, if the plugin class is org.cachebench.ProductXyzWrapper, then the file location relative to RadarGun root is:  _<RadarGun>/plugins/<new-plugin>/src/main/java/org/cachebench/ProductXyzWrapper.java*
 1. Specify the plugin implementation. Following mandatory  (RadarGun won't use your plugin otherwise) file should be added under _<RadarGun>/plugins/<new-plugin>/src/main/resources/cacheprovider.properties_. This file should contain following entry(replace org.cachebench.ProductXyzWrapper with the appropriate class name):
 
