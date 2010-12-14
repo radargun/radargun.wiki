@@ -11,11 +11,11 @@
 	
  
 
-# Building the Cache Benchmark Framework with the Coherence plugin
+# Building the Radargun distribution with the Coherence plugin
 This is all encapsulated in a Maven profile titled `coherence`.  Note that this profile is disabled by default.  To enable it, use Maven's `-P` switch.  For example, the following command will build the entire framework and all plugins, _including_ the Coherence plugin.
 
 	
 	$ mvn clean install -Pcoherence 
 	
 
-Verify installation: make sure that the *target/distribution/CacheBenchFwk-X.Y.Z/plugins_' contains a dir named '_coherence3*
+Verify installation: make sure that the *target/distribution/RadarGun-X.Y.Z/plugins_' contains a dir named '_coherence3*
