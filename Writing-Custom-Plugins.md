@@ -7,7 +7,6 @@ The *cachebenchfwk* is thought as a generic benchmarking mechanism in which both
 2. Add new product plugin dir. A new folder should be added under <RadarGun>/plugins directory. The used naming convention is <product-name><major-version>, e.g. infinispan4, jbosscache3 etc. All the plugin-related stuff will be added under this directory. *Important:_' this dir name will identify the product and will be used in configuration files. E.g.  in the following snippet from benchmark.xml, both '''coherence3''' and '_infinispan4* correspond to existing plugin directories <RadarGun>/plugins/coherence3 and <RadarGun>/plugins/infinispan4.
 ```xml
 <bench-config> 
-	     <!-- ... -->
 	    <products>
 	      <coherence3>
 	         <config name="replicated"/>
@@ -25,9 +24,8 @@ The *cachebenchfwk* is thought as a generic benchmarking mechanism in which both
 	         <item product="coherence3" config="replicated"/>
 	      </report>
 	   </reports>
-	     <!-- ... -->
 </bench-config>
-```	
+```
 	
 1. Add maven support. It's going to be [maven](http://maven.apache.org) that will do the building and assembly, so maven configuration files will be required. Add pom.xml in the root of the newly created module. Bellow is a snippet of the pom.xml from infinispan4 plugin, annotated with comments:
 
