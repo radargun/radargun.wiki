@@ -89,7 +89,7 @@ In this section we define two two things:
 	
 In this section we configure what products we want to benchmark, and which configuration for this products we want to benchmark.
 In this example we benchmark two products: infinispan4 and jbosscache3. For each product we benchmark different configurations, each defined by an "config" element. The benchmark as defined in the previous section will be run against every (product, config) combo: infinispan4 configured with "repl-async.xml" file will be run on a cluster of 2, then 3, then 4 nodes. Once this is finished, RadarGun will run the next infinispan4 configuration (repl-sync.xml) on 2,3 the 4 nodes. After all infinispan4 configurations are done, jbosscache3's "mvcc/mvcc-repl-sync.xml" will be used on 2-4 nodes cluster, etc. There's no restriction on the number of configured products or configurations. 
-*Report generation*
+#Report generation
 	
 ```xml
 	<reports>
