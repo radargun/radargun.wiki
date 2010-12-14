@@ -26,7 +26,7 @@ The *cachebenchfwk* is thought as a generic benchmarking mechanism in which both
 	      </report>
 	   </reports>
 	     <!-- ... -->
-	</bench-config>
+</bench-config>
 ```	
 	
 1. Add maven support. It's going to be [maven](http://maven.apache.org) that will do the building and assembly, so maven configuration files will be required. Add pom.xml in the root of the newly created module. Bellow is a snippet of the pom.xml from infinispan4 plugin, annotated with comments:
