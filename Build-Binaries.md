@@ -1,9 +1,9 @@
 # Prerequisites
         
 Following tools are required for building the binaries:
-- [git](http://git-scm.com) >= 1.6.5, needed for obtaining the source code
-- [JDK](http://java.sun.com/javase/downloads/index.jsp) >= 1.5 for compiling and running the benchmark 
-- [maven](http://maven.apache.org) >= 2.1 needed for downloading dependencies and the build process
+* [git](http://git-scm.com) >= 1.6.5, needed for obtaining the source code
+* [JDK](http://java.sun.com/javase/downloads/index.jsp) >= 1.5 for compiling and running the benchmark 
+* [maven](http://maven.apache.org) >= 2.1 needed for downloading dependencies and the build process
 
 
 # Download source code
@@ -11,16 +11,16 @@ Following tools are required for building the binaries:
 Once the supporting software installed (see prerequisites) follow these steps:
 Move to a directory where you will build the binaries and run:
 	
-	git clone git://cachebenchfwk.git.sourceforge.net/gitroot/cachebenchfwk/cachebenchfwk
+	git clone git://github.com/radargun/radargun.git
 	
 Alternatively, if you have write access to the central git repository, use:
 
 
 	
-	git clone ssh://mircea_markus@cachebenchfwk.git.sourceforge.net/gitroot/cachebenchfwk/cachebenchfwk
+	git clone git@github.com:radargun/radargun.git
 	
  
-This create an “cachebenchfwk” directory in the same directory where the command was issued. This directory contains CBF's sources.
+This create an “radargun” directory in the same directory where the command was issued. This directory contains CBF's sources.
 
 
 # Compile and build distribution
