@@ -10,8 +10,7 @@ Generally speaking, a benchmark on a distributed cache is performed as follows:
 - optionally, same benchmark might be run again on greater number of nodes. This is useful for observing how performance is affected by the cluster size (i.e. how does the distributed cache scale)
 - optionally, same benchmark might be run on a different cache product
 - at the end, a report is generated comparing the performance of different products, on different cluster sizes. Bellow is an example of such a generated report, comparing write performance between [Infinispan](http://www.jboss.org/infinispan) and [JBossCache](http://www.jboss.org/jbosscache/)
-[[Image(https://github.com/downloads/radargun/radargun/Replicated_PUT_for_5minsstartup.png )]] 
-
+![Replicated put](https://github.com/downloads/radargun/radargun/Replicated_PUT_for_5minsstartup.png)
 
 # Architecture
 
