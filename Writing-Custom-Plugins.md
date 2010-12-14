@@ -38,7 +38,7 @@ The *RadarGun* is thought as a generic benchmarking mechanism in which both the 
 
    <!-- this element is mandatory, it links this new module to the framework -->
    <parent>
-      <groupId>org.cachebench</groupId>
+      <groupId>org.radargun</groupId>
       <artifactId>cache-benchmark-plugin-parent</artifactId>
       <version>1.0.0-SNAPSHOT</version>
       <relativePath>../pom.xml</relativePath>
@@ -61,4 +61,4 @@ The *RadarGun* is thought as a generic benchmarking mechanism in which both the 
 After that follow the stept described in the _Compile and build distribution_ section of [[Build-Binaries]].
 
 # Commit back
-If it is not for a proprietary clustering  solution, we request you to commit back the wrapper to the RadarGun, so that other people can use it for other benchmarks as well. Look [here](http://sourceforge.net/project/memberlist.php?group_id=134461) for becoming a contributor.
+If it is not for a proprietary clustering  solution, we request you to commit back the wrapper to the RadarGun, so that other people can use it for other benchmarks as well.
