@@ -21,7 +21,7 @@ Alternatively, if you have write access to the central git repository, use:
 	git clone git@github.com:radargun/radargun.git
 	
  
-This create an “radargun” directory in the same directory where the command was issued. This directory contains CBF's sources.
+This create an “radargun” directory in the same directory where the command was issued. This directory contains RadarGun's sources.
 
 
 # Compile and build distribution
