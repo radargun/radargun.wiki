@@ -35,13 +35,13 @@ This is in the ``conf/benchmark.xml`` config file.
        <report name="Replicated">
          <item product="infinispan4" config="repl-sync.xml"/>
          <item product="jbosscache3" config="*"/>
-      </report>
-      <report name="Distributed">
+       </report>
+       <report name="Distributed">
          <item product="infinispan4" config="dist-*"/>
-      </report>
-      <report name="All" includeAll="true"/>
+       </report>
+       <report name="All" includeAll="true"/>
      </reports>
- </bench-config>
+    </bench-config>
 ```
 
 Some notes about the configuration file:
