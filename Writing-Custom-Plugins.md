@@ -58,7 +58,7 @@ The *RadarGun* is thought as a generic benchmarking mechanism in which both the 
 </project>
 ```
 
-After that follow the stept described in the _Compile and build distribution_ section of [[BuildBinaries]].
+After that follow the stept described in the _Compile and build distribution_ section of [[Build-Binaries]].
 
 # Commit back
 If it is not for a proprietary clustering  solution, we request you to commit back the wrapper to the RadarGun, so that other people can use it for other benchmarks as well. Look [here](http://sourceforge.net/project/memberlist.php?group_id=134461) for becoming a contributor.
