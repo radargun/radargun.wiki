@@ -53,6 +53,6 @@ The distribution has the following structure:
 	   |-----conf
 	   |-----lib
 	
-* *bin* directory contains scripts for lunching the master, the slaves and some other utility scripts.For details on how to run a distributed benchmark see DistributedBenchmarks and UsingTheScripts
+* *bin* directory contains scripts for lunching the master, the slaves and some other utility scripts.For details on how to run a distributed benchmark see [[Distributed-Benchmarks]] and [[Using-The-Scripts]]
 * *conf* contains configuration files for running distributed benchmarks (benchmark.xml), local benchmarks (local-benchmark.xml) and the log4j cofiguration file
 * *plugins* contains a directory for each (product,version) combo that can be bench marked
