@@ -1,21 +1,21 @@
 # Context
 
 
-One of the most important purposes of CBF is to support benchmarking of distributed caches/data grids.
+One of the most important purposes of RadarGun is to support benchmarking of distributed caches/data grids.
 Generally speaking, a benchmark on a distributed cache is performed as follows:
 - a number of nodes is started, each living in it's own process. A node is instance of such a distributed cache. 
-- CBF waits until all these nodes see each other and form a cluster
-- once the cluster is formed, CBF will warm up the cluster: run a set of operations (read+write) against each node in the cluster. This is in order to allow the hotspot to kick in (reproduce production like environment)
+- RadarGun waits until all these nodes see each other and form a cluster
+- once the cluster is formed, RadarGun will warm up the cluster: run a set of operations (read+write) against each node in the cluster. This is in order to allow the hotspot to kick in (reproduce production like environment)
 - after the warm up is finished the actual benchmark is executed. Same benchmark code will be executed against each node within the cluster. Each benchmark stress the node and records performance information, e.g. average write/read duration
 - optionally, same benchmark might be run again on greater number of nodes. This is useful for observing how performance is affected by the cluster size (i.e. how does the distributed cache scale)
 - optionally, same benchmark might be run on a different cache product
 - at the end, a report is generated comparing the performance of different products, on different cluster sizes. Bellow is an example of such a generated report, comparing write performance between [Infinispan](http://www.jboss.org/infinispan) and [JBossCache](http://www.jboss.org/jbosscache/)
-[[Image(http://ncu.dl.sourceforge.net/project/cachebenchfwk/WikiImages/sync-repl_PUT.png )]] 
+[[Image(https://github.com/downloads/radargun/radargun/Replicated_PUT_for_5minsstartup.png )]] 
 
 
 # Architecture
 
-In order to be able to benchmark distributed caches, CBF is using a client/server architecture, in which the server (*Master_') is coordinating multiple '_slave*s. Each slave runs as an independent process, that handles one of the nodes of the benchmarked cluster. 
+In order to be able to benchmark distributed caches, RadarGun is using a client/server architecture, in which the server (*Master_') is coordinating multiple '_slave*s. Each slave runs as an independent process, that handles one of the nodes of the benchmarked cluster. 
 The Master has the following responsibilities:
 
 * parse the configuration(see Configuration section bellow), and based on that give work to slaves
@@ -27,7 +27,7 @@ The Master has the following responsibilities:
 * after broadcasting a stage to all slave, the master will block until all stages acknowledge the termination of it. Only after that the master will move to the next stage. If an error appears at any point (e.g. one of the nodes don't pass ClusterValidation stage) then the benchmark will be skipped.
 
 
-For a complete reference of the architecture behind CBF please refer to the [Design document](https://sourceforge.net/apps/trac/cachebenchfwk/wiki/DesignDoc). 
+For a complete reference of the architecture behind RadarGun please refer to the [Design document](https://github.com/radargun/radargun/wiki/Design-Doc). 
 
 
 
@@ -86,7 +86,7 @@ In this section we define two two things:
 
 	
 In this section we configure what products we want to benchmark, and which configuration for this products we want to benchmark.
-In this example we benchmark two products: infinispan4 and jbosscache3. For each product we benchmark different configurations, each defined by an "config" element. The benchmark as defined in the previous section will be run against every (product, config) combo: infinispan4 configured with "repl-async.xml" file will be run on a cluster of 2, then 3, then 4 nodes. Once this is finished, CBF will run the next infinispan4 configuration (repl-sync.xml) on 2,3 the 4 nodes. After all infinispan4 configurations are done, jbosscache3's "mvcc/mvcc-repl-sync.xml" will be used on 2-4 nodes cluster, etc. There's no restriction on the number of configured products or configurations. 
+In this example we benchmark two products: infinispan4 and jbosscache3. For each product we benchmark different configurations, each defined by an "config" element. The benchmark as defined in the previous section will be run against every (product, config) combo: infinispan4 configured with "repl-async.xml" file will be run on a cluster of 2, then 3, then 4 nodes. Once this is finished, RadarGun will run the next infinispan4 configuration (repl-sync.xml) on 2,3 the 4 nodes. After all infinispan4 configurations are done, jbosscache3's "mvcc/mvcc-repl-sync.xml" will be used on 2-4 nodes cluster, etc. There's no restriction on the number of configured products or configurations. 
 *Report generation*
 	
 ```xml
@@ -111,7 +111,7 @@ In this last section report generation is configured. For each "report" element 
 it doesn't really makes sense to compare performance of sync replication for infinispan4 with the one of a async replication of jbosscache3. If you want all the items to be placed on the same report, use "includeAll" attribute - see "all-included" report.
 
 # Running the benchmark
-The sequence in which CBF should be started is the following:
+The sequence in which RadarGun should be started is the following:
 - start the master. Once started, the master will block until all the slaves connected to it. The number of slaves expected to connect is equal to *maxSize_' attribute, from '_benchmark* element
 - start *maxSize*(see bellow) slaves
 - after all the slaves are started and connected to the master, the benchmark will start as described in the *Architecture* section
@@ -119,7 +119,7 @@ The sequence in which CBF should be started is the following:
 - if one of the slave process fails unexpectedly, then master will shutdown itself and all slaves
 - if the master is killed, all slaves shut down. This might take a while, depending on the length of the task the slave was executing at the time
 
-CBF comes with a number of scripts that help starting the master and the nodes. They are present in the distribution: 
+RadarGun comes with a number of scripts that help starting the master and the nodes. They are present in the distribution: 
 - see BuildBinaries for obtaining a distribution and about its content 
 - and UsingTheScripts for information on what each scripts does and how it should be launched 
 
