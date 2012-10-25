@@ -1,5 +1,5 @@
 # Installing Coherence in your local Maven repository
-1. You need to compile from scratch in order to enable coherence support. Follow the steps from BuildBinaries first.
+1. You need to compile from scratch in order to enable coherence support. Follow the steps from [[BuildBinaries]] first.
 2. Go to [Coherence Download](http://www.oracle.com/technology/software/products/ias/htdocs/coherence.html) and download Coherence locally. You'll have to accept the OTN license agreement first.
 3. Before the download starts, you'll be asked for your oracle account. If you don't have one follow the `sign-up` link and create one.
 4. Unzip the archive and install Coherence in your local Maven repository:
@@ -18,4 +18,5 @@ This is all encapsulated in a Maven profile titled `coherence`.  Note that this 
 	$ mvn clean install -Pcoherence 
 	
 
-Verify installation: make sure that the *target/distribution/RadarGun-X.Y.Z/plugins_' contains a dir named '_coherence3*
+###Verify installation
+Ensure that `target/distribution/RadarGun-X.Y.Z/plugins` contains a directory named `coherence3`
