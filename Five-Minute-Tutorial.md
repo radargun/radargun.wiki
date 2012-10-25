@@ -1,48 +1,17 @@
-## 1. Install
-[Download](https://github.com/radargun/radargun/archives/master) RadarGun-1.0.0-FINAL.zip and then install it as follows:
+## 0. What is Radar Gun?
+Radargun is a framework that allows you to compare the performance of different clustering products (e.g. Infinispan, EHCache, Coherence), in different scenarios (benchmarks). It is primarily intended to stress multiple nodes of a datagrid using a homogeneous data access pattern (in other words, the framework executes the same code to access data on every node at the same time). A sequence of steps (which RadarGun calls stages) are being executed at the same time on all the nodes of the datagrid. The diagram below depicts such a benchmark:
 
-    $ unzip RadarGun-1.0.0-FINAL.zip
-    $ cd RadarGun-1.0.0-FINAL
+![Diagram](http://sourceforge.net/apps/trac/radargun/raw-attachment/wiki/FiveMinutesTutorial/benchmark_steps.png)
+
+## 1. Install
+There are no downloadable binaries at this stage.  Build RadarGun by checking out sources from git, or downloading the sources as a zip file from [here](https://github.com/radargun/radargun/zipball/master).  Then unzip and build, using:
+
+    $ unzip radargun-*.zip
+    $ cd radargun
+    $ mvn clean install -DskipTests
 
 ## 2. Edit your configuration.
-This is in the ``conf/benchmark.xml`` config file.
-```xml
-    <bench-config>
-      <master bindAddress="${127.0.0.1:master.address}" port="${2103:master.port}"/>
-      <benchmark initSize="2" maxSize="${4:slaves}" increment="1">
-        <DestroyWrapper runOnAllSlaves="true"/>
-        <StartCluster staggerSlaveStartup="true" delayAfterFirstSlaveStarts="5000" delayBetweenStartingSlaves = "500"/>
-        <ClusterValidation partialReplication="false"/>
-        <Warmup operationCount="1000"/>
-        <!--
-            This will average to 10000 requests per thread, although a work-stealing pattern is used so some threads may
-            do more work than others.
-          -->
-        <WebSessionBenchmark numberOfRequests="2500" opsCountStatusLog="500" numOfThreads="2"/>
-        <CsvReportGeneration/>
-     </benchmark>
-     <products>
-        <jbosscache3>
-          <config name="mvcc/mvcc-repl-sync.xml"/>
-        </jbosscache3>
-        <infinispan4>
-          <config name="repl-sync.xml"/>
-          <config name="dist-sync.xml"/>
-          <config name="dist-sync-l1.xml"/>
-        </infinispan4>
-     </products>
-     <reports>
-       <report name="Replicated">
-         <item product="infinispan4" config="repl-sync.xml"/>
-         <item product="jbosscache3" config="*"/>
-       </report>
-       <report name="Distributed">
-         <item product="infinispan4" config="dist-*"/>
-       </report>
-       <report name="All" includeAll="true"/>
-     </reports>
-    </bench-config>
-```
+This is in the ``conf/benchmark.xml`` config file for distributed benchmarks, or ``conf/local-benchmark.xml`` for non-distributed, single-node tests.  Please see these files for more details on how to configure RadarGun.
 
 Some notes about the configuration file:
 
