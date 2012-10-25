@@ -4,7 +4,8 @@ RadarGun is meant to be a generic benchmarking mechanism in which both the bench
 
 ## Directory structure
 
-1. The first thing to do is to get the source code from git (a plugin can also be built based on binaries, but this is the simplest way to do it). In order to do that, refer to the _Download source code_ section on the [[Building Binaries]] page. 
+1. The first thing to do is to get the source code from git (a plugin can also be built based on binaries, but this is the simplest way to do it). In order to do that, refer to the _Download source code_ section on the [[Building Binaries]] page.
+ 
 1. Add new product plugin directory. A new directory should be added under the `${RADARGUN_HOME}/plugins` directory. The naming convention used is `<product-name><major-version>`, e.g., `infinispan4`, `jbosscache3` etc. All the plugin-related code and configuration will be added to this directory. **Important**: this directory name will identify the product and will be used in configuration files. E.g. in [this benchmark.xml file](https://github.com/radargun/radargun/blob/master/framework/src/main/resources/benchmark.xml), `jbosscache3` and `infinispan4` correspond to existing plugin directories `${RADARGUN_HOME}/plugins/jbosscache3` and `${RADARGUN_HOME}/plugins/infinispan4`, respectively.
 
 1. Add maven support. It's going to be maven that will do the building and assembly, so maven configuration files will be required. Add a `pom.xml` file in the root of the newly created module. As an example, refer to the `infinispan4` plugin's `pom.xml` [file](https://github.com/radargun/radargun/blob/master/plugins/infinispan4/pom.xml).
