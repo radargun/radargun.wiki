@@ -31,14 +31,14 @@ The script parses the RadarGun controller's log file and builds a distribution b
 The following key format is used: `(nodeIndex, threadIndex, keyIndex)`. Each key's state is fully defined by this tuple.
 
 * `nodeIndex` : the index of the node in the Radargun cluster, ranges from 0 to clusterSize (as defined in `benchmark.xml`)
-* `threadIndex` : the index of the thread running `WebSessionBenchmark` in the given node. Ranges from 0 to WebSessionBenchmark's `numOfThreads` attribute
-* `keyIndex` : the index of the key within an thread, ranging from 0 to `numberOfAttributes` (as defined within WebSessionBenchmark - number of keys per thread)
+* `threadIndex` : the index of the thread running the [[Web Session Benchmark]] in the given node. Ranges from 0 to the [[Web Session Benchmark]]'s `numOfThreads` attribute
+* `keyIndex` : the index of the key within an thread, ranging from 0 to `numberOfAttributes` (as defined within the [[Web Session Benchmark]] - number of keys per thread)
 
 Based on this key structure, ideal consistent hash function operates as follows:
 
 * the key set is defined as all the keys existing in the system. At any time there are `numKeys = numNodes * numThreads * numberOfAttributes` keys in the system
 * for each key it builds an unique index within the key set, using the formula: `keyIndex = nodeIndex * numThreads * numberOfAttributes + threadIndex * numberOfAttributes + keyIndex`
-* the index of the node where this key is mapped by the ideal CH function is determined as follows: `keyIndex % clusterSize`
+* the index of the node where this key is mapped by the ideal consistent hash function is determined as follows: `keyIndex % clusterSize`
 
 ### Characteristics
 * the function is consistent/deterministic
@@ -50,9 +50,10 @@ At the moment the ideal distribution control test, as described in the previous 
 
 Following configuration elements need to be added for enabling ideal distribution:
 
-* `WebSessionBenchmark`'s `keyGeneratorClass` attribute should be set to `org.radargun.stressors.ObjectKeyGenerator`.  E.g.,
-
+* The [[Web Session Benchmark]]'s `keyGeneratorClass` attribute should be set to `org.radargun.stressors.ObjectKeyGenerator`.  E.g.,
+```xml
     <WebSessionBenchmark numberOfRequests="2500" opsCountStatusLog="500" numOfThreads="2" numberOfAttributes="100" keyGeneratorClass="org.radargun.stressors.ObjectKeyGenerator" />
+```
 
 * The Infinispan configuration for which ideal distribution is to be used should be configured as follows:
 
@@ -65,14 +66,16 @@ Following configuration elements need to be added for enabling ideal distributio
       </infinispan4>
    </products>
 ```
+
 * Relevant attributes are:
 
  * `threadsPerNode` : must have the same value as the `WebSessionBenchmark/numOfThreads`
  * `keysPerThread` : must have the same value as `WebSessionBenchmark/numOfThreads` 
 
 The Infinispan xml configuration needs to be updated as well:
-
+```xml
     <hash numOwners="2" rehashEnabled="false" rehashRpcTimeout="60000" class="org.radargun.cachewrappers.EvenSpreadingConsistentHash"/>
+```
 
 **NOTE**: The class element was renamed to `consistentHashClass` in post-4.0 releases of Infinispan.
 
