@@ -72,7 +72,9 @@ All stages (except generate report, which only happens on the M) follow this pat
 Report generation is a stage that only happens on M.
 
 ### Algorithm
-On the Master
+
+#### On the Master
+
 ```java
     for (Stage stage: List<Stage>) { 
       if (!isDistributedStage(stage)){
@@ -87,7 +89,8 @@ On the Master
     }
 ```
 
-On the Slaves
+#### On the Slaves
+
 ```java
     while (masterRunning) {
       Stage stage = readStage();
@@ -95,56 +98,23 @@ On the Slaves
       serializeRespToServer(resp);
     }
 ```
+
+### Implementing stages
 Each stage (`StartClusterStage`, `WarmupStage`, `RunTestStage`) would have to implement the [`DistributedStage`](https://github.com/radargun/radargun/blob/master/framework/src/main/java/org/radargun/DistStage.java) interface:
 
+An instance of [`DistStageAck`](https://github.com/radargun/radargun/blob/master/framework/src/main/java/org/radargun/DistStageAck.java) is sent from each slave to the master.
 
-The response class, sent from slaves to master looks like following:
+[`DistStageAck`](https://github.com/radargun/radargun/blob/master/framework/src/main/java/org/radargun/DistStageAck.java)  might be extended for certain stages that need to send more information back to the server. E.g. for `RunTestStage` we want to send back the average duration for put and get operation on `CacheWrapper`.
 
-class Resp implements Serializable {
-  // has the stage executed successfully on the slave?
-  boolean isSuccess();
-  // if !isSuccess, then this method might return the remote exception to be logged on the master
-  public Throwable getRemoteExcepption();  
-  //from which slave this response is ( 0 <= slaveIndex < slaveCount)  
-  public int slaveIndex();
-}
-The Resp might be extended for certain stages that need to send more information back to the server. E.g. for RunTestStage? we want to send back the average duration for put and get operation on CacheWrapper?.
+### Master-only stages
+There is a different interface for stages that only execute on the master. [`MasterStage`](https://github.com/radargun/radargun/blob/master/framework/src/main/java/org/radargun/MasterStage.java) doesn't need to be Serializable.
 
-class RunTestResp extends Resp {
-  long getAveragePutTime();
-  long getAverageGetTime();
-}
-there would be a different interface for Master only stages: MasterStage?. This does't need to be serializable as it will execute in Master's address space.
+## Configuration
 
-interface MasterStage {
-  initOnMaster();
-  executeOnMaster();
-}
-Configuration
+See [`benchmark.xml`](https://github.com/radargun/radargun/blob/master/framework/src/main/resources/benchmark.xml) for an example of a RadarGun configuration.
 
-an xml file, having the following structure:
+The configuration file resides on the M. A configuration parser will create a list of stages and pass it to the algorithm running on M, as described above.
 
-   <benchmark initSize="2" maxSize="4" increment="1">
-      <DestroyWrapper runOnAllSlaves="true"/>
-      <StartCluster/>
-      <ClusterValidation partialReplication="false"/>
-      <Warmup operationCount="100"/>
-      <WebSessionBenchmark numberOfRequestsPerThread="100" opsCountStatusLog="10" numOfThreads="2"/>
-      <CsvReportGeneration/>
-   </benchmark>
-The config file resides on the M. The parser will create the List<Stage> and pass it to the algorithm running on M (see prev paragraph). The parsing algorithm looks like follows:
+### Adding custom stages
 
-for (stage in list of xml elements) {
-   Stage stage = newInstance(element.class);
-   for (property p : stage.properties) {
-      //this method would look for a seter with name 'name' on object stage, and invoke it.
-      callSetter(stage, p.name, p.value);
-   }
-}
-Adding a new stage means just implementing the DistributedStage?(or MasterStage?) and adding it to the configuration file at the desired position. Removing or changing the order of stages can be done by changing the order of the stage elements in the config file.
-
-Advantages of the design
-
-- modularity, there's no dependency between stages
-- any number of new stages can be easily created by implementing one of the Stage interfaces
-- addition/deletion of stages is simple through configs
+Adding a new stage means just implementing the `DistributedStage` (or `MasterStage`) interface and adding it to the configuration file at the desired position. Removing or changing the order of stages can be done by changing the order of the stage elements in the config file.
