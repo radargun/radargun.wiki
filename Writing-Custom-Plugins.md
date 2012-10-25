@@ -5,53 +5,9 @@ RadarGun is meant to be a generic benchmarking mechanism in which both the bench
 ## Directory structure
 
 1. The first thing to do is to get the source code from git (a plugin can also be built based on binaries, but this is the simplest way to do it). In order to do that, refer to the _Download source code_ section on the [[Building Binaries]] page. 
-1. Add new product plugin directory. A new directory should be added under the `${RADARGUN_HOME}/plugins` directory. The naming convention used is `<product-name><major-version>`, e.g., `infinispan4`, `jbosscache3` etc. All the plugin-related code and configuration will be added to this directory. **Important**: this directory name will identify the product and will be used in configuration files. E.g. in the following snippet from `benchmark.xml`, both `coherence3` and `infinispan4` correspond to existing plugin directories `${RADARGUN_HOME}/plugins/coherence3` and `${RADARGUN_HOME}/plugins/infinispan4`.
-    <bench-config> 
-    ...
-        <products>
-            <coherence3>
-                <config name="replicated"/>
-                <config name="distributed"/>
-            </coherence3>
-            <infinispan4>
-                <config name="repl-sync.xml"/>
-                <config name="dist-sync.xml"/>
-            </infinispan4>
-        </products>
-        <reports>
-            <report name="sync-repl">
-                <item product="infinispan4" config="repl-sync.xml"/>
-                <item product="coherence3" config="replicated"/>
-            </report>
-        </reports>
-        ...   
-    </bench-config>
+1. Add new product plugin directory. A new directory should be added under the `${RADARGUN_HOME}/plugins` directory. The naming convention used is `<product-name><major-version>`, e.g., `infinispan4`, `jbosscache3` etc. All the plugin-related code and configuration will be added to this directory. **Important**: this directory name will identify the product and will be used in configuration files. E.g. in [this benchmark.xml file](https://github.com/radargun/radargun/blob/master/framework/src/main/resources/benchmark.xml), `jbosscache3` and `infinispan4` correspond to existing plugin directories `${RADARGUN_HOME}/plugins/jbosscache3` and `${RADARGUN_HOME}/plugins/infinispan4`, respectively.
 
-1. Add maven support. It's going to be maven that will do the building and assembly, so maven configuration files will be required. Add pom.xml in the root of the newly created module. Bellow is a snippet of the pom.xml from infinispan4 plugin, annotated with comments:
-
-    <?xml version="1.0"?>
-    <project xmlns="http://maven.apache.org/POM/4.0.0"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven 4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
-    <!-- this element is mandatory, it links this new module to the framework -->
-        <parent>
-            <groupId>org.radargun</groupId>
-            <artifactId>radargun-plugin-parent</artifactId>
-            <version>1.1.0-SNAPSHOT</version>
-            <relativePath>../pom.xml</relativePath>
-        </parent>
-        <artifactId>plugin-infinispan4</artifactId>
-        <name>Infinispan 4.x plugin for benchmark framework</name>
-        <!-- this section describe module's dependencies, and should be customised --> 
-        <dependencies>
-            <dependency>
-                <groupId>org.infinispan</groupId>
-                <artifactId>infinispan-core</artifactId>
-                <version>4.0.0.FINAL</version>
-            </dependency>
-        </dependencies>
-    </project>
+1. Add maven support. It's going to be maven that will do the building and assembly, so maven configuration files will be required. Add a `pom.xml` file in the root of the newly created module. As an example, refer to the `infinispan4` plugin's `pom.xml` [file](https://github.com/radargun/radargun/blob/master/plugins/infinispan4/pom.xml).
 
 1. Implement the `CacheWrapper` interface. This is an abstraction of a distributed cache, and RadarGun is only aware of this abstraction. Follow the javadocs for more details of the API.  Useful help might come from existing implementations as well. This new implementation should be placed under `${RADARGUN_ROOT}/plugins/<new-plugin>/src/main/java`. As an example, if the plugin class is `org.radargun.ProductXyzWrapper`, then the file location relative to the RadarGun root is: `${RADARGUN_ROOT}/plugins/<new-plugin>/src/main/java/org/radargun/ProductXyzWrapper.java`
 
