@@ -12,8 +12,9 @@ Move to a directory where you will build the binaries and run:
     $ git clone git://github.com/radargun/radargun.git
 
 or 
-    $ wget https://github.com/radargun/radargun/zipball/master
-    $ unzip -a radargun-*.zip
+
+    $ curl -o radargun.zip https://github.com/radargun/radargun/zipball/master
+    $ unzip -a radargun.zip
 
 ## Compile and build distribution
 
