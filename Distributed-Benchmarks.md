@@ -1,26 +1,22 @@
 # Context
 
+One of the most important purposes of RadarGun is to support benchmarking of distributed caches/data grids.  Generally speaking, a benchmark on a distributed cache is performed as follows:
 
-One of the most important purposes of RadarGun is to support benchmarking of distributed caches/data grids.
-Generally speaking, a benchmark on a distributed cache is performed as follows:
-
-* a number of nodes is started, each living in it's own process. A node is instance of such a distributed cache. 
-
+* a number of nodes are started, each living in its own process. A node is an instance of a distributed cache
 * RadarGun waits until all these nodes see each other and form a cluster
-
-* once the cluster is formed, RadarGun will warm up the cluster: run a set of operations (read+write) against each node in the cluster. This is in order to allow the hotspot to kick in (reproduce production like environment)
-* after the warm up is finished the actual benchmark is executed. Same benchmark code will be executed against each node within the cluster. Each benchmark stress the node and records performance information, e.g. average write/read duration
-* optionally, same benchmark might be run again on greater number of nodes. This is useful for observing how performance is affected by the cluster size (i.e. how does the distributed cache scale)
-* optionally, same benchmark might be run on a different cache product
+* once the cluster is formed, RadarGun will warm up the cluster: run a set of operations (read+write) against each node in the cluster. This is in order to allow any JVM compiler optimizations to kick in (reproduce production-like environment)
+* after the warm up is finished the actual benchmark is executed. Same benchmark code will be executed against each node within the cluster. Each benchmark stresses each node and records performance data, e.g. average write/read duration
+* optionally, the same benchmark might be run again on greater number of nodes. This is useful for observing how performance is affected by the cluster size (i.e. how does the distributed cache scales out)
+* optionally, same benchmark might be run on a different cache product, for comparative benchmarks
 * at the end, a report is generated comparing the performance of different products, on different cluster sizes. Bellow is an example of such a generated report, comparing write performance between [Infinispan](http://www.jboss.org/infinispan) and [JBossCache](http://www.jboss.org/jbosscache/)
 ![Replicated put](https://github.com/downloads/radargun/radargun/Replicated_PUT_for_5minsstartup.png)
 
 # Architecture
 
-In order to be able to benchmark distributed caches, RadarGun is using a client/server architecture, in which the server (*Master*) is coordinating multiple *slave*s. Each slave runs as an independent process, that handles one of the nodes of the benchmarked cluster. 
+In order to be able to benchmark distributed caches, RadarGun is using a client/server architecture, in which the RadarGun control node (*Master*) coordinates multiple *slave*s. Each slave runs as an independent process, that handles one of the nodes of the benchmarked cluster. 
 The Master has the following responsibilities:
 
-* parse the configuration(see Configuration section bellow), and based on that give work to slaves
+* parse the configuration (see _Configuration_ section bellow), and based on that give work to slaves
 * the unit of work the master gives to slaves is named *stage*. E.g. here are the stages that might constitute an benchmark run:
   * StartCluster - master broadcasts this stage to all slaves. Each slave will start an distributed cache node, and, after it it started acknowledge to the master. Once master has acknowledgment from all slaves it will move to the next stage.
   * ClusterValidation. Now that all the nodes are started, the master will ask all the slaves to verify that they are part of the cluster. Each slave verifies and acknowledge to the master. . Once master has acknowledgment from all slaves it will move to the next stage.
@@ -28,13 +24,10 @@ The Master has the following responsibilities:
   * BenchmarkStage. this is the actual test that will be monitored for performance. 
 * after broadcasting a stage to all slave, the master will block until all stages acknowledge the termination of it. Only after that the master will move to the next stage. If an error appears at any point (e.g. one of the nodes don't pass ClusterValidation stage) then the benchmark will be skipped.
 
-
-For a complete reference of the architecture behind RadarGun please refer to the [Design document](https://github.com/radargun/radargun/wiki/Design-Doc). 
-
-
+For a complete reference of the architecture behind RadarGun please refer to the [[Design document]]
 
 # Configuration
-Here is where you can find the complete example: CompleteConfigurationExample. This section will take each individual element and detail it.
+Here is where you can find the complete example. This section will take each individual element and detail it.
 An important aspect is the fact that the configuration will only be defined on the master, and it basically defines the way in which the master coordinates the slaves.
 *Master configuration*
 	
@@ -122,6 +115,6 @@ The sequence in which RadarGun should be started is the following:
 - if the master is killed, all slaves shut down. This might take a while, depending on the length of the task the slave was executing at the time
 
 RadarGun comes with a number of scripts that help starting the master and the nodes. They are present in the distribution: 
-- see BuildBinaries for obtaining a distribution and about its content 
-- and UsingTheScripts for information on what each scripts does and how it should be launched 
+- see [[Building Binaries]] for obtaining a distribution and about its content 
+- and [[UsingTheScripts]] for information on what each scripts does and how it should be launched 
 
