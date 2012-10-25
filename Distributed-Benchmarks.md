@@ -107,8 +107,8 @@ it doesn't really makes sense to compare performance of sync replication for inf
 
 # Running the benchmark
 The sequence in which RadarGun should be started is the following:
-- start the master. Once started, the master will block until all the slaves connected to it. The number of slaves expected to connect is equal to *maxSize_' attribute, from '_benchmark* element
-- start *maxSize*(see bellow) slaves
+- start the master. Once started, the master will block until all the slaves connected to it. The number of slaves expected to connect is equal to `maxSize` attribute, from the `benchmark` element
+- start `maxSize` (see below) slaves
 - after all the slaves are started and connected to the master, the benchmark will start as described in the *Architecture* section
 - after the master is started and all the slaves are connected, it is not possible to add/remove/replace slaves
 - if one of the slave process fails unexpectedly, then master will shutdown itself and all slaves
