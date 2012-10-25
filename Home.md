@@ -35,7 +35,3 @@ All documentation for the project is maintained on this wiki.
 ### Developer Documentation
 * [[Design Documentation]]
 * [[Building Binaries]]
-
-### Developers Documentation
-* [[Design Doc]]
-* [[Build Binaries]]
