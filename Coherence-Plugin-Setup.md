@@ -8,7 +8,6 @@
     $ mvn install:install-file -Dfile=coherence/lib/coherence.jar -DgroupId=com.oracle.coherence -DartifactId=coherence -Dversion=3.5 -Dpackaging=jar
     $ mvn install:install-file -Dfile=coherence/lib/commonj.jar -DgroupId=com.oracle.coherence -DartifactId=coherence-common -Dversion=3.5 -Dpackaging=jar
     $ mvn install:install-file -Dfile=coherence/lib/tangosol.jar -DgroupId=com.oracle.coherence -DartifactId=tangosol -Dversion=3.5 -Dpackaging=jar
-	
  
 # Building the Radargun distribution with the Coherence plugin
 This is all encapsulated in a Maven profile titled `coherence`.  Note that this profile is disabled by default.  To enable it, use Maven's `-P` switch.  For example, the following command will build the entire framework and all plugins, _including_ the Coherence plugin.
