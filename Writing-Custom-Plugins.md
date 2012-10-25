@@ -7,6 +7,7 @@ RadarGun is meant to be a generic benchmarking mechanism in which both the bench
 1. The first thing to do is to get the source code from git (a plugin can also be built based on binaries, but this is the simplest way to do it). In order to do that, refer to the _Download source code_ section on the [[Building Binaries]] page. 
 1. Add new product plugin directory. A new directory should be added under the `${RADARGUN_HOME}/plugins` directory. The naming convention used is `<product-name><major-version>`, e.g., `infinispan4`, `jbosscache3` etc. All the plugin-related code and configuration will be added to this directory. **Important**: this directory name will identify the product and will be used in configuration files. E.g. in the following snippet from `benchmark.xml`, both `coherence3` and `infinispan4` correspond to existing plugin directories `${RADARGUN_HOME}/plugins/coherence3` and `${RADARGUN_HOME}/plugins/infinispan4`.
 
+
     <bench-config> 
     ...
         <products>
@@ -68,7 +69,7 @@ After all the above steps are done, you'll have to re-build a distribution to in
 
     <modules>
       <module>framework</module>
-<!-- add the plugin bellow, as an module element-->
+      <!-- add the plugin bellow, as an module element-->
       <module>plugins/infinispan4</module>
       <module>plugins/jbosscache2</module>
       <module>plugins/jbosscache3</module>
