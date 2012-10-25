@@ -6,8 +6,6 @@ RadarGun is meant to be a generic benchmarking mechanism in which both the bench
 
 1. The first thing to do is to get the source code from git (a plugin can also be built based on binaries, but this is the simplest way to do it). In order to do that, refer to the _Download source code_ section on the [[Building Binaries]] page. 
 1. Add new product plugin directory. A new directory should be added under the `${RADARGUN_HOME}/plugins` directory. The naming convention used is `<product-name><major-version>`, e.g., `infinispan4`, `jbosscache3` etc. All the plugin-related code and configuration will be added to this directory. **Important**: this directory name will identify the product and will be used in configuration files. E.g. in the following snippet from `benchmark.xml`, both `coherence3` and `infinispan4` correspond to existing plugin directories `${RADARGUN_HOME}/plugins/coherence3` and `${RADARGUN_HOME}/plugins/infinispan4`.
-
-
     <bench-config> 
     ...
         <products>
@@ -33,8 +31,8 @@ RadarGun is meant to be a generic benchmarking mechanism in which both the bench
 
     <?xml version="1.0"?>
     <project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven 4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <!-- this element is mandatory, it links this new module to the framework -->
         <parent>
