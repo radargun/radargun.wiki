@@ -116,5 +116,5 @@ The sequence in which RadarGun should be started is the following:
 
 RadarGun comes with a number of scripts that help starting the master and the nodes. They are present in the distribution: 
 - see [[Building Binaries]] for obtaining a distribution and about its content 
-- and [[UsingTheScripts]] for information on what each scripts does and how it should be launched 
+- and [[Using The Scripts]] for information on what each scripts does and how it should be launched 
 
