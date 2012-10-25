@@ -56,6 +56,7 @@ Following configuration elements need to be added for enabling ideal distributio
 
 * The Infinispan configuration for which ideal distribution is to be used should be configured as follows:
 
+```xml
    <products>
          ....
       </infinispan4>
@@ -63,7 +64,7 @@ Following configuration elements need to be added for enabling ideal distributio
           <config name="idealdistribution/dist-sync-ideal-distribution.xml" threadsPerNode="2" keysPerThread="10"/>
       </infinispan4>
    </products>
-
+```
 * Relevant attributes are:
 
  * `threadsPerNode` : must have the same value as the `WebSessionBenchmark/numOfThreads`
