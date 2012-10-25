@@ -24,15 +24,23 @@ The generated CSV file contains following columns:
 * `WRITE_COUNT`: writeCount, total number of writes
 * `FAILURES`: number of operations(either put or get) that failed. This should be normally 0.
 
-# Collision
+# Collision and contention
 
-Each thread does puts and gets on the cache on unique keys: no collision will happen between the keys of any two threads or nodes.
-Following notation pattern assures zero collision:
+Each thread does puts and gets on the cache on unique keys.  No collision will happen between the keys of any two threads, or nodes. It's up to the `KeyGenerator` to enforce this. The default key generator makes sure that no collision takes place using the following algorithm:
 
-	
-	caheWrapper.put("SESSION_" + nodeIndex + "_" + threadIndex, "ATTRIBUTE_" + rndValue, value);
-	
+    public class StringKeyGenerator implements KeyGenerator {
+        @Override
+        public Object generateKey(int nodeIndex, int threadIndex, int keyIndex) {
+            return "key_" + nodeIndex + "_" + threadIndex + "_" + keyIndex;
+        }
+    
+        @Override
+        public Object generateKey(int threadIndex, int keyIndex) {
+            return "key_" + threadIndex + "_" + keyIndex;
+        }
+    }
+
 Where:
-
-* `nodeIndex`: the unique index of the slave
-* `threadIndex`: the unique index of the thread in the slave
+* `nodeIndex` is the unique index of the slave
+* `threadIndex` is the unique index of the thread in the slave
+* `keyIndex` the unique index of the key in this thread
