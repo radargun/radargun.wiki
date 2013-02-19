@@ -65,7 +65,7 @@ In this section we define two two things:
   * StartCluster - this will start the cluster on an appropriate number of nodes (initSize <= nr. nodes <= maxSize).
   * ClusterValidation - verifies weather the cluster is formed. Each nodes does a put in the cluster on a unique key, and makes sure that it sees the values added by all other nodes. "partialReplication" set to true, will not wait for all elements to replicate, but acknowledge cluster formation when at least a key is seen.
   * Warmup. This will warmup the node by running "operationCount" writes and then "operationCount" reads on the node.
-  * WebSessionBenchmark (_Upcoming:_ renamed to StressTest) is the actual benchmark. Follow the link for an exact description of it.
+  * [[WebSessionBenchmark]] (_Upcoming:_ renamed to StressTest) is the actual benchmark. Follow the link for an exact description of it.
   * CsvReportGeneration this will generate a csv file with the result of WebSessionBenchmark. This file corresponds to an (clusterSize, product) touple, will be further used by report generation. It corespondent to a point in the sample graphical report bellow.
   * _Upcoming:_ If you want to repeat a sequence of the stages, you can use the `Repeat` element. See [[Repeat]] description for details.
 
