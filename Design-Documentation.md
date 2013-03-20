@@ -123,7 +123,3 @@ See [`benchmark.xml`](https://github.com/radargun/radargun/blob/master/framework
 If you want to specify different benchmark configuration, use the `-config my-benchmark.xml` as an argument to the `LaunchMaster.main(...)`.
 
 The configuration file resides on the M. A configuration parser will create a list of stages and pass it to the algorithm running on M, as described above.
-
-### Adding custom stages
-
-Adding a new stage means just implementing the `DistributedStage` (or `MasterStage`) interface and adding it to the configuration file at the desired position. Removing or changing the order of stages can be done by changing the order of the stage elements in the config file.
