@@ -86,7 +86,7 @@ The graphic contain a performance comparison between JBossCache and Infinispan, 
 *Note* this benchmark was run on laptop and on a small data set. A real-world benchmark would distribute the nodes on several machines over a network. Such a benchmark will be added/can be found on the [infinispan blog](http://infinispan.blogspot.com/search/label/benchmarks).
 
 ## 7. Where do we go from here
-For more details on how to configure and run the benchmarks go to [[Distributed Benchmarks]] and [[Web Session Benchmark]].
+For more details on how to configure and run the benchmarks go to [[Distributed Benchmarks]] and [[Stress Test]].
 
 RadarGun supports by default a number of products (including JBossCache, Infinispan, Oracle's Coherence) but if you want to benchmark against a new product refer to [[Writing Custom Plugins]].
 
