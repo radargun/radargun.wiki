@@ -66,7 +66,7 @@ In this section we define two two things:
   * ClusterValidation: verifies that the cluster is formed. Each nodes does a put in the cluster on a unique key, and makes sure that it sees the values added by all other nodes. If "partialReplication" is set to true, will not wait for all elements to replicate, but acknowledge cluster formation when at least a key is seen.
   * StressTestWarmup: warmup is almost identical to the StressTest but statistics are not stored.
   * [[StressTest|Web Session Benchmark]]: the actual benchmark. Follow the link for a closer description.
-  * CsvReportGeneration this will generate file _product_config_clusterSize_.csv with the result of the StressTest. After all benchmarks end, this file will be used for generating charts for each operation (put/get). See *Report generation* section for the comparisons configuration.
+  * CsvReportGeneration this will generate file _product_config_clusterSize_.csv with the result of the StressTest. After all benchmarks end, this file will be used for generating charts for each operation (put/get). See [Report generation](https://github.com/radargun/radargun/wiki/Distributed-Benchmarks#report-generation) section for the comparisons configuration.
 * If you want to repeat a sequence of the stages, you can use the `Repeat` element. See [[Repeat]] description for details.
 
 ### Product configuration
@@ -113,7 +113,7 @@ For some scenarios you may also want to pass different configuration to differen
     </config>
 </product>
 ```
-However, the cache wrapper must understand this way of configurations.
+However, the cache wrapper must understand this way of configuration.
 
 #Report generation
 	
