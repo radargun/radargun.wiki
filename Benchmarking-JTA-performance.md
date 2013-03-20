@@ -16,9 +16,9 @@ This method starts a transaction on the node. All the `put`, `get` and `empty` o
 
 Called in conjunction with `startTransaction()` in order to complete a transaction by either committing or rolling it back.  A boolean flag is passed into this method, `true` if the transaction is to be committed, `false` if it is to be aborted.
 
-## Configuring the [[Web Session Benchmark]] to use transactions
+## Configuring the [[Stress Test]] to use transactions
 
-In order to execute the operations within a transaction, the following attributes of the [[Web Session Benchmark]] are relevant: `useTransactions`, `transactionSize` and `commitTransactions`. These are fully described in the [[Web Session Benchmark]] guide.
+In order to execute the operations within a transaction, the following attributes of the [[Stress Test]] are relevant: `useTransactions`, `transactionSize` and `commitTransactions`. These are fully described in the [[Stress Test]] guide.
 
 If the transactionSize is 1 (default) then a transaction will be created and committed for each operation. You might also want to tune the `writePercentage` attribute, e.g. by setting it to 100 in order to only measure transactional writes.
 
