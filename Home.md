@@ -26,7 +26,6 @@ All documentation for the project is maintained on this wiki.
 * [[Using The Scripts]]
 * [[Coherence Plugin Setup]]
 * [[Distributed Benchmarks]]
-* [[Web Session Benchmark]]
 * [[Writing Custom Plugins]]
 * [[Measuring Distribution]]
 * [[Benchmarking JTA Performance]]
