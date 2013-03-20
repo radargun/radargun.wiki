@@ -48,26 +48,26 @@ Master will open its sever socket at that address (host/port) and wait for conne
 	
 ```xml
 	<benchmark initSize="2" maxSize="4" increment="1">
-	  <DestroyWrapper runOnAllSlaves="true"/>
-	  <StartCluster/>
-	  <ClusterValidation partialReplication="false"/>
-	  <Warmup operationCount="100000"/>
-	  <WebSessionBenchmark numberOfRequestsPerThread="50000" opsCountStatusLog="10000" numOfThreads="5"/>
-	  <CsvReportGeneration/>
+	  <DestroyWrapper runOnAllSlaves="true" />
+	  <StartCluster />
+	  <ClusterValidation partialReplication="false" />
+	  <StressTestWarmup duration="5m" />
+	  <StressTest duration="15m" numThreads="5" />
+	  <CsvReportGeneration />
 	</benchmark>
 ```
 
 In this section we define two two things:
 
-* on how many nodes the benchmark will run. In this example, the benchmark will run on 2 nodes (initSize), 3 then 4 nodes (maxSize). After each run, the cluster size is incremented with "increment", until the "maxSize" is reached. _Upcoming:_ If the increment starts with * (star), the size will be multiplied instead of added.
-* The other important aspect defined here is the stages that defines the benchmark
-  * DestroyWrapper - this will make sure that the cluster is shut down between runs, e.g. after the benchmark is run on 3 nodes, before starting the 4 nodes cluster make sure that the 3 nodes one is off.
-  * StartCluster - this will start the cluster on an appropriate number of nodes (initSize <= nr. nodes <= maxSize).
-  * ClusterValidation - verifies weather the cluster is formed. Each nodes does a put in the cluster on a unique key, and makes sure that it sees the values added by all other nodes. "partialReplication" set to true, will not wait for all elements to replicate, but acknowledge cluster formation when at least a key is seen.
-  * Warmup. This will warmup the node by running "operationCount" writes and then "operationCount" reads on the node.
-  * [[WebSessionBenchmark|Web Session Benchmark]] ( _Upcoming:_ renamed to [[StressTest|Web Session Benchmark]]) is the actual benchmark. Follow the link for an exact description of it.
-  * CsvReportGeneration this will generate a csv file with the result of WebSessionBenchmark. This file corresponds to an (clusterSize, product) touple, will be further used by report generation. It corespondent to a point in the sample graphical report bellow.
-  * _Upcoming:_ If you want to repeat a sequence of the stages, you can use the `Repeat` element. See [[Repeat]] description for details.
+* on how many nodes the benchmark will run. In this example, the benchmark will run on 2 nodes (initSize), 3 and then 4 nodes (maxSize). After each run, the cluster size is incremented with "increment", until the "maxSize" is reached. If the increment starts with * (star), the size will be multiplied instead of added.
+* The benchmark workflow is defined by the stages:
+  * DestroyWrapper: this will make sure that the cluster is shut down between runs, e.g. after the benchmark is run on 3 nodes, before starting the 4 nodes cluster make sure that the 3 nodes one is off.
+  * StartCluster: this will start the cluster on an appropriate number of nodes (initSize <= nr. nodes <= maxSize).
+  * ClusterValidation: verifies that the cluster is formed. Each nodes does a put in the cluster on a unique key, and makes sure that it sees the values added by all other nodes. If "partialReplication" is set to true, will not wait for all elements to replicate, but acknowledge cluster formation when at least a key is seen.
+  * StressTestWarmup: warmup is almost identical to the StressTest but statistics are not stored.
+  * [[StressTest|Web Session Benchmark]]: the actual benchmark. Follow the link for a closer description.
+  * CsvReportGeneration this will generate file _product_config_clusterSize_.csv with the result of the StressTest. After all benchmarks end, this file will be used for generating charts for each operation (put/get). See *Report generation* section for the comparisons configuration.
+* If you want to repeat a sequence of the stages, you can use the `Repeat` element. See [[Repeat]] description for details.
 
 ### Product configuration
 	
@@ -90,7 +90,31 @@ In this section we define two two things:
 
 	
 In this section we configure what products we want to benchmark, and which configuration for this products we want to benchmark.
-In this example we benchmark two products: infinispan4 and jbosscache3. For each product we benchmark different configurations, each defined by an "config" element. The benchmark as defined in the previous section will be run against every (product, config) combo: infinispan4 configured with "repl-async.xml" file will be run on a cluster of 2, then 3, then 4 nodes. Once this is finished, RadarGun will run the next infinispan4 configuration (repl-sync.xml) on 2,3 the 4 nodes. After all infinispan4 configurations are done, jbosscache3's "mvcc/mvcc-repl-sync.xml" will be used on 2-4 nodes cluster, etc. There's no restriction on the number of configured products or configurations. 
+In this example we benchmark two products: infinispan4 and jbosscache3. For each product we benchmark different configurations, each defined by an "config" element. The benchmark as defined in the previous section will be run against every (product, config) combo: infinispan4 configured with "repl-async.xml" file will be run on a cluster of 2, then 3, then 4 nodes. Once this is finished, RadarGun will run the next infinispan4 configuration (repl-sync.xml) on 2,3 the 4 nodes. After all infinispan4 configurations are done, jbosscache3's "mvcc/mvcc-repl-sync.xml" will be used on 2-4 nodes cluster, etc. There's no restriction on the number of configured products or configurations.
+In fact some cache wrappers may require additional wrapper-specific parameters, besides the configuration file. You can specify these as
+```xml
+<product name="infinispan52">
+    <config name="explicit" file="repl-udp-tx-pessimistic.xml">
+        <wrapper class="my.special.MyWrapper">
+            <property name="myProperty" value="foo" />
+        </wrapper>
+    </config>
+</product>
+```
+Alternatively, you may use the `<config name="..." wrapper="my.special.MyWrapper" myProperty="foo">` to inline this expression, but it the XML won't pass schema validation in this case.
+
+For some scenarios you may also want to pass different configuration to different slaves.
+```xml
+<product name="infinispan52">
+    <config name="three_sites">
+        <site name="LON" config="ispn-lon.xml" slaves="0,1,2" cache="lonCache"/>
+        <site name="NYC" config="ispn-nyc.xml" slaves="3,4,5" cache="nycCache"/>
+        <site name="SFO" config="ispn-sfo.xml" slaves="6,7" cache="sfoCache"/>
+    </config>
+</product>
+```
+However, the cache wrapper must understand this way of configurations.
+
 #Report generation
 	
 ```xml
