@@ -24,7 +24,7 @@ The Master has the following responsibilities:
   * BenchmarkStage. this is the actual test that will be monitored for performance. 
 * after broadcasting a stage to all slave, the master will block until all stages acknowledge the termination of it. Only after that the master will move to the next stage. If an error appears at any point (e.g. one of the nodes don't pass ClusterValidation stage) then the benchmark will be skipped.
 
-For a complete reference of the architecture behind RadarGun please refer to the [[Design document]]
+For a complete reference of the architecture behind RadarGun please refer to the [[Design documentation]]
 
 # Configuration
 Here is where you can find the complete example. This section will take each individual element and detail it.
