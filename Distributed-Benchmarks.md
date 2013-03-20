@@ -68,6 +68,7 @@ In this section we define two two things:
   * [[StressTest|Stress Test]]: the actual benchmark. Follow the link for a closer description.
   * CsvReportGeneration this will generate file _product_config_clusterSize_.csv with the result of the StressTest. After all benchmarks end, this file will be used for generating charts for each operation (put/get). See [Report generation](https://github.com/radargun/radargun/wiki/Distributed-Benchmarks#report-generation) section for the comparisons configuration.
 * If you want to repeat a sequence of the stages, you can use the `Repeat` element. See [[Repeat]] description for details.
+* There are many other stages that you can use in your benchmark, and each has several configuration attributes. Here is a [[list of stages|Stages]] provided in the latest snapshot - however, this may be outdated. After you build RadarGun, a XML schema (XSD) is generated in *framework/src/main/resources/radargun-version.xml* with up-to-date list of stages and their attributes, including the documentation.
 
 ### Product configuration
 	
