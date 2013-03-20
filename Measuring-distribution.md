@@ -24,20 +24,20 @@ After the benchmark completes, distribution data can be obtained by running `dis
     Cluster size: 7 -> ( 1000 1000 1000 1000 1000 1000 1000)
     Cluster size: 9 -> ( 1000 1000 1000 1000 1000 1000 1000 1000 1000)
     
-The script parses the RadarGun controller's log file and builds a distribution breakdown based on configuration and cluster size.  In order to obtain the number of keys in a node RadarGun calls `CacheWrapper.size()`. It is important to have this implemented correctly in order to have accurate results.
+The script parses the RadarGun controller's log file and builds a distribution breakdown based on configuration and cluster size.  In order to obtain the number of keys in a node RadarGun calls `CacheWrapper.getLocalSize()`. It is important to have this implemented correctly in order to have accurate results.
 
 ## Ideal distribution model
 
 The following key format is used: `(nodeIndex, threadIndex, keyIndex)`. Each key's state is fully defined by this tuple.
 
 * `nodeIndex` : the index of the node in the Radargun cluster, ranges from 0 to clusterSize (as defined in `benchmark.xml`)
-* `threadIndex` : the index of the thread running the [[Web Session Benchmark]] in the given node. Ranges from 0 to the [[Web Session Benchmark]]'s `numOfThreads` attribute
-* `keyIndex` : the index of the key within an thread, ranging from 0 to `numberOfAttributes` (as defined within the [[Web Session Benchmark]] - number of keys per thread)
+* `threadIndex` : the index of the thread running the [[Stress Test]] in the given node. Ranges from 0 to the [[Stress Test]]'s `numThreads` attribute
+* `keyIndex` : the index of the key within an thread, ranging from 0 to `numEntries` (as defined within the [[Stress Test]] - number of key-value pairs per thread)
 
 Based on this key structure, ideal consistent hash function operates as follows:
 
-* the key set is defined as all the keys existing in the system. At any time there are `numKeys = numNodes * numThreads * numberOfAttributes` keys in the system
-* for each key it builds an unique index within the key set, using the formula: `keyIndex = nodeIndex * numThreads * numberOfAttributes + threadIndex * numberOfAttributes + keyIndex`
+* the key set is defined as all the keys existing in the system. At any time there are `numKeys = numNodes * numThreads * numEntries` keys in the system
+* for each key it builds an unique index within the key set, using the formula: `keyIndex = nodeIndex * numThreads * numEntries + threadIndex * numEntries + keyIndex`
 * the index of the node where this key is mapped by the ideal consistent hash function is determined as follows: `keyIndex % clusterSize`
 
 ### Characteristics
@@ -52,7 +52,7 @@ Following configuration elements need to be added for enabling ideal distributio
 
 * The [[Web Session Benchmark]]'s `keyGeneratorClass` attribute should be set to `org.radargun.stressors.ObjectKeyGenerator`.  E.g.,
 ```xml
-    <WebSessionBenchmark numberOfRequests="2500" opsCountStatusLog="500" numOfThreads="2" numberOfAttributes="100" keyGeneratorClass="org.radargun.stressors.ObjectKeyGenerator" />
+    <StressTest numbRequests="2500" opsCountStatusLog="500" numThreads="2" numEntries="100" keyGeneratorClass="org.radargun.stressors.ObjectKeyGenerator" />
 ```
 
 * The Infinispan configuration for which ideal distribution is to be used should be configured as follows:
@@ -69,8 +69,8 @@ Following configuration elements need to be added for enabling ideal distributio
 
 * Relevant attributes are:
 
- * `threadsPerNode` : must have the same value as the `WebSessionBenchmark/numOfThreads`
- * `keysPerThread` : must have the same value as `WebSessionBenchmark/numOfThreads` 
+ * `threadsPerNode` : must have the same value as the `StressTest/numThreads`
+ * `keysPerThread` : must have the same value as `StressTest/numEntries` 
 
 The Infinispan xml configuration needs to be updated as well:
 ```xml
