@@ -52,7 +52,7 @@ Following configuration elements need to be added for enabling ideal distributio
 
 * The [[Web Session Benchmark]]'s `keyGeneratorClass` attribute should be set to `org.radargun.stressors.ObjectKeyGenerator`.  E.g.,
 ```xml
-    <StressTest numbRequests="2500" opsCountStatusLog="500" numThreads="2" numEntries="100" keyGeneratorClass="org.radargun.stressors.ObjectKeyGenerator" />
+    <StressTest numRequests="2500" opsCountStatusLog="500" numThreads="2" numEntries="100" keyGeneratorClass="org.radargun.stressors.ObjectKeyGenerator" />
 ```
 
 * The Infinispan configuration for which ideal distribution is to be used should be configured as follows:
