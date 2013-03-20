@@ -120,6 +120,6 @@ There is a different interface for stages that only execute on the master. [`Mas
 
 See [`benchmark.xml`](https://github.com/radargun/radargun/blob/master/framework/src/main/resources/benchmark.xml) for an example of a RadarGun configuration.
 
-If you want to specify different benchmark configuration, use the `-config my-benchmark.xml` as an argument to the `LaunchMaster.main(...)`.
+If you want to specify different benchmark configuration, use the `-config my-benchmark.xml` as an argument to the `LaunchMaster.main(...)` or `master.sh -c my-benchmark.xml` if you are running RadarGun using the script.
 
 The configuration file resides on the M. A configuration parser will create a list of stages and pass it to the algorithm running on M, as described above.
