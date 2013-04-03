@@ -7,9 +7,9 @@
 ## Steps to install Coherence
 
     $ unzip coherence-java-v3.5.3b465.zip
-    $ mvn install:install-file -Dfile=coherence/lib/coherence.jar -DgroupId=com.oracle.coherence  DartifactId=coherence -Dversion=3.5 -Dpackaging=jar
-    $ mvn install:install-file -Dfile=coherence/lib/commonj.jar -DgroupId=com.oracle.coherence  DartifactId=coherence-common -Dversion=3.5 -Dpackaging=jar
-    $ mvn install:install-file -Dfile=coherence/lib/tangosol.jar -DgroupId=com.oracle.coherence  DartifactId=tangosol -Dversion=3.5 -Dpackaging=jar
+    $ mvn install:install-file -Dfile=coherence/lib/coherence.jar -DgroupId=com.oracle.coherence  -DartifactId=coherence -Dversion=3.5 -Dpackaging=jar
+    $ mvn install:install-file -Dfile=coherence/lib/commonj.jar -DgroupId=com.oracle.coherence  -DartifactId=coherence-common -Dversion=3.5 -Dpackaging=jar
+    $ mvn install:install-file -Dfile=coherence/lib/tangosol.jar -DgroupId=com.oracle.coherence  -DartifactId=tangosol -Dversion=3.5 -Dpackaging=jar
 
 
 # Building the Radargun distribution with the Coherence plugin
