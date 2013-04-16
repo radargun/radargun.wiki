@@ -50,7 +50,7 @@ At the moment the ideal distribution control test, as described in the previous 
 
 Following configuration elements need to be added for enabling ideal distribution:
 
-* The [[Web Session Benchmark]]'s `keyGeneratorClass` attribute should be set to `org.radargun.stressors.ObjectKeyGenerator`.  E.g.,
+* The [[Stress Test]]'s `keyGeneratorClass` attribute should be set to `org.radargun.stressors.ObjectKeyGenerator`.  E.g.,
 ```xml
     <StressTest numRequests="2500" opsCountStatusLog="500" numThreads="2" numEntries="100" keyGeneratorClass="org.radargun.stressors.ObjectKeyGenerator" />
 ```
