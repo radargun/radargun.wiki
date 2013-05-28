@@ -62,7 +62,7 @@ The number of slaves that need to be started is defined by ``maxSize`` attribute
 
 At this point the benchmark is running, and it will take a while until all the benchmarks are run on all the nodes. To monitor progress run the following:
 
-    $ tail -f cachebench.log
+    $ tail -f radargun.log
 
 When the benchmark is finished you should see something line this: 
 
