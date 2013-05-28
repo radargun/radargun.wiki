@@ -1,4 +1,4 @@
-## 0. What is Radar Gun?
+## 0. What is RadarGun?
 Radargun is a framework that allows you to compare the performance of different clustering products (e.g. Infinispan, EHCache, Coherence), in different scenarios (benchmarks). It is primarily intended to stress multiple nodes of a datagrid using a homogeneous data access pattern (in other words, the framework executes the same code to access data on every node at the same time). A sequence of steps (which RadarGun calls stages) are being executed at the same time on all the nodes of the datagrid. The diagram below depicts such a benchmark:
 
 ![Diagram](http://sourceforge.net/apps/trac/radargun/raw-attachment/wiki/FiveMinutesTutorial/benchmark_steps.png)
@@ -37,22 +37,22 @@ Check that master is successfully started:
 The number of slaves that need to be started is defined by ``maxSize`` attribute of ``benchmark`` element. In our example it is 4.
 
     $ ./bin/slave.sh 
-    === Cache Benchmark Framework: slave.sh ===
+    === Radargun: slave.sh ===
     This script is used to launch the local slave process.
     ... done! Slave process started on host spark.local!
 
     $ ./bin/slave.sh 
-    === Cache Benchmark Framework: slave.sh ===
+    === Radargun: slave.sh ===
     This script is used to launch the local slave process.
     ... done! Slave process started on host spark.local!
 
     $ ./bin/slave.sh 
-    === Cache Benchmark Framework: slave.sh ===
+    === CRadargun: slave.sh ===
     This script is used to launch the local slave process.
     ... done! Slave process started on host spark.local!
 
     $ ./bin/slave.sh 
-    === Cache Benchmark Framework: slave.sh ===
+    === Radargun: slave.sh ===
     This script is used to launch the local slave process.
     ... done! Slave process started on host spark.local!
 
@@ -67,8 +67,8 @@ At this point the benchmark is running, and it will take a while until all the b
 When the benchmark is finished you should see something line this: 
 
 
-    2010-02-17 06:37:30,149 [main] INFO  [org.cachebench.state.MasterState] Successfully executed all benchmarks in 4 mins 35 secs, exiting.
-    2010-02-17 06:37:30,153 [Thread-1] INFO  [org.cachebench.ShutDownHook] Master process is being shutdown
+    2010-02-17 06:37:30,149 [main] INFO  [org.radargun.state.MasterState] Successfully executed all benchmarks in 4 mins 35 secs, exiting.
+    2010-02-17 06:37:30,153 [Thread-1] INFO  [org.radargun.ShutDownHook] Master process is being shutdown
 
 ## 6. See reports
  All the reports are generated in the ``reports`` directory. We are interested in ``./reports/*.png`` files: they correspond to the reports defined in the xml configuration: 
