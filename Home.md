@@ -29,6 +29,7 @@ All documentation for the project is maintained on this wiki.
 * [[Writing Custom Plugins]]
 * [[Measuring Distribution]]
 * [[Benchmarking JTA Performance]]
+* [[Stages reference|Stages]]
 * [Video](http://vimeo.com/album/1968418/video/44718099) presentation on RadarGun
 
 ### Developer Documentation
