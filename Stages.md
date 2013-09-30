@@ -1,19 +1,30 @@
+## CheckBackgroundStressors
+Stage that checks the progress in background stressors and fails if something went wrong.
+* exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
+* runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
+* slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
+* useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
+
 ## CheckData
 Stage for checking presence or absence of data uploaded by BackgroundStressors
+* checkEntryCount [optional]: Number of entries that will be checked in each step. Default is 1.
 * checkThreads [optional]: Number of thread per node which check data validity. Default is 1.
 * debugNull [optional]: If the GET request results in null response, call wrapper-specific functions to show debug info. Default is false.
 * deleted [optional]: If set to true, we are checking that the data are NOT in the cluster anymore. Default is false.
 * entrySize [mandatory]: Number of bytes carried in single entry.
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
-* extraEntries [optional]: Entries that have not the form key{number} but occur in the cluster. This string specifies a polynomial in number of slaves: 1,2,3 with 4 slaves would result in 1 + 2*4 + 3*4*4 = 57 extra entries.Defaults to 0.
+* extraEntries [optional]: Entries that do not have the expected form but occur in the cluster. This string specifies a polynomial in number of slaves: 1,2,3 with 4 slaves would result in 1 + 2*4 + 3*4*4 = 57 extra entries.Defaults to 0.
 * failOnNull [optional]: If entry is null, fail immediatelly. Default is false.
+* firstEntryOffset [optional]: Index of key of first entry. This number will be multiplied by slaveIndex. Default is 0.
 * ignoreSum [optional]: Usually the test checks that sum of local nodes = numOwners * numEntries + extraEntries.This option disables such behaviour. Default is false.
 * liveSlavesHint [optional]: Hint how many slaves are currently alive - if set to > 0 then the query for amount of entries inthis cache is postponed until the cache appears to be fully replicated. By default this is disabled.
 * logChecksCount [optional]: Number of queries after which a DEBUG log message is printed. Default is 10000.
-* numEntries [mandatory]: Number of entries with key in form key{number} in the cache.
+* memoryOnly [optional]: If the cache wrapper supports persistent storage and this is set to true, the check will be executed only against in-memory data. Default is false.
+* numEntries [mandatory]: Number of entries with key in form specified by the last used key generator, in the cache.
 * numOwners [optional]: Number of owners of one key (primary + backups). If negative the number is multiplied by cluster size, therefore, -1 means full replication. Default is -1.
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
+* stepEntryCount [optional]: Number of entries stepped in each step. Default is 1.
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
 
 ## CheckTopology
@@ -35,24 +46,35 @@ Removes all data from the cache
 
 ## ClientStressTest
 Repeats the StressTest logic with increasing amount of client threads.
+* bulkSize [optional]: Number of keys inserted/retrieved within one operation. Applicable only when the cache wrappersupports bulk operations. Default is 1 (no bulk operations).
 * cacheSpecificKeyGenerator [optional]: Specifies whether the key generator is produced by a cache wrapper and therefore is product-specific. Default is false.
 * commitTransactions [optional]: Specifies whether the transactions should be committed (true) or rolled back (false). Default is true
 * duration [optional]: Benchmark duration. This takes precedence over numRequests. By default switched off.
 * entrySize [optional]: Size of the value in bytes. Default is 1000.
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
 * fixedKeys [optional]: The keys can be fixed for the whole test run period or we the set can change over time. Default is true = fixed.
+* generateHistogramRange [optional]: Generate a range for histogram with operations statistics (for use in next stress tests). Default is false.
 * increment [optional]: Number of threads which should be added in each iteration. Default is 1.
 * initThreads [mandatory]: Initial number of threads.
 * keyGeneratorClass [optional]: Full class name of the key generator. Default is org.radargun.stressors.StringKeyGenerator.
+* keyGeneratorParam [optional]: Used to initialize the key generator. Null by default.
+* loadAllKeys [optional]: This option is valid only for sharedKeys=true. It forces local loading of all keys (not only numEntries/numNodes). Default is false.
 * maxThreads [mandatory]: Maximum number of threads this will be run with.
 * numEntries [optional]: Number of key-value entries per each client thread which should be used. Default is 100.
 * numRequests [optional]: Total number of request to be made against this session: reads + writes. If duration is specified this value is ignored. Default is 50000.
 * numThreads [optional]: The number of threads that will work on this slave. Default is 10.
 * opsCountStatusLog [optional]: Number of operations after which a log entry should be written. Default is 5000.
+* poolKeys [optional]: Keep all keys in a pool - do not generate the keys for each request anew. Default is true.
+* preferAsyncOperations [optional]: When executing bulk operations, prefer version with multiple async operations over native implementation. Default is false.
+* removePercentage [optional]: The frequency of removes (percentage). Default is 0%
+* replaceInvalidPercentage [optional]: In case we test replace performance, the frequency of replaces that should fail (percentage). Default is 40%
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
 * sharedKeys [optional]: By default each client thread operates on his private set of keys. Setting this to true introduces contention between the threads, the numThreads property says total amount of entries that are used by all threads. Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
 * transactionSize [optional]: Number of requests in one transaction. Default is 1.
+* useAtomics [optional]: If true, putIfAbsent and replace operations are used. Default is false.
+* useHistogramStatistics [optional]: The test will produce operation statistics in histogram. Default is false.
+* useSimpleStatistics [optional]: The test will produce operation statistics as average values. Default is true.
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
 * useTransactions [optional]: Specifies if the requests should be explicitely wrapped in transactions. By defaultthe cachewrapper is queried whether it does support the transactions, if it does,transactions are used, otherwise these are not.
 * writePercentage [optional]: Ratio of writes = PUT requests (percentage). Default is 20%
@@ -73,11 +95,59 @@ Generates report in CSV format from the latest StressTest results
 * ignore [optional]: Slaves whose results will be ignored.
 * targetDir [optional]: Directory into which will be report files written.
 
+## DataForQuery
+Stage which executes puts/gets indexed entries against index enabled cache.
+* bulkSize [optional]: Number of keys inserted/retrieved within one operation. Applicable only when the cache wrappersupports bulk operations. Default is 1 (no bulk operations).
+* cacheSpecificKeyGenerator [optional]: Specifies whether the key generator is produced by a cache wrapper and therefore is product-specific. Default is false.
+* commitTransactions [optional]: Specifies whether the transactions should be committed (true) or rolled back (false). Default is true
+* dataPath [optional]: Specifies the full path of the property file which contains different words for querying. No default value is provided. This property is mandatory.
+* duration [optional]: Benchmark duration. This takes precedence over numRequests. By default switched off.
+* entrySize [optional]: Size of the value in bytes. Default is 1000.
+* exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
+* fixedKeys [optional]: The keys can be fixed for the whole test run period or we the set can change over time. Default is true = fixed.
+* generateHistogramRange [optional]: Generate a range for histogram with operations statistics (for use in next stress tests). Default is false.
+* isWildCard [optional]: Specifies whether the key generation should be done according to wildcard logic or no. Default is false.
+* keyGeneratorClass [optional]: Full class name of the key generator. Default is org.radargun.stressors.StringKeyGenerator.
+* keyGeneratorParam [optional]: Used to initialize the key generator. Null by default.
+* loadAllKeys [optional]: This option is valid only for sharedKeys=true. It forces local loading of all keys (not only numEntries/numNodes). Default is false.
+* numEntries [optional]: Number of key-value entries per each client thread which should be used. Default is 100.
+* numRequests [optional]: Total number of request to be made against this session: reads + writes. If duration is specified this value is ignored. Default is 50000.
+* numThreads [optional]: The number of threads that will work on this slave. Default is 10.
+* opsCountStatusLog [optional]: Number of operations after which a log entry should be written. Default is 5000.
+* poolKeys [optional]: Keep all keys in a pool - do not generate the keys for each request anew. Default is true.
+* preferAsyncOperations [optional]: When executing bulk operations, prefer version with multiple async operations over native implementation. Default is false.
+* propertyLength [optional]: The length of the generated indexed entry. Default is 100.
+* removePercentage [optional]: The frequency of removes (percentage). Default is 0%
+* replaceInvalidPercentage [optional]: In case we test replace performance, the frequency of replaces that should fail (percentage). Default is 40%
+* runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
+* sharedKeys [optional]: By default each client thread operates on his private set of keys. Setting this to true introduces contention between the threads, the numThreads property says total amount of entries that are used by all threads. Default is false.
+* slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
+* transactionSize [optional]: Number of requests in one transaction. Default is 1.
+* useAtomics [optional]: If true, putIfAbsent and replace operations are used. Default is false.
+* useHistogramStatistics [optional]: The test will produce operation statistics in histogram. Default is false.
+* useSimpleStatistics [optional]: The test will produce operation statistics as average values. Default is true.
+* useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
+* useTransactions [optional]: Specifies if the requests should be explicitely wrapped in transactions. By defaultthe cachewrapper is queried whether it does support the transactions, if it does,transactions are used, otherwise these are not.
+* writePercentage [optional]: Ratio of writes = PUT requests (percentage). Default is 20%
+
 ## DestroyWrapper
 Distributed stage that will stop the cache wrapper on each slave.
 * enforceMemoryThrashHold [optional]: Specifies whether the check for amount of free memory should be performed. Default is true.
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
+* heapDumpDir [optional]: Directory where the heap dump will be produced if the memory threshold is hit. By default the dump will not be produced.
 * memoryThreshold [optional]: If the free memory after wrapper destroy and System.gc() is below percentage specified in this property the benchmark will stop. Default is 95.
+* runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
+* slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
+* useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
+
+## DistributedTask
+Stage which executes a MapReduce Task against all keys in the cache.
+* distributedCallableFqn [mandatory]: Fully qualified class name of the org.infinispan.distexec.DistributedCallable or java.util.concurrent.Callable implementation to execute.
+* distributedExecutionParams [optional]: A String in the form of 'methodName:methodParameter;methodName1:methodParameter1' that allows invoking a method on the distributedCallableFqn Object. The method must be public and take a String parameter.
+* executionPolicyName [optional]: The name of one of the org.infinispan.distexec.DistributedTaskExecutionPolicy enums. The default is null.
+* exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
+* failoverPolicyFqn [optional]: The fully qualified class name for a custom org.infinispan.distexec.DistributedTaskFailoverPolicy implementation. The default is null.
+* nodeAddress [optional]: The node address where the task will be executed. The default is null, and tasks will be executed against all nodes in the cluster.
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
@@ -126,9 +196,10 @@ Remember to set up JVM args: "-agentpath:/path/to/libjprofilerti.so=offline,id=1
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
 * operations [mandatory]: Operations that should be invoked on the Controller
 * resetCPUStats [optional]: If true, any previously accumulated CPU profiling data will be discarded. If false, CPU data willbe accumulated across pairs of invocations of START_CPU_RECORDING and STOP_CPU_RECORDING. Default is false.
+* resetMemoryStats [optional]: If true, any previously accumulated Memory profiling data will be discarded. If false, CPU data willbe accumulated across pairs of invocations of START_MEMORY_RECORDING and STOP_MEMORY_RECORDING. Default is false.
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
-* snapshotOutput [optional]: Path where the snapshot should be written (for SAVE_SNAPSHOT).
+* snapshotDirectory [optional]: Directory where the snapshot should be written (for SAVE_SNAPSHOT).
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
 
 ## Kill
@@ -147,20 +218,29 @@ Loads the contents of a file into the cache.
 * bucket [optional]: The name of the bucket where keys are written. The default is null
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
 * filePath [mandatory]: Full pathname to the file.
+* printWriteStatistics [optional]: If true, then the time for each put operation is written to the logs. The default is false
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
+* stringData [optional]: If true, then String objects are written to the cache. The default is false
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
 * valueSize [optional]: The size of the values to put into the cache from the contents of the file. The default size is 1MB (1024 * 1024)
 
 ## MapReduce
 Stage which executes a MapReduce Task against all keys in the cache.
 * collatorFqn [optional]: Fully qualified class name of the org.infinispan.distexec.mapreduce.Collator implementation to execute. The default is null.
+* collatorParams [optional]: A String in the form of 'methodName:methodParameter;methodName1:methodParameter1' that allows invoking a method on the Collator Object. The method must be public and take a String parameter. The default is null.
 * distributeReducePhase [optional]: Boolean value that determines if the Reduce phase of the MapReduceTask is distributed. The default is true.
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
 * mapperFqn [mandatory]: Fully qualified class name of the org.infinispan.distexec.mapreduce.Mapper implementation to execute.
+* mapperParams [optional]: A String in the form of 'methodName:methodParameter;methodName1:methodParameter1' that allows invoking a method on the Mapper Object. The method must be public and take a String parameter. The default is null.
+* printResult [optional]: Boolean value that determines if the final results of the MapReduceTask are written to the log of the first slave node. The default is false.
 * reducerFqn [mandatory]: Fully qualified class name of the org.infinispan.distexec.mapreduce.Reducer implementation to execute.
+* reducerParams [optional]: A String in the form of 'methodName:methodParameter;methodName1:methodParameter1' that allows invoking a method on the Reducer Object. The method must be public and take a String parameter. The default is null.
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
+* storeResultInCache [optional]: Boolean value that determines if the final results of the MapReduceTask are stored in the cache at key MAPREDUCE_RESULT_KEY. Enabling this feature will require extra DRAM usage. The default is false.
+* timeout [optional]: A tiemout value for the remote communication that happens during a Map/Reduce task. The default is zero which means to wait forever.
+* unit [optional]: The java.util.concurrent.TimeUnit to use with the timeout property. The default is TimeUnit.MILLISECONDS
 * useIntermediateSharedCache [optional]: Boolean value that determines if the intermediate results of the MapReduceTask are shared. The default is true.
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
 
@@ -176,6 +256,60 @@ The stage start and kills some nodes concurrently (without waiting for each othe
 * start [optional]: Set of slaves which should be started in this stage. Default is empty.
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
 
+## Query
+Stage which executes a Query using Infinispan-query API against all keys in the cache.
+* bulkSize [optional]: Number of keys inserted/retrieved within one operation. Applicable only when the cache wrappersupports bulk operations. Default is 1 (no bulk operations).
+* cacheSpecificKeyGenerator [optional]: Specifies whether the key generator is produced by a cache wrapper and therefore is product-specific. Default is false.
+* commitTransactions [optional]: Specifies whether the transactions should be committed (true) or rolled back (false). Default is true
+* duration [optional]: Benchmark duration. This takes precedence over numRequests. By default switched off.
+* entrySize [optional]: Size of the value in bytes. Default is 1000.
+* exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
+* fixedKeys [optional]: The keys can be fixed for the whole test run period or we the set can change over time. Default is true = fixed.
+* generateHistogramRange [optional]: Generate a range for histogram with operations statistics (for use in next stress tests). Default is false.
+* isWildcardQuery [mandatory]: Boolean variable which shows whether the keyword query should be done or wildcard.
+* keyGeneratorClass [optional]: Full class name of the key generator. Default is org.radargun.stressors.StringKeyGenerator.
+* keyGeneratorParam [optional]: Used to initialize the key generator. Null by default.
+* loadAllKeys [optional]: This option is valid only for sharedKeys=true. It forces local loading of all keys (not only numEntries/numNodes). Default is false.
+* numEntries [optional]: Number of key-value entries per each client thread which should be used. Default is 100.
+* numRequests [optional]: Total number of request to be made against this session: reads + writes. If duration is specified this value is ignored. Default is 50000.
+* numThreads [optional]: The number of threads that will work on this slave. Default is 10.
+* onField [mandatory]: The name of the field for which the query should be executed.
+* opsCountStatusLog [optional]: Number of operations after which a log entry should be written. Default is 5000.
+* poolKeys [optional]: Keep all keys in a pool - do not generate the keys for each request anew. Default is true.
+* preferAsyncOperations [optional]: When executing bulk operations, prefer version with multiple async operations over native implementation. Default is false.
+* removePercentage [optional]: The frequency of removes (percentage). Default is 0%
+* replaceInvalidPercentage [optional]: In case we test replace performance, the frequency of replaces that should fail (percentage). Default is 40%
+* runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
+* sharedKeys [optional]: By default each client thread operates on his private set of keys. Setting this to true introduces contention between the threads, the numThreads property says total amount of entries that are used by all threads. Default is false.
+* slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
+* transactionSize [optional]: Number of requests in one transaction. Default is 1.
+* useAtomics [optional]: If true, putIfAbsent and replace operations are used. Default is false.
+* useHistogramStatistics [optional]: The test will produce operation statistics in histogram. Default is false.
+* useSimpleStatistics [optional]: The test will produce operation statistics as average values. Default is true.
+* useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
+* useTransactions [optional]: Specifies if the requests should be explicitely wrapped in transactions. By defaultthe cachewrapper is queried whether it does support the transactions, if it does,transactions are used, otherwise these are not.
+* writePercentage [optional]: Ratio of writes = PUT requests (percentage). Default is 20%
+
+## RandomData
+Generates random data to fill the cache.
+* bucket [optional]: The name of the bucket where keys are written. The default is null
+* exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
+* limitWordCount [optional]: If true, then the random word generator selects a word from a pre-defined list. The default is false
+* maxWordCount [optional]: The maximum number of words to generate in the pre-defined list of words used with limitWordCount.The default is 100.
+* maxWordLength [optional]: The maximum number of characters allowed in a word. The default is 20.
+* printWriteStatistics [optional]: If true, then the time for each put operation is written to the logs. The default is false
+* ramPercentage [optional]: A double that represents the percentage of the total Java heap used to determine the amount of data to put into the cache.Either valueCount or ramPercentageDataSize should be specified, but not both.
+* randomSeed [optional]: The seed to use for the java.util.Random object. The default is the return value of Calendar.getInstance().getWeekYear().
+* runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
+* shareWords [optional]: If false, then each node in the cluster generates a list of maxWordCount words. If true, then each node in the cluster shares the same list of words. The default is false.
+* slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
+* stringData [optional]: If true, then String objects with printable characters are written to the cache.The default is false
+* targetMemoryUse [optional]: The number of bytes to write to the cache when the valueByteOverhead, stringData, and valueSize are taken into account. The code assumes this is an even multiple of valueSize plus valueByteOverhead. If stringData is true, then the code assumes this is an even multiple of (2 * valueSize) plus valueByteOverhead.
+* useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
+* valueByteOverhead [optional]: The bytes used over the size of the key and value when putting to the cache. By default the stage retrieves the value from cache wrapper automatically.
+* valueCount [optional]: The number of values of valueSize to write to the cache. Either valueCount or ramPercentageDataSize should be specified, but not both.
+* valueSize [optional]: The size of the values to put into the cache. The default size is 1MB (1024 * 1024).
+
 ## ReportBackgroundStats
 Generates reports from Statistics.
 * chartHeight [optional]: Height of the produced charts. Default is 600px.
@@ -186,6 +320,7 @@ Generates reports from Statistics.
 
 ## ReportJVMMonitor
 Generate charts for JVM statistics on each slave node.
+* reportPrefix [optional]: A prefix that will be added to the report name. Default is null.
 
 ## SetLogLevel
 Debugging stage: changes log priorities
@@ -261,13 +396,23 @@ Starts background stressor threads.
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
 * gets [optional]: Ratio of GET requests. Default is 2.
 * loadDataForDeadSlaves [optional]: List of slaves whose data should be loaded by other threads because these slaves are not alive. Default is empty.
+* loadDataOnSlaves [optional]: List of slaves where the data should be loaded (others immediately start executing requests). Default is all live slaves).
+* loadOnly [optional]: If set to true, the stressor does not execute any requests after loading the data. Default is false.
+* loadWithPutIfAbsent [optional]: Use conditional putIfAbsent instead of simple put for loading the keys. Default is false.
+* logCheckersNoProgressTimeout [optional]: Maximum time for which are the log value checkers allowed to show no new checked values (error is thrown in CheckBackgroundStressors stage). Default is one minute.
+* logCheckingThreads [optional]: Number of threads on each node that are checking whether all operations from stressor threads have been logged. Default is 10.
+* logCounterUpdatePeriod [optional]: Number of operations after which will the stressor or checker update in-cache operation counter. Default is 50.
+* logValueMaxSize [optional]: Maximum number of records in one entry before the older ones have to be truncated. Default is 100.
+* noLoading [optional]: Do not execute the loading, start usual request right away.
 * numEntries [optional]: Amount of entries (key-value pairs) inserted into the cache. Default is 1024.
 * numThreads [optional]: Number of stressor threads. Default is 10.
 * puts [optional]: Ratio of PUT requests. Default is 1.
 * removes [optional]: Ratio of REMOVE requests. Default is 0.
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
+* sharedKeys [optional]: By default each thread accesses only its private set of keys. This allows all threads all values. Atomic operations are required for this functionality. Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
 * transactionSize [optional]: Amount of request wrapped into single transaction. By default transactions are not used (explicitely).
+* useLogValues [optional]: Use values which trace all operation on these keys. Therefore, they're always growing. Default is false.
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
 * waitUntilLoaded [optional]: Specifies whether the stage should wait until the entries are loaded by stressor threads. Default is true.
 
@@ -288,8 +433,11 @@ Starts cache wrappers on specified slaves
 ## StartJVMMonitor
 Starts collecting JVM statistics locally on each slave node.
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
+* frequency [optional]: An integer that specifies the frequency that statistics are collected. The default is one.
+* interfaceName [optional]: Specifies the network interface where statistics are gathered. If not specified, then statistics are not collected.
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
+* timeUnit [optional]: Specifies the time unit that statistics are collected. One of: MILLISECONDS, SECONDS, MINUTES, or HOURS. The default is SECONDS.
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
 
 ## StopBackgroundStatistics
@@ -305,6 +453,7 @@ Stop BackgroundStressors.
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
+* waitUntilLoaded [optional]: If true, the phase does not finish until all stressors stop loading its data. Default is false.
 
 ## StopJVMMonitor
 Stop collecting JVM statistics on each slave node and return collected statistics to the master node.
@@ -315,42 +464,64 @@ Stop collecting JVM statistics on each slave node and return collected statistic
 
 ## StressTest
 Benchmark where several client threads access cache limited by time or number of requests.
+* bulkSize [optional]: Number of keys inserted/retrieved within one operation. Applicable only when the cache wrappersupports bulk operations. Default is 1 (no bulk operations).
 * cacheSpecificKeyGenerator [optional]: Specifies whether the key generator is produced by a cache wrapper and therefore is product-specific. Default is false.
 * commitTransactions [optional]: Specifies whether the transactions should be committed (true) or rolled back (false). Default is true
 * duration [optional]: Benchmark duration. This takes precedence over numRequests. By default switched off.
 * entrySize [optional]: Size of the value in bytes. Default is 1000.
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
 * fixedKeys [optional]: The keys can be fixed for the whole test run period or we the set can change over time. Default is true = fixed.
+* generateHistogramRange [optional]: Generate a range for histogram with operations statistics (for use in next stress tests). Default is false.
 * keyGeneratorClass [optional]: Full class name of the key generator. Default is org.radargun.stressors.StringKeyGenerator.
+* keyGeneratorParam [optional]: Used to initialize the key generator. Null by default.
+* loadAllKeys [optional]: This option is valid only for sharedKeys=true. It forces local loading of all keys (not only numEntries/numNodes). Default is false.
 * numEntries [optional]: Number of key-value entries per each client thread which should be used. Default is 100.
 * numRequests [optional]: Total number of request to be made against this session: reads + writes. If duration is specified this value is ignored. Default is 50000.
 * numThreads [optional]: The number of threads that will work on this slave. Default is 10.
 * opsCountStatusLog [optional]: Number of operations after which a log entry should be written. Default is 5000.
+* poolKeys [optional]: Keep all keys in a pool - do not generate the keys for each request anew. Default is true.
+* preferAsyncOperations [optional]: When executing bulk operations, prefer version with multiple async operations over native implementation. Default is false.
+* removePercentage [optional]: The frequency of removes (percentage). Default is 0%
+* replaceInvalidPercentage [optional]: In case we test replace performance, the frequency of replaces that should fail (percentage). Default is 40%
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
 * sharedKeys [optional]: By default each client thread operates on his private set of keys. Setting this to true introduces contention between the threads, the numThreads property says total amount of entries that are used by all threads. Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
 * transactionSize [optional]: Number of requests in one transaction. Default is 1.
+* useAtomics [optional]: If true, putIfAbsent and replace operations are used. Default is false.
+* useHistogramStatistics [optional]: The test will produce operation statistics in histogram. Default is false.
+* useSimpleStatistics [optional]: The test will produce operation statistics as average values. Default is true.
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
 * useTransactions [optional]: Specifies if the requests should be explicitely wrapped in transactions. By defaultthe cachewrapper is queried whether it does support the transactions, if it does,transactions are used, otherwise these are not.
 * writePercentage [optional]: Ratio of writes = PUT requests (percentage). Default is 20%
 
 ## StressTestWarmup
 Warmup stage for stress test benchmarks.
+* bulkSize [optional]: Number of keys inserted/retrieved within one operation. Applicable only when the cache wrappersupports bulk operations. Default is 1 (no bulk operations).
 * cacheSpecificKeyGenerator [optional]: Specifies whether the key generator is produced by a cache wrapper and therefore is product-specific. Default is false.
 * commitTransactions [optional]: Specifies whether the transactions should be committed (true) or rolled back (false). Default is true
 * duration [optional]: Benchmark duration. This takes precedence over numRequests. By default switched off.
 * entrySize [optional]: Size of the value in bytes. Default is 1000.
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
 * fixedKeys [optional]: The keys can be fixed for the whole test run period or we the set can change over time. Default is true = fixed.
+* generateHistogramRange [optional]: Generate a range for histogram with operations statistics (for use in next stress tests). Default is false.
 * keyGeneratorClass [optional]: Full class name of the key generator. Default is org.radargun.stressors.StringKeyGenerator.
+* keyGeneratorParam [optional]: Used to initialize the key generator. Null by default.
+* loadAllKeys [optional]: This option is valid only for sharedKeys=true. It forces local loading of all keys (not only numEntries/numNodes). Default is false.
 * numEntries [optional]: Number of key-value entries per each client thread which should be used. Default is 100.
 * numRequests [optional]: Total number of request to be made against this session: reads + writes. If duration is specified this value is ignored. Default is 50000.
 * numThreads [optional]: The number of threads that will work on this slave. Default is 10.
 * opsCountStatusLog [optional]: Number of operations after which a log entry should be written. Default is 5000.
+* poolKeys [optional]: Keep all keys in a pool - do not generate the keys for each request anew. Default is true.
+* preferAsyncOperations [optional]: When executing bulk operations, prefer version with multiple async operations over native implementation. Default is false.
+* removePercentage [optional]: The frequency of removes (percentage). Default is 0%
+* replaceInvalidPercentage [optional]: In case we test replace performance, the frequency of replaces that should fail (percentage). Default is 40%
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
 * sharedKeys [optional]: By default each client thread operates on his private set of keys. Setting this to true introduces contention between the threads, the numThreads property says total amount of entries that are used by all threads. Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
 * transactionSize [optional]: Number of requests in one transaction. Default is 1.
+* useAtomics [optional]: If true, putIfAbsent and replace operations are used. Default is false.
+* useHistogramStatistics [optional]: The test will produce operation statistics in histogram. Default is false.
+* useSimpleStatistics [optional]: The test will produce operation statistics as average values. Default is true.
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
 * useTransactions [optional]: Specifies if the requests should be explicitely wrapped in transactions. By defaultthe cachewrapper is queried whether it does support the transactions, if it does,transactions are used, otherwise these are not.
 * writePercentage [optional]: Ratio of writes = PUT requests (percentage). Default is 20%
@@ -394,42 +565,64 @@ Waits until some event occurs. Note that the initial rehash is not recorded in t
 
 ## WebSessionBenchmark
 Benchmark where several client threads access cache limited by time or number of requests.
+* bulkSize [optional]: Number of keys inserted/retrieved within one operation. Applicable only when the cache wrappersupports bulk operations. Default is 1 (no bulk operations).
 * cacheSpecificKeyGenerator [optional]: Specifies whether the key generator is produced by a cache wrapper and therefore is product-specific. Default is false.
 * commitTransactions [optional]: Specifies whether the transactions should be committed (true) or rolled back (false). Default is true
 * duration [optional]: Benchmark duration. This takes precedence over numRequests. By default switched off.
 * entrySize [optional]: Size of the value in bytes. Default is 1000.
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
 * fixedKeys [optional]: The keys can be fixed for the whole test run period or we the set can change over time. Default is true = fixed.
+* generateHistogramRange [optional]: Generate a range for histogram with operations statistics (for use in next stress tests). Default is false.
 * keyGeneratorClass [optional]: Full class name of the key generator. Default is org.radargun.stressors.StringKeyGenerator.
+* keyGeneratorParam [optional]: Used to initialize the key generator. Null by default.
+* loadAllKeys [optional]: This option is valid only for sharedKeys=true. It forces local loading of all keys (not only numEntries/numNodes). Default is false.
 * numEntries [optional]: Number of key-value entries per each client thread which should be used. Default is 100.
 * numRequests [optional]: Total number of request to be made against this session: reads + writes. If duration is specified this value is ignored. Default is 50000.
 * numThreads [optional]: The number of threads that will work on this slave. Default is 10.
 * opsCountStatusLog [optional]: Number of operations after which a log entry should be written. Default is 5000.
+* poolKeys [optional]: Keep all keys in a pool - do not generate the keys for each request anew. Default is true.
+* preferAsyncOperations [optional]: When executing bulk operations, prefer version with multiple async operations over native implementation. Default is false.
+* removePercentage [optional]: The frequency of removes (percentage). Default is 0%
+* replaceInvalidPercentage [optional]: In case we test replace performance, the frequency of replaces that should fail (percentage). Default is 40%
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
 * sharedKeys [optional]: By default each client thread operates on his private set of keys. Setting this to true introduces contention between the threads, the numThreads property says total amount of entries that are used by all threads. Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
 * transactionSize [optional]: Number of requests in one transaction. Default is 1.
+* useAtomics [optional]: If true, putIfAbsent and replace operations are used. Default is false.
+* useHistogramStatistics [optional]: The test will produce operation statistics in histogram. Default is false.
+* useSimpleStatistics [optional]: The test will produce operation statistics as average values. Default is true.
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
 * useTransactions [optional]: Specifies if the requests should be explicitely wrapped in transactions. By defaultthe cachewrapper is queried whether it does support the transactions, if it does,transactions are used, otherwise these are not.
 * writePercentage [optional]: Ratio of writes = PUT requests (percentage). Default is 20%
 
 ## WebSessionWarmup
 Warmup stage for stress test benchmarks.
+* bulkSize [optional]: Number of keys inserted/retrieved within one operation. Applicable only when the cache wrappersupports bulk operations. Default is 1 (no bulk operations).
 * cacheSpecificKeyGenerator [optional]: Specifies whether the key generator is produced by a cache wrapper and therefore is product-specific. Default is false.
 * commitTransactions [optional]: Specifies whether the transactions should be committed (true) or rolled back (false). Default is true
 * duration [optional]: Benchmark duration. This takes precedence over numRequests. By default switched off.
 * entrySize [optional]: Size of the value in bytes. Default is 1000.
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
 * fixedKeys [optional]: The keys can be fixed for the whole test run period or we the set can change over time. Default is true = fixed.
+* generateHistogramRange [optional]: Generate a range for histogram with operations statistics (for use in next stress tests). Default is false.
 * keyGeneratorClass [optional]: Full class name of the key generator. Default is org.radargun.stressors.StringKeyGenerator.
+* keyGeneratorParam [optional]: Used to initialize the key generator. Null by default.
+* loadAllKeys [optional]: This option is valid only for sharedKeys=true. It forces local loading of all keys (not only numEntries/numNodes). Default is false.
 * numEntries [optional]: Number of key-value entries per each client thread which should be used. Default is 100.
 * numRequests [optional]: Total number of request to be made against this session: reads + writes. If duration is specified this value is ignored. Default is 50000.
 * numThreads [optional]: The number of threads that will work on this slave. Default is 10.
 * opsCountStatusLog [optional]: Number of operations after which a log entry should be written. Default is 5000.
+* poolKeys [optional]: Keep all keys in a pool - do not generate the keys for each request anew. Default is true.
+* preferAsyncOperations [optional]: When executing bulk operations, prefer version with multiple async operations over native implementation. Default is false.
+* removePercentage [optional]: The frequency of removes (percentage). Default is 0%
+* replaceInvalidPercentage [optional]: In case we test replace performance, the frequency of replaces that should fail (percentage). Default is 40%
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
 * sharedKeys [optional]: By default each client thread operates on his private set of keys. Setting this to true introduces contention between the threads, the numThreads property says total amount of entries that are used by all threads. Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
 * transactionSize [optional]: Number of requests in one transaction. Default is 1.
+* useAtomics [optional]: If true, putIfAbsent and replace operations are used. Default is false.
+* useHistogramStatistics [optional]: The test will produce operation statistics in histogram. Default is false.
+* useSimpleStatistics [optional]: The test will produce operation statistics as average values. Default is true.
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
 * useTransactions [optional]: Specifies if the requests should be explicitely wrapped in transactions. By defaultthe cachewrapper is queried whether it does support the transactions, if it does,transactions are used, otherwise these are not.
 * writePercentage [optional]: Ratio of writes = PUT requests (percentage). Default is 20%
@@ -446,20 +639,24 @@ Stage checking the write skew detection in transactional caches.
 
 ## XSReplCheck
 Checks data loaded in XSReplLoadStage.
+* checkEntryCount [optional]: Number of entries that will be checked in each step. Default is 1.
 * checkThreads [optional]: Number of thread per node which check data validity. Default is 1.
 * debugNull [optional]: If the GET request results in null response, call wrapper-specific functions to show debug info. Default is false.
 * deleted [optional]: If set to true, we are checking that the data are NOT in the cluster anymore. Default is false.
 * entrySize [mandatory]: Number of bytes carried in single entry.
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
-* extraEntries [optional]: Entries that have not the form key{number} but occur in the cluster. This string specifies a polynomial in number of slaves: 1,2,3 with 4 slaves would result in 1 + 2*4 + 3*4*4 = 57 extra entries.Defaults to 0.
+* extraEntries [optional]: Entries that do not have the expected form but occur in the cluster. This string specifies a polynomial in number of slaves: 1,2,3 with 4 slaves would result in 1 + 2*4 + 3*4*4 = 57 extra entries.Defaults to 0.
 * failOnNull [optional]: If entry is null, fail immediatelly. Default is false.
+* firstEntryOffset [optional]: Index of key of first entry. This number will be multiplied by slaveIndex. Default is 0.
 * ignoreSum [optional]: Usually the test checks that sum of local nodes = numOwners * numEntries + extraEntries.This option disables such behaviour. Default is false.
 * liveSlavesHint [optional]: Hint how many slaves are currently alive - if set to > 0 then the query for amount of entries inthis cache is postponed until the cache appears to be fully replicated. By default this is disabled.
 * logChecksCount [optional]: Number of queries after which a DEBUG log message is printed. Default is 10000.
-* numEntries [mandatory]: Number of entries with key in form key{number} in the cache.
+* memoryOnly [optional]: If the cache wrapper supports persistent storage and this is set to true, the check will be executed only against in-memory data. Default is false.
+* numEntries [mandatory]: Number of entries with key in form specified by the last used key generator, in the cache.
 * numOwners [optional]: Number of owners of one key (primary + backups). If negative the number is multiplied by cluster size, therefore, -1 means full replication. Default is -1.
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
+* stepEntryCount [optional]: Number of entries stepped in each step. Default is 1.
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
 * valuePostFix [optional]: Postfix part of the value contents. Default is empty string.
 
