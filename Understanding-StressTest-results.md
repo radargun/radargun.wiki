@@ -1,0 +1,37 @@
+In the CsvGenerationStage executed after StressTestStage RadarGun produces some CSV files with the results. Here we describe the meaning of the columns - some of them may not be present.
+
+Below are the general columns not related to any request type:
+
+* SLAVE_INDEX: the node which produced this row
+* ITERATION: In ClientStressTestStage or when using StressTest.statisticsPeriod > 0 the test execution is divided into several iterations
+* DURATION: Total amount of nanoseconds all requests took. The stressor threads do only minimal amount of work besides the requests themselves, therefore, this number should be near to the test duration * number of threads.
+* FAILURES: Amount of requests that have failed
+* THREADS: Amount of stressor threads participating in the test
+* REQ_PER_SEC: If the node executed only these requests (including transactions), how many of them would it execute. Computed THREADS * TOTAL_REQUESTS / DURATION (scaled to requests per second).
+* REQ_PER_SEC_NET: If the node executed only these requests (and without transactions), how many of them would it execute. This is computed in the same way as REQ_PER_SEC but we don't include the the time spend starting and committing/rolling back transactions into the DURATION part.
+
+There are several requests type that the StressTest may issue depending on the configuration - sometimes the request type includes the result value:
+* READ, READ_NULL: Read returning existing value or null, respectively
+* WRITE
+* REMOVE
+* REMOVE_VALID, REMOVE_INVALID: conditional remove which is expected to succeed or fail, respectively
+* PUT_IF_ABSENT_IS_ABSENT, PUT_IF_ABSENT_NOT_ABSENT
+* REPLACE_VALID, REPLACE_INVALID: conditional remove which is expected to succeed or fail, respectively
+* GET_ALL: native implementation of bulk read
+* GET_ALL_VIA_ASYNC: bulk read implemented by several asynchronous requests
+* PUT_ALL: native implementation of bulk write
+* PUT_ALL_VIA_ASYNC: bulk write implemented by several asynchronous requests
+* REMOVE_ALL: native implementation of bulk remove
+* REMOVE_ALL_VIA_ASYNC: bulk remove implemented by several asynchronous requests
+* QUERY
+* TRANSACTION: this "request type" gathers all the time spent starting and committing/rolling back transactions
+
+For each request type there are several values:
+* _REQUEST__COUNT: total number of requests
+* _REQUEST__ERRORS: number of failed requests
+* _REQUEST_S_PER_SEC: THREADS * _REQUEST__COUNT / _REQUEST__DURATION (scaled to requests per second) where _REQUEST__DURATION is the time spent executing the requests and starting + ending the transaction. This value is imprecise for transactions which include multiple requests because currently the transactional overhead is added only to the last request in the transaction.
+* _REQUEST__DURATION_NET: time spent executing the requests themselves, without transactional overhead, in nanoseconds
+* _REQUEST_S_PER_SEC_NET: THREADS * _REQUEST__COUNT / _REQUEST__DURATION_NET (scaled to requests per second)
+* _REQUEST__MEAN/_REQUEST__AVG: Average request duration in nanoseconds
+* _REQUEST__CI: 95% confidence interval for the true value of request latency
+* _REQUEST__M2: sum of (x - mean)^2. Standard error is sqrt(M2/(COUNT - 1)). Used in further statistics aggregation.
