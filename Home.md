@@ -26,6 +26,7 @@ All documentation for the project is maintained on this wiki.
 * [[Using The Scripts]]
 * [[Coherence Plugin Setup]]
 * [[Distributed Benchmarks]]
+* [[Understanding StressTest results]]
 * [[Writing Custom Plugins]]
 * [[Measuring Distribution]]
 * [[Benchmarking JTA Performance]]
