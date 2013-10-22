@@ -29,9 +29,10 @@ There are several requests type that the StressTest may issue depending on the c
 For each request type there are several values:
 * _REQUEST__COUNT: total number of requests
 * _REQUEST__ERRORS: number of failed requests
-* _REQUEST_S_PER_SEC: THREADS * _REQUEST__COUNT / _REQUEST__DURATION (scaled to requests per second) where _REQUEST__DURATION is the time spent executing the requests and starting + ending the transaction. This value is imprecise for transactions which include multiple requests because currently the transactional overhead is added only to the last request in the transaction.
 * _REQUEST__DURATION_NET: time spent executing the requests themselves, without transactional overhead, in nanoseconds
+* _REQUEST__TX_OVERHEAD: time spent starting and ending transactions, in nanoseconds. 
+* _REQUEST_S_PER_SEC: THREADS * _REQUEST__COUNT / _REQUEST__DURATION_TX (scaled to requests per second). This value is imprecise for transactions which include multiple requests because currently the transactional overhead is added only to the last request in the transaction.
 * _REQUEST_S_PER_SEC_NET: THREADS * _REQUEST__COUNT / _REQUEST__DURATION_NET (scaled to requests per second)
-* _REQUEST__MEAN/_REQUEST__AVG: Average request duration in nanoseconds
-* _REQUEST__CI: 95% confidence interval for the true value of request latency
-* _REQUEST__M2: sum of (x - mean)^2. Standard error is sqrt(M2/(COUNT - 1)). Used in further statistics aggregation.
+* _REQUEST__MEAN_NET/_REQUEST__AVG_NET: Average request duration in nanoseconds
+* _REQUEST__MEAN_TX/_REQUEST__AVG_TX: Average request + transaction duration in nanoseconds
+* _REQUEST__M2_NET/_REQUEST__M2_TX: sum of (x - mean)^2. Standard error is sqrt(M2/(COUNT - 1)). Used in further statistics aggregation.
