@@ -39,12 +39,14 @@ For each request type there are several values:
 
 ### Example 1: Non-transactional
 * WRITE takes 10 ms
+
 Result: WRITES_PER_SEC_NET=100, WRITES_PER_SEC=100
 
 ### Example 2: Transactional, single request per transaction
 * START_TX takes 1 ms
 * WRITE takes 2 ms
 * COMMIT_TX takes 7 ms
+
 Result: WRITES_PER_SEC_NET=500, WRITES_PER_SEC=100 (the whole sequence took 10 ms), TRANSACTIONS_PER_SEC=100
 
 ### Example 3: Transactional, multiple requests per transaction
