@@ -36,3 +36,19 @@ For each request type there are several values:
 * _REQUEST__MEAN_NET/_REQUEST__AVG_NET: Average request duration in nanoseconds
 * _REQUEST__MEAN_TX/_REQUEST__AVG_TX: Average request + transaction duration in nanoseconds
 * _REQUEST__M2_NET/_REQUEST__M2_TX: sum of (x - mean)^2. Standard error is sqrt(M2/(COUNT - 1)). Used in further statistics aggregation.
+
+### Example 1: Non-transactional
+WRITE takes 10 ms
+Result: WRITES_PER_SEC_NET=100, WRITES_PER_SEC=100
+### Example 2: Transactional, single request per transaction
+START_TX takes 1 ms
+WRITE takes 2 ms
+COMMIT_TX takes 7 ms
+Result: WRITES_PER_SEC_NET=500, WRITES_PER_SEC=100 (the whole sequence took 10 ms), TRANSACTIONS_PER_SEC=100
+### Example 3: Transactional, multiple requests per transaction
+START_TX takes 1 ms
+READ takes 5 ms
+WRITE takes 2 ms
+COMMIT_TX takes 17 ms
+Here it is a bit more complicated. It's unclear how the transaction overhead should be accounted to the two requests - therefore, the last command in the transaction is chosen.
+Result: READS_PER_SEC_NET=200, READS_PER_SEC=200, WRITES_PER_SEC_NET=500, WRITES_PER_SEC=50, TRANSACTIONS_PER_SEC=40
