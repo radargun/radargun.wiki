@@ -21,6 +21,7 @@ Please use [GitHub's IssueTracker](https://github.com/radargun/radargun/issues).
 All documentation for the project is maintained on this wiki.
 
 ### Users Documentation
+General:
 * [[Five Minute Tutorial]]
 * [Video](http://vimeo.com/album/1968418/video/44718099) presentation on RadarGun
 * [[Using The Scripts]]
@@ -29,8 +30,8 @@ All documentation for the project is maintained on this wiki.
 * [[Understanding StressTest results]]
 * [[Measuring Distribution]]
 * [[Benchmarking JTA Performance]]
-* Plugin-specific:
-** [[Coherence Plugin Setup]]
+Plugin-specific:
+* [[Coherence Plugin Setup]]
 
 ### Developer Documentation
 * [[Design Documentation]]
