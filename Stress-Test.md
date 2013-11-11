@@ -14,15 +14,7 @@ This is a benchmark that simulates web session replication within a cluster of w
 * duration [`-1`] - if a value is set then the benchmark will be run for the specified duration and the numberOfRequests attribute is ignored. The value can be specified in several ways: `4000` means `4000 milliseconds`; `45s` means `45 seconds`; `5m` means `5 minutes`; etc.
 
 # Output
-The generated CSV file contains following columns:
-
-* `DURATION`: readDuration + writeDuration; the total amount of time (millis) spent by all(i.e. sum) the threads this node in put and get operations 
-* `REQ_PER_SEC`: (readCount + writeCount) / ((DURATION/numOfThreads)/1000.0) - average number of requests executed within a second on this node (by all threads, cumulated)  
-* `READS_PER_SEC`: readCount / ((readDuration/numOfThreads)/1000.0); 
-* `WRITES_PER_SEC`: writeCount / ((writeDuration/numOfThreads)/1000.0);
-* `READ_COUNT`: readCount, total number of reads
-* `WRITE_COUNT`: writeCount, total number of writes
-* `FAILURES`: number of operations(either put or get) that failed. This should be normally 0.
+You can find more about the generated CSV files in [[Understanding StressTest results]].
 
 # Collision and contention
 
