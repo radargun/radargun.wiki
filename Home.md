@@ -22,16 +22,17 @@ All documentation for the project is maintained on this wiki.
 
 ### Users Documentation
 * [[Five Minute Tutorial]]
+* [Video](http://vimeo.com/album/1968418/video/44718099) presentation on RadarGun
 * [[Using The Scripts]]
-* [[Coherence Plugin Setup]]
 * [[Distributed Benchmarks]]
+* [[Stages reference|Stages]]
 * [[Understanding StressTest results]]
-* [[Writing Custom Plugins]]
 * [[Measuring Distribution]]
 * [[Benchmarking JTA Performance]]
-* [[Stages reference|Stages]]
-* [Video](http://vimeo.com/album/1968418/video/44718099) presentation on RadarGun
+* Plugin-specific:
+** [[Coherence Plugin Setup]]
 
 ### Developer Documentation
 * [[Design Documentation]]
 * [[Building Binaries]]
+* [[Writing Custom Plugins]]
