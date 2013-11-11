@@ -26,6 +26,7 @@ General:
 * [Video](http://vimeo.com/album/1968418/video/44718099) presentation on RadarGun
 * [[Using The Scripts]]
 * [[Distributed Benchmarks]]
+* [[Stress Test]] - the most often used testing stage
 * [[Stages reference|Stages]]
 * [[Understanding StressTest results]]
 * [[Measuring Distribution]]
