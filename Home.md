@@ -31,6 +31,7 @@ General:
 * [[Stages reference|Stages]]
 * [[Measuring Distribution]] of entries across nodes
 * [[Benchmarking JTA Performance]]
+
 Plugin-specific:
 * [[Coherence Plugin Setup]]
 
