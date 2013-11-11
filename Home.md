@@ -22,7 +22,6 @@ All documentation for the project is maintained on this wiki.
 
 ### Users Documentation
 * [[Five Minute Tutorial]]
-* [Blog](http://mirceamarkus.blogspot.com/search/label/Radargun)
 * [[Using The Scripts]]
 * [[Coherence Plugin Setup]]
 * [[Distributed Benchmarks]]
