@@ -1,0 +1,51 @@
+= Introduction
+
+This is a benchmark that simulates web session replication within a cluster of web container. On each node, several threads are started. These threads load some entries into the cache and execute requests on the keys.
+In next paragraphs we will describe the common use cases and how to configure the stress test to do that. For full description of parameters see https://github.com/radargun/radargun/wiki/Stages#stresstest[Stages reference]
+
+= Entry access pattern
+
+== No conflict on keys
+This is the default configuration. Each of 10 stressor threads owns unique set of keys and randomly does requests to these keys. Therefore, no locking conflict can occur. As you have 10 threads, each owning 100 entries, the test uses 1000 entries per node. In a cluster of 4 nodes, the cache will contain 4000 entries.
+This test is executed for 5 minutes.
+
++<StressTest duration="5m" numThreads="10" numEntries="100"/>+
+
+== Conflicting keys
+If you want to test the performance if key conflicts occur, simply set +sharedKeys+ to +true+. Then all +numEntries+ will be accessed by all stressors in the cluster. The same number of entries but with conflicts will be used with this config:
+
++<StressTest duration="5m" numThreads="10" numEntries="4000" sharedKeys="true"/>+
+
+== Changing keys
+By default, all the keys are loaded into the cache prior to starting to gather the performance statistics. However, sometimes you don't want to overwrite the old keys all the time, and want to change the set of accessed keys. Then, you should change the +fixedKeys+ to false.
+In this scenario, each entry has a scheduled removal time. The lifespan is controlled by +entryLifespan+; note that this is only maximal value, the actual lifespan of each entry is random with decreasing probability.
+After the stressor thread detects that the lifespan of the entry was exceeded, it removes the entry. The stressor tries to keep the numEntries written by this stressor - if there are less entries (because these have been removed), it adds a new entry. Otherwise, it overwrites one of the entries.
+Note that you can't use +sharedKeys=true+ and +fixedKeys=false+ simultaneously. The configuration itself looks simple:
+
++<StressTest duration="5m" numThreads="10" numEntries="100" fixedKeys="false"/>+
+
+== Read/Write/Remove ratio
+There are two option for controlling the ratio of operations executed on the cache. These are +writePercentage+ and +removePercentage+. There's no option readPercentage - this is simply the complement of the former two operations.
+For executing 30 % writes, 20 % removes and 50 % reads use
+
++<StressTest duration="5m" writePercentage="30" removePercentage="20" />+
+
+== Atomic (conditional) operations
+When the used product (plugin) supports the +AtomicOperationsCapable+ feature you may test these conditional operations as well. The supported ones are conditional replace, putIfAbsent and conditional remove. You may start testing such operations by setting +useAtomics+ to true.
+However, the performance of these operation may be dependent on the operations outcome. Therefore, the stressor keeps the current values in the cache (this may double memory requirements!) and we add two options +removeInvalidPercentage+ and +replaceInvalidPercentage+. Then, the operation logic is as follows:
+* If there's null in the cache, the stressor always executes putIfAbsent (and this is successful)
+Otherwise:
+* in +writePercentage+ cases putIfAbsent is executed (but this should fail)
+* in +removePercentage+ cases remove with correct conditional value is executed
+* in +removeInvalidPercentage+ cases the stressor executes remove with random value (most probably not the correct one)
+* in +replaceInvalidPercentage+ cases it executes replace with random value
+* in rest of the cases it executes correct replace operation
+As you may have noted, get operations are not executed in this settings. Also keep in mind that +sharedKeys+ are not supported for atomic operation (as the stressor cannot know what's the current value).
+Here is an example configuration:
+
++<StressTest duration="5m" useAtomics="true" writePercentage="10" removePercentage="20" removeInvalidPercentage="10" replaceInvalidPercentage="10" />+
+
+You might think that there are 50 % of valid replace operations, but in fact 20 % of operations end up with entry having null value. Therefore, this leads to equation p = (1 - p) * 0.2 => there will be p = 16.6 % successful putIfAbsent operations and removes, 8.3 % of invalid removes, replaces or putIfAbsents, and 41.6 % of valid replaces.
+
+= Output
+You can find more about the generated CSV files in [[Understanding StressTest results]].
