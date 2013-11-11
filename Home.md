@@ -27,9 +27,9 @@ General:
 * [[Using The Scripts]]
 * [[Distributed Benchmarks]]
 * [[Stress Test]] - the most often used testing stage
-* [[Stages reference|Stages]]
 * [[Understanding StressTest results]]
-* [[Measuring Distribution]]
+* [[Stages reference|Stages]]
+* [[Measuring Distribution]] of entries across nodes
 * [[Benchmarking JTA Performance]]
 Plugin-specific:
 * [[Coherence Plugin Setup]]
