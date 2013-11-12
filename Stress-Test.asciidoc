@@ -88,10 +88,14 @@ With default settings, the results are provided as single set of metrics - for o
 If you want to see the histogram of requests' latencies, the setup is a bit more complicated. You have to run a short (e.g. 1 minute) stress test first where you gather a sample of the latencies. Results from this stage are not published anywhere, but the histograms initialize its buckets from these data.
 Then you should clear up the cluster and start the real test stage.
 
-+<StressTest duration="1m" generateHistogramRange="true"/>+
-+<ClearCluster />
-+<StressTest duration="5m" useHistogramStatistics="true"/>+
+----------------------
+<StressTest duration="1m" generateHistogramRange="true"/>
+<ClearCluster />
+<StressTest duration="5m" useHistogramStatistics="true"/>
+----------------------
 
 In other setup you'd like to see if the latency/throughput changes during the test execution. For this case you should setup the +statisticsPeriod+. This will provide results for each period separately (you can find the values plotted in the report). Note that there may be the "last period" with few results - you may ignore this value (eventually the code should be fixed to detect this).
 
-+<StressTest duration="5m" statisticsPeriod="1m"/>+
+------------------------
+<StressTest duration="5m" statisticsPeriod="1m"/>
+------------------------
