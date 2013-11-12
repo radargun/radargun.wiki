@@ -15,7 +15,9 @@ This test is executed for 5 minutes.
 == Conflicting keys
 If you want to test the performance if key conflicts occur, simply set +sharedKeys+ to +true+. Then all +numEntries+ will be accessed by all stressors in the cluster. The same number of entries but with conflicts will be used with this config:
 
-+<StressTest duration="5m" numThreads="10" numEntries="4000" sharedKeys="true"/>+
+---------------------
+<StressTest duration="5m" numThreads="10" numEntries="4000" sharedKeys="true"/>
+---------------------
 
 == Changing keys
 By default, all the keys are loaded into the cache prior to starting to gather the performance statistics. However, sometimes you don't want to overwrite the old keys all the time, and want to change the set of accessed keys. Then, you should change the +fixedKeys+ to false.
@@ -23,13 +25,17 @@ In this scenario, each entry has a scheduled removal time. The lifespan is contr
 After the stressor thread detects that the lifespan of the entry was exceeded, it removes the entry. The stressor tries to keep the numEntries written by this stressor - if there are less entries (because these have been removed), it adds a new entry. Otherwise, it overwrites one of the entries.
 Note that you can't use +sharedKeys=true+ and +fixedKeys=false+ simultaneously. The configuration itself looks simple:
 
-+<StressTest duration="5m" numThreads="10" numEntries="100" fixedKeys="false"/>+
+-----------------------
+<StressTest duration="5m" numThreads="10" numEntries="100" fixedKeys="false"/>
+-----------------------
 
 == Read/Write/Remove ratio
 There are two attributes for controlling the ratio of operations executed on the cache. These are +writePercentage+ and +removePercentage+. There's no attribute readPercentage - this is simply the complement of the former two operations.
 For executing 30 % writes, 20 % removes and 50 % reads use
 
-+<StressTest duration="5m" writePercentage="30" removePercentage="20" />+
+-------------------
+<StressTest duration="5m" writePercentage="30" removePercentage="20" />
+-------------------
 
 == Transactions
 RadarGun supports transactions - you can find more info about that in https://github.com/radargun/radargun/wiki/Benchmarking-JTA-performance[Benchmarking JTA performance] article.
@@ -37,7 +43,9 @@ By default, StressTest checks if the cache wrapper has transactions configured i
 The number of operations in single transaction is controlled by +transactionSize+ attribute. Another attribute +commitTransactions+ specifies whether the transactions should be committed or rolled back.
 
 Example: 
-+<StressTest duration="5m" useTransactions="true" transactionSize="10" />+
+-------------------------
+<StressTest duration="5m" useTransactions="true" transactionSize="10" />
+-------------------------
 
 == Atomic (conditional) operations
 When the used cache wrapper (product, plugin) supports the +AtomicOperationsCapable+ feature you may test these conditional operations as well. The supported ones are conditional replace, putIfAbsent and conditional remove. You may start testing such operations by setting +useAtomics+ to true.
@@ -52,7 +60,9 @@ Otherwise:
 As you may have noted, get operations are not executed in this settings. Also keep in mind that +sharedKeys+ are not supported for atomic operation (as the stressor cannot know what's the current value).
 Here is an example configuration:
 
-+<StressTest duration="5m" useAtomics="true" writePercentage="10" removePercentage="20" removeInvalidPercentage="10" replaceInvalidPercentage="10" />+
+---------------------
+<StressTest duration="5m" useAtomics="true" writePercentage="10" removePercentage="20" removeInvalidPercentage="10" replaceInvalidPercentage="10" />
+---------------------
 
 You might think that there are 50 % of valid replace operations, but in fact 20 % of operations end up with entry having null value. Therefore, this leads to equation p = (1 - p) * 0.2 => there will be p = 16.6 % successful putIfAbsent operations and removes, 8.3 % of invalid removes, replaces or putIfAbsents, and 41.6 % of valid replaces.
 
@@ -60,16 +70,22 @@ You might think that there are 50 % of valid replace operations, but in fact 20 
 The cache wrapper can support another type of operations, called bulk operations. Increasing +bulkSize+ makes the stressor use requests which send multiple writes/reads in single operation.
 Such bulk operation may be implemented by multiple asynchronous requests (waiting until all of them complete). By default the cache wrapper should try to execute the native bulk operations, with +preferAsyncOperations+ set to +true+ it should use the asynchronous ones.
 
-+<StressTest duration="5m" bulkSize="10" preferAsyncOperations="false" />+
+----------------------
+<StressTest duration="5m" bulkSize="10" preferAsyncOperations="false" />
+----------------------
 
 = Used entries
 By default RadarGun uses random 1000-byte arrays as values for the entries. The length can be modified by setting the +entrySize+ (right, it should be rather called valueSize). Multiple sizes of entries are supported as well - for 1:4 ratio of 1kB and 2kB values you may specify
 
-+<StressTest duration="5m" entrySize="1: 1024, 4: 2048" />+
+-------------------
+<StressTest duration="5m" entrySize="1: 1024, 4: 2048" />
+-------------------
 
 You may use percents as well, for example for 20 % of 1kB entries, 30 % of 2kB entries and the rest (50 %) of 4kB entries you should specify
 
-+<StressTest duration="5m" entrySize="20%: 1024, 30%: 2048, 1: 4096" />+
+-------------------
+<StressTest duration="5m" entrySize="20%: 1024, 30%: 2048, 1: 4096" />
+-------------------
 
 When specifying percents, it's recommended to use the form with one entry without percentage specification (above the 1 holds for weight ratio from the rest). This is because of imprecise floating point arithmetic involved which could result in 50 % + 50 % = 100.0000001 %.
 
