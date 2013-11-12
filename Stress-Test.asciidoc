@@ -2,6 +2,7 @@
 
 This is a benchmark that simulates web session replication within a cluster of web container. On each node, several threads are started. These threads load some entries into the cache and execute requests on the keys.
 In next paragraphs we will describe the common use cases and how to configure the stress test to do that. For full description of parameters see https://github.com/radargun/radargun/wiki/Stages#stresstest[Stages reference]
+Note that StressTest should be preceded by StressTestWarmup to heat up the cache. The warmup should have the same parameters as the following StressTest in order to use the same code paths. After warmup (and before StressTest) the cache should be also cleared with ClearCluster stage.
 
 = Entry access pattern
 
@@ -79,6 +80,18 @@ For multiple entry sizes it may be convenient to specify the total sum of all va
 There are two more attributes for changing of the key format - +keyGeneratorClass+ and +keyGeneratorParam+. The default key generator transforms key ids into strings in format +key_%016X+ - the +%016X+ means zero-padded 16-character long number in hexadecimal format. You can alter this format with the +keyGeneratorParam+ attribute.
 Another keyGeneratorClass available is +org.radargun.stressors.CargoKeyGenerator+. This provides objects with the key id and random byte array with length specified by +keyGeneratorParam+ attribute. Simpler version +org.radargun.stressors.ObjectKeyGenerator+ holds only the key id (no byte array cargo included).
 
-= Results
+= Gathering statistics and results
 In order to provide results, StressTest must be eventually followed by https://github.com/radargun/radargun/wiki/Stages#csvreportgeneration[CsvReportGeneration] stage. Then, after all benchmarks finish you'll find the report in the results directory (unless you specify otherwise).
 You can find more about the generated CSV files in https://github.com/radargun/radargun/wiki/Understanding-StressTest-results[Understanding StressTest results].
+
+With default settings, the results are provided as single set of metrics - for one StressTest stage you get one average latency/throughput value.
+If you want to see the histogram of requests' latencies, the setup is a bit more complicated. You have to run a short (e.g. 1 minute) stress test first where you gather a sample of the latencies. Results from this stage are not published anywhere, but the histograms initialize its buckets from these data.
+Then you should clear up the cluster and start the real test stage.
+
++<StressTest duration="1m" generateHistogramRange="true"/>+
++<ClearCluster />
++<StressTest duration="5m" useHistogramStatistics="true"/>+
+
+In other setup you'd like to see if the latency/throughput changes during the test execution. For this case you should setup the +statisticsPeriod+. This will provide results for each period separately (you can find the values plotted in the report). Note that there may be the "last period" with few results - you may ignore this value (eventually the code should be fixed to detect this).
+
++<StressTest duration="5m" statisticsPeriod="1m"/>+
