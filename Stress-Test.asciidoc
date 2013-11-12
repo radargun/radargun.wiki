@@ -9,8 +9,9 @@ Note that StressTest should be preceded by StressTestWarmup to heat up the cache
 == No conflict on keys
 This is the default configuration. Each of 10 stressor threads owns unique set of keys and randomly does requests to these keys. Therefore, no locking conflict can occur. As you have 10 threads, each owning 100 entries, the test uses 1000 entries per node. In a cluster of 4 nodes, the cache will contain 4000 entries.
 This test is executed for 5 minutes.
-
-+<StressTest duration="5m" numThreads="10" numEntries="100"/>+
+-------------------
+<StressTest duration="5m" numThreads="10" numEntries="100"/>+
+-------------------
 
 == Conflicting keys
 If you want to test the performance if key conflicts occur, simply set +sharedKeys+ to +true+. Then all +numEntries+ will be accessed by all stressors in the cluster. The same number of entries but with conflicts will be used with this config:
