@@ -1,9 +1,11 @@
 ## CheckBackgroundStressors
 Stage that checks the progress in background stressors and fails if something went wrong.
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
+* resumeAfterChecked [optional]: Resume writers after we have stopped them in order to let checkers check everything. Default is false.
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
+* waitUntilChecked [optional]: Do not write additional operations until all operations are confirmed. Default is false.
 
 ## CheckData
 Stage for checking presence or absence of data uploaded by BackgroundStressors
@@ -40,18 +42,22 @@ Controls which topology events have (not) happened recently
 ## ClearCluster
 Removes all data from the cache
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
+* local [optional]: Execute local variant of clear on each slave. Default value is true.
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
 
 ## ClientStressTest
 Repeats the StressTest logic with increasing amount of client threads.
+* bucketPolicy [optional]: Which buckets will the stressors use. Available is 'none' (no buckets = null),'thread' (each thread will use bucked_/threadId/) or 'all:/bucketName/' (all threads will use bucketName). Default is 'none'.
 * bulkSize [optional]: Number of keys inserted/retrieved within one operation. Applicable only when the cache wrappersupports bulk operations. Default is 1 (no bulk operations).
 * cacheSpecificKeyGenerator [optional]: Specifies whether the key generator is produced by a cache wrapper and therefore is product-specific. Default is false.
 * commitTransactions [optional]: Specifies whether the transactions should be committed (true) or rolled back (false). Default is true
 * duration [optional]: Benchmark duration. This takes precedence over numRequests. By default switched off.
+* entryLifespan [optional]: With fixedKeys=false, maximum lifespan of an entry. Default is 1 hour.
 * entrySize [optional]: Size of the value in bytes. Default is 1000.
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
+* expectLostKeys [optional]: Due to configuration (eviction, expiration), some keys may spuriously disappear. Do not issue a warning for this situation. Default is false.
 * fixedKeys [optional]: The keys can be fixed for the whole test run period or we the set can change over time. Default is true = fixed.
 * generateHistogramRange [optional]: Generate a range for histogram with operations statistics (for use in next stress tests). Default is false.
 * increment [optional]: Number of threads which should be added in each iteration. Default is 1.
@@ -60,6 +66,7 @@ Repeats the StressTest logic with increasing amount of client threads.
 * keyGeneratorParam [optional]: Used to initialize the key generator. Null by default.
 * loadAllKeys [optional]: This option is valid only for sharedKeys=true. It forces local loading of all keys (not only numEntries/numNodes). Default is false.
 * maxThreads [mandatory]: Maximum number of threads this will be run with.
+* numBytes [optional]: Applicable only with fixedKeys=false, makes sense for entrySize with multiple values. Replaces numEntries; requested number of bytes in values set by the stressor. By default not set.
 * numEntries [optional]: Number of key-value entries per each client thread which should be used. Default is 100.
 * numRequests [optional]: Total number of request to be made against this session: reads + writes. If duration is specified this value is ignored. Default is 50000.
 * numThreads [optional]: The number of threads that will work on this slave. Default is 10.
@@ -71,12 +78,15 @@ Repeats the StressTest logic with increasing amount of client threads.
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
 * sharedKeys [optional]: By default each client thread operates on his private set of keys. Setting this to true introduces contention between the threads, the numThreads property says total amount of entries that are used by all threads. Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
+* statisticsPeriod [optional]: Period of single statistics result. By default periodic statistics are not used.
 * transactionSize [optional]: Number of requests in one transaction. Default is 1.
 * useAtomics [optional]: If true, putIfAbsent and replace operations are used. Default is false.
 * useHistogramStatistics [optional]: The test will produce operation statistics in histogram. Default is false.
 * useSimpleStatistics [optional]: The test will produce operation statistics as average values. Default is true.
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
 * useTransactions [optional]: Specifies if the requests should be explicitely wrapped in transactions. By defaultthe cachewrapper is queried whether it does support the transactions, if it does,transactions are used, otherwise these are not.
+* valueGeneratorClass [optional]: Full class name of the value generator. Default is org.radargun.stressors.ByteArrayValueGenerator if useAtomics=false and org.radargun.stressors.WrappedArrayValueGenerator otherwise.
+* valueGeneratorParam [optional]: Used to initialize the value generator. Null by default.
 * writePercentage [optional]: Ratio of writes = PUT requests (percentage). Default is 20%
 
 ## ClusterValidation
@@ -97,19 +107,23 @@ Generates report in CSV format from the latest StressTest results
 
 ## DataForQuery
 Stage which executes puts/gets indexed entries against index enabled cache.
+* bucketPolicy [optional]: Which buckets will the stressors use. Available is 'none' (no buckets = null),'thread' (each thread will use bucked_/threadId/) or 'all:/bucketName/' (all threads will use bucketName). Default is 'none'.
 * bulkSize [optional]: Number of keys inserted/retrieved within one operation. Applicable only when the cache wrappersupports bulk operations. Default is 1 (no bulk operations).
 * cacheSpecificKeyGenerator [optional]: Specifies whether the key generator is produced by a cache wrapper and therefore is product-specific. Default is false.
 * commitTransactions [optional]: Specifies whether the transactions should be committed (true) or rolled back (false). Default is true
 * dataPath [optional]: Specifies the full path of the property file which contains different words for querying. No default value is provided. This property is mandatory.
 * duration [optional]: Benchmark duration. This takes precedence over numRequests. By default switched off.
+* entryLifespan [optional]: With fixedKeys=false, maximum lifespan of an entry. Default is 1 hour.
 * entrySize [optional]: Size of the value in bytes. Default is 1000.
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
+* expectLostKeys [optional]: Due to configuration (eviction, expiration), some keys may spuriously disappear. Do not issue a warning for this situation. Default is false.
 * fixedKeys [optional]: The keys can be fixed for the whole test run period or we the set can change over time. Default is true = fixed.
 * generateHistogramRange [optional]: Generate a range for histogram with operations statistics (for use in next stress tests). Default is false.
 * isWildCard [optional]: Specifies whether the key generation should be done according to wildcard logic or no. Default is false.
 * keyGeneratorClass [optional]: Full class name of the key generator. Default is org.radargun.stressors.StringKeyGenerator.
 * keyGeneratorParam [optional]: Used to initialize the key generator. Null by default.
 * loadAllKeys [optional]: This option is valid only for sharedKeys=true. It forces local loading of all keys (not only numEntries/numNodes). Default is false.
+* numBytes [optional]: Applicable only with fixedKeys=false, makes sense for entrySize with multiple values. Replaces numEntries; requested number of bytes in values set by the stressor. By default not set.
 * numEntries [optional]: Number of key-value entries per each client thread which should be used. Default is 100.
 * numRequests [optional]: Total number of request to be made against this session: reads + writes. If duration is specified this value is ignored. Default is 50000.
 * numThreads [optional]: The number of threads that will work on this slave. Default is 10.
@@ -122,12 +136,15 @@ Stage which executes puts/gets indexed entries against index enabled cache.
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
 * sharedKeys [optional]: By default each client thread operates on his private set of keys. Setting this to true introduces contention between the threads, the numThreads property says total amount of entries that are used by all threads. Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
+* statisticsPeriod [optional]: Period of single statistics result. By default periodic statistics are not used.
 * transactionSize [optional]: Number of requests in one transaction. Default is 1.
 * useAtomics [optional]: If true, putIfAbsent and replace operations are used. Default is false.
 * useHistogramStatistics [optional]: The test will produce operation statistics in histogram. Default is false.
 * useSimpleStatistics [optional]: The test will produce operation statistics as average values. Default is true.
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
 * useTransactions [optional]: Specifies if the requests should be explicitely wrapped in transactions. By defaultthe cachewrapper is queried whether it does support the transactions, if it does,transactions are used, otherwise these are not.
+* valueGeneratorClass [optional]: Full class name of the value generator. Default is org.radargun.stressors.ByteArrayValueGenerator if useAtomics=false and org.radargun.stressors.WrappedArrayValueGenerator otherwise.
+* valueGeneratorParam [optional]: Used to initialize the value generator. Null by default.
 * writePercentage [optional]: Ratio of writes = PUT requests (percentage). Default is 20%
 
 ## DestroyWrapper
@@ -152,9 +169,10 @@ Stage which executes a MapReduce Task against all keys in the cache.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
 
-## GenerateChart
+## GenerateReport
 Stage that generates a chart from a set of csv files.
 * csvFilesDirectory [optional]: Path to directory where are the (input) CSV files. Default is 'reports'.
+* name [optional]: Name (prefix) for the report.
 * reportDirectory [optional]: Path to directory where the report (output) should be generated. Default is 'reports'.
 
 ## IsolationLevelCheck
@@ -212,6 +230,7 @@ Shutdowns or kills (simulates node crash) one or more nodes.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
 * tearDown [optional]: If set to true, the nodes should be shutdown. Default is false = simulate node crash.
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
+* waitForDelayed [optional]: If set, the stage will not kill any node but will wait until the delayed execution is finished. Default is false
 
 ## LoadFile
 Loads the contents of a file into the cache.
@@ -229,6 +248,8 @@ Loads the contents of a file into the cache.
 Stage which executes a MapReduce Task against all keys in the cache.
 * collatorFqn [optional]: Fully qualified class name of the org.infinispan.distexec.mapreduce.Collator implementation to execute. The default is null.
 * collatorParams [optional]: A String in the form of 'methodName:methodParameter;methodName1:methodParameter1' that allows invoking a method on the Collator Object. The method must be public and take a String parameter. The default is null.
+* combinerFqn [optional]: Fully qualified class name of the org.infinispan.distexec.mapreduce.Reducer implementation to use as a combiner.
+* combinerParams [optional]: A String in the form of 'methodName:methodParameter;methodName1:methodParameter1' that allows invoking a method on the Reducer Object used as a combiner. The method must be public and take a String parameter. The default is null.
 * distributeReducePhase [optional]: Boolean value that determines if the Reduce phase of the MapReduceTask is distributed. The default is true.
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
 * mapperFqn [mandatory]: Fully qualified class name of the org.infinispan.distexec.mapreduce.Mapper implementation to execute.
@@ -248,28 +269,35 @@ Stage which executes a MapReduce Task against all keys in the cache.
 The stage start and kills some nodes concurrently (without waiting for each other).
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
 * kill [optional]: Set of slaves which should be killed in this stage. Default is empty.
+* killDelay [optional]: Delay before the slaves are killed. Default is 0.
 * mayFailOn [optional]: Set of slaves where the start may fail but this will not cause an error. Default is none.
-* reachable [optional]: Applicable only for cache wrappers with Partitionable feature. Set of slaves that should bereachable from the new node. Default is empty.
+* reachable [optional]: Applicable only for cache wrappers with Partitionable feature. Set of slaves that should bereachable from the new node. Default is all slaves.
 * role [optional]: Another way how to specify killed nodes is by role. Available roles are [COORDINATOR, BRIDGE]. By default this is not used.
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
 * start [optional]: Set of slaves which should be started in this stage. Default is empty.
+* startDelay [optional]: Delay before the slaves are started. Default is 0.
+* tearDown [optional]: If set to true, the nodes should be shutdown. Default is false = simulate node crash.
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
 
 ## Query
 Stage which executes a Query using Infinispan-query API against all keys in the cache.
+* bucketPolicy [optional]: Which buckets will the stressors use. Available is 'none' (no buckets = null),'thread' (each thread will use bucked_/threadId/) or 'all:/bucketName/' (all threads will use bucketName). Default is 'none'.
 * bulkSize [optional]: Number of keys inserted/retrieved within one operation. Applicable only when the cache wrappersupports bulk operations. Default is 1 (no bulk operations).
 * cacheSpecificKeyGenerator [optional]: Specifies whether the key generator is produced by a cache wrapper and therefore is product-specific. Default is false.
 * commitTransactions [optional]: Specifies whether the transactions should be committed (true) or rolled back (false). Default is true
 * duration [optional]: Benchmark duration. This takes precedence over numRequests. By default switched off.
+* entryLifespan [optional]: With fixedKeys=false, maximum lifespan of an entry. Default is 1 hour.
 * entrySize [optional]: Size of the value in bytes. Default is 1000.
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
+* expectLostKeys [optional]: Due to configuration (eviction, expiration), some keys may spuriously disappear. Do not issue a warning for this situation. Default is false.
 * fixedKeys [optional]: The keys can be fixed for the whole test run period or we the set can change over time. Default is true = fixed.
 * generateHistogramRange [optional]: Generate a range for histogram with operations statistics (for use in next stress tests). Default is false.
 * isWildcardQuery [mandatory]: Boolean variable which shows whether the keyword query should be done or wildcard.
 * keyGeneratorClass [optional]: Full class name of the key generator. Default is org.radargun.stressors.StringKeyGenerator.
 * keyGeneratorParam [optional]: Used to initialize the key generator. Null by default.
 * loadAllKeys [optional]: This option is valid only for sharedKeys=true. It forces local loading of all keys (not only numEntries/numNodes). Default is false.
+* numBytes [optional]: Applicable only with fixedKeys=false, makes sense for entrySize with multiple values. Replaces numEntries; requested number of bytes in values set by the stressor. By default not set.
 * numEntries [optional]: Number of key-value entries per each client thread which should be used. Default is 100.
 * numRequests [optional]: Total number of request to be made against this session: reads + writes. If duration is specified this value is ignored. Default is 50000.
 * numThreads [optional]: The number of threads that will work on this slave. Default is 10.
@@ -282,12 +310,15 @@ Stage which executes a Query using Infinispan-query API against all keys in the 
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
 * sharedKeys [optional]: By default each client thread operates on his private set of keys. Setting this to true introduces contention between the threads, the numThreads property says total amount of entries that are used by all threads. Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
+* statisticsPeriod [optional]: Period of single statistics result. By default periodic statistics are not used.
 * transactionSize [optional]: Number of requests in one transaction. Default is 1.
 * useAtomics [optional]: If true, putIfAbsent and replace operations are used. Default is false.
 * useHistogramStatistics [optional]: The test will produce operation statistics in histogram. Default is false.
 * useSimpleStatistics [optional]: The test will produce operation statistics as average values. Default is true.
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
 * useTransactions [optional]: Specifies if the requests should be explicitely wrapped in transactions. By defaultthe cachewrapper is queried whether it does support the transactions, if it does,transactions are used, otherwise these are not.
+* valueGeneratorClass [optional]: Full class name of the value generator. Default is org.radargun.stressors.ByteArrayValueGenerator if useAtomics=false and org.radargun.stressors.WrappedArrayValueGenerator otherwise.
+* valueGeneratorParam [optional]: Used to initialize the value generator. Null by default.
 * writePercentage [optional]: Ratio of writes = PUT requests (percentage). Default is 20%
 
 ## RandomData
@@ -390,11 +421,13 @@ Starts collection of statistics from background threads and cache size.
 
 ## StartBackgroundStressors
 Starts background stressor threads.
-* bucketId [optional]: Bucket where the entries should be inserted. Default is 
+* bucketId [optional]: Bucket where the entries should be inserted. Default is null (default).
+* deadSlaveTimeout [optional]: Period after which a slave is considered to be dead. Default is 90 s.
 * delayBetweenRequests [optional]: Time between consecutive requests of one stressor thread. Default is 0.
 * entrySize [optional]: Size of value used in the entry. Default is 1024 bytes.
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
 * gets [optional]: Ratio of GET requests. Default is 2.
+* ignoreDeadCheckers [optional]: When the log value is full, the stressor needs to wait until all checkers confirm that the records have been checked before discarding oldest records. With ignoreDeadCheckers=true the stressor does not wait for checkers on dead nodes. Default is false.
 * loadDataForDeadSlaves [optional]: List of slaves whose data should be loaded by other threads because these slaves are not alive. Default is empty.
 * loadDataOnSlaves [optional]: List of slaves where the data should be loaded (others immediately start executing requests). Default is all live slaves).
 * loadOnly [optional]: If set to true, the stressor does not execute any requests after loading the data. Default is false.
@@ -418,6 +451,7 @@ Starts background stressor threads.
 
 ## StartCluster
 Starts cache wrappers on specified slaves
+* clusterFormationTimeout [optional]: Time allowed the cluster to reach `expectNumSlaves` members. Default is 3 minutes.
 * delayAfterFirstSlaveStarts [optional]: Delay (staggering) after first slave's start is initiated. Default is 5s
 * delayBetweenStartingSlaves [optional]: Delay between initiating start of i-th and (i+1)-th slave. Default is 500 ms
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
@@ -464,17 +498,21 @@ Stop collecting JVM statistics on each slave node and return collected statistic
 
 ## StressTest
 Benchmark where several client threads access cache limited by time or number of requests.
+* bucketPolicy [optional]: Which buckets will the stressors use. Available is 'none' (no buckets = null),'thread' (each thread will use bucked_/threadId/) or 'all:/bucketName/' (all threads will use bucketName). Default is 'none'.
 * bulkSize [optional]: Number of keys inserted/retrieved within one operation. Applicable only when the cache wrappersupports bulk operations. Default is 1 (no bulk operations).
 * cacheSpecificKeyGenerator [optional]: Specifies whether the key generator is produced by a cache wrapper and therefore is product-specific. Default is false.
 * commitTransactions [optional]: Specifies whether the transactions should be committed (true) or rolled back (false). Default is true
 * duration [optional]: Benchmark duration. This takes precedence over numRequests. By default switched off.
+* entryLifespan [optional]: With fixedKeys=false, maximum lifespan of an entry. Default is 1 hour.
 * entrySize [optional]: Size of the value in bytes. Default is 1000.
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
+* expectLostKeys [optional]: Due to configuration (eviction, expiration), some keys may spuriously disappear. Do not issue a warning for this situation. Default is false.
 * fixedKeys [optional]: The keys can be fixed for the whole test run period or we the set can change over time. Default is true = fixed.
 * generateHistogramRange [optional]: Generate a range for histogram with operations statistics (for use in next stress tests). Default is false.
 * keyGeneratorClass [optional]: Full class name of the key generator. Default is org.radargun.stressors.StringKeyGenerator.
 * keyGeneratorParam [optional]: Used to initialize the key generator. Null by default.
 * loadAllKeys [optional]: This option is valid only for sharedKeys=true. It forces local loading of all keys (not only numEntries/numNodes). Default is false.
+* numBytes [optional]: Applicable only with fixedKeys=false, makes sense for entrySize with multiple values. Replaces numEntries; requested number of bytes in values set by the stressor. By default not set.
 * numEntries [optional]: Number of key-value entries per each client thread which should be used. Default is 100.
 * numRequests [optional]: Total number of request to be made against this session: reads + writes. If duration is specified this value is ignored. Default is 50000.
 * numThreads [optional]: The number of threads that will work on this slave. Default is 10.
@@ -486,27 +524,34 @@ Benchmark where several client threads access cache limited by time or number of
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
 * sharedKeys [optional]: By default each client thread operates on his private set of keys. Setting this to true introduces contention between the threads, the numThreads property says total amount of entries that are used by all threads. Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
+* statisticsPeriod [optional]: Period of single statistics result. By default periodic statistics are not used.
 * transactionSize [optional]: Number of requests in one transaction. Default is 1.
 * useAtomics [optional]: If true, putIfAbsent and replace operations are used. Default is false.
 * useHistogramStatistics [optional]: The test will produce operation statistics in histogram. Default is false.
 * useSimpleStatistics [optional]: The test will produce operation statistics as average values. Default is true.
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
 * useTransactions [optional]: Specifies if the requests should be explicitely wrapped in transactions. By defaultthe cachewrapper is queried whether it does support the transactions, if it does,transactions are used, otherwise these are not.
+* valueGeneratorClass [optional]: Full class name of the value generator. Default is org.radargun.stressors.ByteArrayValueGenerator if useAtomics=false and org.radargun.stressors.WrappedArrayValueGenerator otherwise.
+* valueGeneratorParam [optional]: Used to initialize the value generator. Null by default.
 * writePercentage [optional]: Ratio of writes = PUT requests (percentage). Default is 20%
 
 ## StressTestWarmup
 Warmup stage for stress test benchmarks.
+* bucketPolicy [optional]: Which buckets will the stressors use. Available is 'none' (no buckets = null),'thread' (each thread will use bucked_/threadId/) or 'all:/bucketName/' (all threads will use bucketName). Default is 'none'.
 * bulkSize [optional]: Number of keys inserted/retrieved within one operation. Applicable only when the cache wrappersupports bulk operations. Default is 1 (no bulk operations).
 * cacheSpecificKeyGenerator [optional]: Specifies whether the key generator is produced by a cache wrapper and therefore is product-specific. Default is false.
 * commitTransactions [optional]: Specifies whether the transactions should be committed (true) or rolled back (false). Default is true
 * duration [optional]: Benchmark duration. This takes precedence over numRequests. By default switched off.
+* entryLifespan [optional]: With fixedKeys=false, maximum lifespan of an entry. Default is 1 hour.
 * entrySize [optional]: Size of the value in bytes. Default is 1000.
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
+* expectLostKeys [optional]: Due to configuration (eviction, expiration), some keys may spuriously disappear. Do not issue a warning for this situation. Default is false.
 * fixedKeys [optional]: The keys can be fixed for the whole test run period or we the set can change over time. Default is true = fixed.
 * generateHistogramRange [optional]: Generate a range for histogram with operations statistics (for use in next stress tests). Default is false.
 * keyGeneratorClass [optional]: Full class name of the key generator. Default is org.radargun.stressors.StringKeyGenerator.
 * keyGeneratorParam [optional]: Used to initialize the key generator. Null by default.
 * loadAllKeys [optional]: This option is valid only for sharedKeys=true. It forces local loading of all keys (not only numEntries/numNodes). Default is false.
+* numBytes [optional]: Applicable only with fixedKeys=false, makes sense for entrySize with multiple values. Replaces numEntries; requested number of bytes in values set by the stressor. By default not set.
 * numEntries [optional]: Number of key-value entries per each client thread which should be used. Default is 100.
 * numRequests [optional]: Total number of request to be made against this session: reads + writes. If duration is specified this value is ignored. Default is 50000.
 * numThreads [optional]: The number of threads that will work on this slave. Default is 10.
@@ -518,12 +563,15 @@ Warmup stage for stress test benchmarks.
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
 * sharedKeys [optional]: By default each client thread operates on his private set of keys. Setting this to true introduces contention between the threads, the numThreads property says total amount of entries that are used by all threads. Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
+* statisticsPeriod [optional]: Period of single statistics result. By default periodic statistics are not used.
 * transactionSize [optional]: Number of requests in one transaction. Default is 1.
 * useAtomics [optional]: If true, putIfAbsent and replace operations are used. Default is false.
 * useHistogramStatistics [optional]: The test will produce operation statistics in histogram. Default is false.
 * useSimpleStatistics [optional]: The test will produce operation statistics as average values. Default is true.
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
 * useTransactions [optional]: Specifies if the requests should be explicitely wrapped in transactions. By defaultthe cachewrapper is queried whether it does support the transactions, if it does,transactions are used, otherwise these are not.
+* valueGeneratorClass [optional]: Full class name of the value generator. Default is org.radargun.stressors.ByteArrayValueGenerator if useAtomics=false and org.radargun.stressors.WrappedArrayValueGenerator otherwise.
+* valueGeneratorParam [optional]: Used to initialize the value generator. Null by default.
 * writePercentage [optional]: Ratio of writes = PUT requests (percentage). Default is 20%
 
 ## TpccBenchmark
@@ -565,17 +613,21 @@ Waits until some event occurs. Note that the initial rehash is not recorded in t
 
 ## WebSessionBenchmark
 Benchmark where several client threads access cache limited by time or number of requests.
+* bucketPolicy [optional]: Which buckets will the stressors use. Available is 'none' (no buckets = null),'thread' (each thread will use bucked_/threadId/) or 'all:/bucketName/' (all threads will use bucketName). Default is 'none'.
 * bulkSize [optional]: Number of keys inserted/retrieved within one operation. Applicable only when the cache wrappersupports bulk operations. Default is 1 (no bulk operations).
 * cacheSpecificKeyGenerator [optional]: Specifies whether the key generator is produced by a cache wrapper and therefore is product-specific. Default is false.
 * commitTransactions [optional]: Specifies whether the transactions should be committed (true) or rolled back (false). Default is true
 * duration [optional]: Benchmark duration. This takes precedence over numRequests. By default switched off.
+* entryLifespan [optional]: With fixedKeys=false, maximum lifespan of an entry. Default is 1 hour.
 * entrySize [optional]: Size of the value in bytes. Default is 1000.
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
+* expectLostKeys [optional]: Due to configuration (eviction, expiration), some keys may spuriously disappear. Do not issue a warning for this situation. Default is false.
 * fixedKeys [optional]: The keys can be fixed for the whole test run period or we the set can change over time. Default is true = fixed.
 * generateHistogramRange [optional]: Generate a range for histogram with operations statistics (for use in next stress tests). Default is false.
 * keyGeneratorClass [optional]: Full class name of the key generator. Default is org.radargun.stressors.StringKeyGenerator.
 * keyGeneratorParam [optional]: Used to initialize the key generator. Null by default.
 * loadAllKeys [optional]: This option is valid only for sharedKeys=true. It forces local loading of all keys (not only numEntries/numNodes). Default is false.
+* numBytes [optional]: Applicable only with fixedKeys=false, makes sense for entrySize with multiple values. Replaces numEntries; requested number of bytes in values set by the stressor. By default not set.
 * numEntries [optional]: Number of key-value entries per each client thread which should be used. Default is 100.
 * numRequests [optional]: Total number of request to be made against this session: reads + writes. If duration is specified this value is ignored. Default is 50000.
 * numThreads [optional]: The number of threads that will work on this slave. Default is 10.
@@ -587,27 +639,34 @@ Benchmark where several client threads access cache limited by time or number of
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
 * sharedKeys [optional]: By default each client thread operates on his private set of keys. Setting this to true introduces contention between the threads, the numThreads property says total amount of entries that are used by all threads. Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
+* statisticsPeriod [optional]: Period of single statistics result. By default periodic statistics are not used.
 * transactionSize [optional]: Number of requests in one transaction. Default is 1.
 * useAtomics [optional]: If true, putIfAbsent and replace operations are used. Default is false.
 * useHistogramStatistics [optional]: The test will produce operation statistics in histogram. Default is false.
 * useSimpleStatistics [optional]: The test will produce operation statistics as average values. Default is true.
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
 * useTransactions [optional]: Specifies if the requests should be explicitely wrapped in transactions. By defaultthe cachewrapper is queried whether it does support the transactions, if it does,transactions are used, otherwise these are not.
+* valueGeneratorClass [optional]: Full class name of the value generator. Default is org.radargun.stressors.ByteArrayValueGenerator if useAtomics=false and org.radargun.stressors.WrappedArrayValueGenerator otherwise.
+* valueGeneratorParam [optional]: Used to initialize the value generator. Null by default.
 * writePercentage [optional]: Ratio of writes = PUT requests (percentage). Default is 20%
 
 ## WebSessionWarmup
 Warmup stage for stress test benchmarks.
+* bucketPolicy [optional]: Which buckets will the stressors use. Available is 'none' (no buckets = null),'thread' (each thread will use bucked_/threadId/) or 'all:/bucketName/' (all threads will use bucketName). Default is 'none'.
 * bulkSize [optional]: Number of keys inserted/retrieved within one operation. Applicable only when the cache wrappersupports bulk operations. Default is 1 (no bulk operations).
 * cacheSpecificKeyGenerator [optional]: Specifies whether the key generator is produced by a cache wrapper and therefore is product-specific. Default is false.
 * commitTransactions [optional]: Specifies whether the transactions should be committed (true) or rolled back (false). Default is true
 * duration [optional]: Benchmark duration. This takes precedence over numRequests. By default switched off.
+* entryLifespan [optional]: With fixedKeys=false, maximum lifespan of an entry. Default is 1 hour.
 * entrySize [optional]: Size of the value in bytes. Default is 1000.
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
+* expectLostKeys [optional]: Due to configuration (eviction, expiration), some keys may spuriously disappear. Do not issue a warning for this situation. Default is false.
 * fixedKeys [optional]: The keys can be fixed for the whole test run period or we the set can change over time. Default is true = fixed.
 * generateHistogramRange [optional]: Generate a range for histogram with operations statistics (for use in next stress tests). Default is false.
 * keyGeneratorClass [optional]: Full class name of the key generator. Default is org.radargun.stressors.StringKeyGenerator.
 * keyGeneratorParam [optional]: Used to initialize the key generator. Null by default.
 * loadAllKeys [optional]: This option is valid only for sharedKeys=true. It forces local loading of all keys (not only numEntries/numNodes). Default is false.
+* numBytes [optional]: Applicable only with fixedKeys=false, makes sense for entrySize with multiple values. Replaces numEntries; requested number of bytes in values set by the stressor. By default not set.
 * numEntries [optional]: Number of key-value entries per each client thread which should be used. Default is 100.
 * numRequests [optional]: Total number of request to be made against this session: reads + writes. If duration is specified this value is ignored. Default is 50000.
 * numThreads [optional]: The number of threads that will work on this slave. Default is 10.
@@ -619,12 +678,15 @@ Warmup stage for stress test benchmarks.
 * runOnAllSlaves [optional]: If set to true the stage should be run on maxSlaves (applies to scaling benchmarks). Default is false.
 * sharedKeys [optional]: By default each client thread operates on his private set of keys. Setting this to true introduces contention between the threads, the numThreads property says total amount of entries that are used by all threads. Default is false.
 * slaves [optional]: Specifies on which slaves should this stage actively run. Default is stage-dependent (usually all or none).
+* statisticsPeriod [optional]: Period of single statistics result. By default periodic statistics are not used.
 * transactionSize [optional]: Number of requests in one transaction. Default is 1.
 * useAtomics [optional]: If true, putIfAbsent and replace operations are used. Default is false.
 * useHistogramStatistics [optional]: The test will produce operation statistics in histogram. Default is false.
 * useSimpleStatistics [optional]: The test will produce operation statistics as average values. Default is true.
 * useSmartClassLoading [optional]: Smart class loading loads libraries specific for the product. Default is true.
 * useTransactions [optional]: Specifies if the requests should be explicitely wrapped in transactions. By defaultthe cachewrapper is queried whether it does support the transactions, if it does,transactions are used, otherwise these are not.
+* valueGeneratorClass [optional]: Full class name of the value generator. Default is org.radargun.stressors.ByteArrayValueGenerator if useAtomics=false and org.radargun.stressors.WrappedArrayValueGenerator otherwise.
+* valueGeneratorParam [optional]: Used to initialize the value generator. Null by default.
 * writePercentage [optional]: Ratio of writes = PUT requests (percentage). Default is 20%
 
 ## WriteSkewCheck
