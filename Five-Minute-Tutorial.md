@@ -16,11 +16,11 @@ The installation will create ``distribution`` folder in ``target``. Configuratio
 Some notes about the configuration file:
 
 * the ``master`` element defines where the master process listens for connections from slaves. The master process is the one that coordinates multiple slaves for running a distributed benchmark.
-* the ``benchmark`` element configure what stages made out the benchmark. The master coordinates all the slaves, so that each stage starts on all slaves at the same time. The attributes ``initSize``, ``maxSize`` and ``increment`` defines the rage of slaves the benchmark will be run on.   
-* next element, ``products`` specify which product/configs are benchmarked. For each such (product,config) combo, the benchmark (described by ``benchmark`` element) is run.
-* last section configures what reports are generated. More on this later, after we run the benchmark.
+* the ``scenario`` element configure what stages made out the benchmark. The master coordinates all the slaves, so that each stage starts on all slaves at the same time.   
+* element ``configurations`` specify which product/configs are benchmarked. For each such (product,config) combo, the benchmark (described by ``scenario`` element) is run.
+* last section ``reports`` configures what reports are generated. More on this later, after we run the benchmark.
 
-## 3. start the master node
+## 3. Start the master node
 
     ./bin/master.sh 
     === Cache Benchmark Framework: master.sh ===
@@ -28,13 +28,17 @@ Some notes about the configuration file:
     on slaves.
     Master's PID is 37133 running on spark.local
 
+You can also specify which benchmark configuration file will be used by running ``./bin/master.sh -c /path/to/benchmark``. If ``-c`` option is not provided, default value is ``./conf/benchmark-dist.xml``. 
+
 Check that master is successfully started:
 
     ./bin/master.sh -status
     Master is running, pid is 37037.    
 
-## 4. start the slaves
-The number of slaves that need to be started is defined by ``maxSize`` attribute of ``benchmark`` element. In our example it is 4.
+See all available options by showing help with ``./bin/master.sh -h``.
+
+## 4. Start the slaves
+The number of slaves that need to be started is defined by settings in ``clusters`` element (or if ``local`` element is present than it is necessary to start only 1 slave). In our example it is 4.
 
     $ ./bin/slave.sh 
     === Radargun: slave.sh ===
@@ -47,7 +51,7 @@ The number of slaves that need to be started is defined by ``maxSize`` attribute
     ... done! Slave process started on host spark.local!
 
     $ ./bin/slave.sh 
-    === CRadargun: slave.sh ===
+    === Radargun: slave.sh ===
     This script is used to launch the local slave process.
     ... done! Slave process started on host spark.local!
 
@@ -56,7 +60,9 @@ The number of slaves that need to be started is defined by ``maxSize`` attribute
     This script is used to launch the local slave process.
     ... done! Slave process started on host spark.local!
 
-*Note* in this example we use ``slave.sh`` that starts a process on the same machine.  In real-world, you would most likely have multiple nodes running on multiple machines. For easily starting remote slave processes on remote machines, refer to ``benchmark.sh``: this knows how to ssh on remote nodes and run ``slave.sh`` there.
+*Note* in this example we use ``slave.sh`` that starts a process on the same machine.  In real-world, you would most likely have multiple nodes running on multiple machines. For easily starting remote slave processes on remote machines, refer to ``dist.sh``: this knows how to ssh on remote nodes and run ``slave.sh`` there.
+
+See all available options by showing help with ``./bin/slave.sh -h``.
 
 ## 5. Check on progress
 
@@ -71,13 +77,9 @@ When the benchmark is finished you should see something line this:
     2010-02-17 06:37:30,153 [Thread-1] INFO  [org.radargun.ShutDownHook] Master process is being shutdown
 
 ## 6. See reports
- All the reports are generated in the ``reports`` directory. We are interested in ``./reports/*.png`` files: they correspond to the reports defined in the xml configuration: 
+All the reports are generated in the ``results`` directory. Depending on the settings in ``reports`` element in configuration, it will contain directories with results in desired format, e.g. ``csv`` directory, ``html`` directory etc.
 
-    $ ls reports/*.png
-      reports/All_GET.png		reports/All_PUT.png		reports/Distributed_GET.png	
-      reports/Distributed_PUT.png reports/Replicated_GET.png	reports/Replicated_PUT.png 
-
-A pair of files has been generated for each ``report`` element defined within the xml configuration. Below is Replicated_PUT.png as it was generated on my machine for this run.
+For example, below is a graph as it was generated on my machine for this run.
 
 [[https://github.com/downloads/radargun/radargun/Replicated_PUT_for_5minsstartup.png]]
 
