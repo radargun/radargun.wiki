@@ -11,7 +11,7 @@ There are no downloadable binaries at this stage.  Build RadarGun by checking ou
     $ mvn clean install -DskipTests
 
 ## 2. Edit your configuration.
-This is in the ``conf/benchmark.xml`` config file for distributed benchmarks, or ``conf/local-benchmark.xml`` for non-distributed, single-node tests.  Please see these files for more details on how to configure RadarGun.
+The installation will create ``distribution`` folder in ``target``. Configurations reside in the ``conf/benchmark-dist.xml`` config file for distributed benchmarks, ``conf/benchmark-local.xml`` for non-distributed, single-node tests etc.  Please see these files for more details on how to configure RadarGun.
 
 Some notes about the configuration file:
 
