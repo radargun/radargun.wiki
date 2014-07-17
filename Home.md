@@ -1,11 +1,14 @@
 # RadarGun
 
-RadarGun is a framework that benchmarks various Java based caching/data grid products (open source and commercial) against each other. The goal is that end users configure the test framework based on their own cache usage needs so comparisons are extremely relevant. Even though it was primarily intended for benchmarking distributed caches/data grids, it can also be used for comparing local caches (e.g. [JSR107](http://www.jcp.org/en/jsr/detail?id=107)).
+Radargun 1.x was a tool for comparing the performance of different caching/data grid products (e.g. Infinispan, EHCache, Coherence). Since version 2.0 (not released yet) it has become a general distributed system testing tool, although the primary focus on implementation is still on clustered caches.
+
+The goal is that end users configure the test framework based on their own cache usage needs so comparisons are extremely relevant.
 
 Radargun has been successfully used for benchmarking performance under heavy load on clusters of 100+ nodes.
 
 ## Status
-We currently haven't made any formal releases.  At this point it is recommended that you get the source code from source control and build RadarGun yourself, using Maven.
+Currently there is single release, [Radargun 1.1.0](https://github.com/radargun/radargun/releases/download/RadarGun-1.1.0.Final/RadarGun-1.1.0.Final.zip). The 1.x branch is maintained for bugfixes but no new features will be added.
+Version 2.0 (under development) should support both embedded and client-server scenarios, provide generic way of specifying the functionality (called traits) and pluggable mechanisms for both reporting and external tests. The expected release date is Q4 2014.
 
 You might also want to try our [[Five Minute Tutorial]] for getting in touch with RadarGun.
 
@@ -23,7 +26,6 @@ All documentation for the project is maintained on this wiki.
 ### Users Documentation
 General:
 * [[Five Minute Tutorial]]
-* [Video](http://vimeo.com/album/1968418/video/44718099) presentation on RadarGun
 * [[Using The Scripts]]
 * [[Distributed Benchmarks]]
 * [[Stress Test]] - the most often used testing stage
@@ -35,6 +37,8 @@ General:
 Plugin-specific:
 * [[Coherence Plugin Setup]]
 
+Outdated stuff:
+* [Video](http://vimeo.com/album/1968418/video/44718099) presentation on RadarGun
 ### Developer Documentation
 * [[Design Documentation]]
 * [[Building Binaries]]
