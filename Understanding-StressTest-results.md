@@ -1,3 +1,7 @@
+### Note: this document is related to RadarGun 1.x
+RadarGun 2.0 brings new way of collecting and reporting the statistics. Description of these and migration guide is TODO.
+***
+
 In the CsvGenerationStage executed after StressTestStage RadarGun produces some CSV files with the results. Here we describe the meaning of the columns - some of them may not be present.
 
 Below are the general columns not related to any request type:
