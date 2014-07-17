@@ -13,6 +13,19 @@ Slaves are nodes which execute the benchmark, gather statistics and other info. 
 ## Local mode
 In clustered scenario, there are separate JVMs for each Master and Slave. If you need only single Slave, you can start both Master and Slave in the same JVM - this is called the local mode and is triggered using &lt;local /&gt; instead of &lt;clusters&gt;...&lt;/clusters&gt; in the configuration.
 
+# Stages
+This is the core concept of RadarGun since its first days. After all Slaves connect to the Master, Master starts the scenario: a sequence of steps called Stages. Master synchronizes execution of these so that in every moment each Slave executes the same stage, in parallel.
+
+There are two types of stages: MasterStage (executed only on Master), and DistStage (distributed to the slaves). 
+
+MasterStage has only two methods: init() and execute(), the meaning is obvious.
+
+In DistStage, after the stage is initialized by initOnMaster() or initOnSlave(), the slaves run executeOnSlave(). The return value is either DistStageAck - simple acknowledgement that stage ran successfully or failed - or any serializable object extending it, usually carrying payload such as test statistics. Master collects these from all slaves and then runs processAcksOnMaster() on the master node.
+
+The stages have Properties configurable from the benchmark configuration file. The Properties are evaluated on the target node (Master or Slave) and the value can differ on each node (this is useful for example if it contains some file-system path). RadarGun can automatically convert basic types such as primitives, or collections of primitives, you can define simple converters from strings or complex converters from XML (note: this is very new feature).
+
+The XSD schema for the configuration XML is generated in each build of RadarGun by scanning the properties on stages, therefore, the documentation can be always up to date with sources. Also a Wiki documentation generator is available for presentation here, in the Markdown syntax.
+
 # Plugins, Service and Traits
 RadarGun can benchmark many distributed systems (such as Infinispan or Oracle Coherence). Each such system needs an adaptor, these adaptors are built as maven modules in the plugins/ directory - for historical reasons, we call them simply Plugins. Therefore, Plugin is module used to adapt any distributed system used in RadarGun. We sometimes also use the term Plugin for the distributed system itself.
 
@@ -20,8 +33,24 @@ In order to interface the vendor-specific API with RadarGun, we need an adaptati
 
 RadarGun retrieves the Traits from a Service - this is a class (annotated with @Service) in the Plugin which binds the Trait implementation (as functionality) to the instance of the distributed system. The Service is created before each scenario and persist until the scenario ends. It can have several no-arg methods annotated with @ProvidesTrait - these are called after the service is created and the runtime objects returned are analyzed: this way RadarGun detects which Traits the Service provides.
 
-In plugin, there may be multiple Services (in order to spare resources). For example, plugin infinispan60 provides service with Infinispan in embedded mode, service with Infinispan HotRod client and service that can run standalone Infinispan Server. The plugin and service is selected in configuration using the &lt;setup plugin="..." service="..." /&gt;. The service name here is only symbolic; each plugin contains file conf/plugin.properties which binds these names to the implementing class:
+In plugin, there may be multiple Services (in order to spare resources). For example, plugin infinispan60 provides service with Infinispan in embedded mode, service with Infinispan HotRod client and service that can run standalone Infinispan Server. The plugin and service is selected in configuration using the &lt;setup plugin="my_plugin" service="my_service" /&gt;. The service name here is only symbolic; each plugin contains file conf/plugin.properties which binds these names to the implementing class:
 
-service.my_service_name=com.my.Service
+service.my_service=com.my.Service
 
-Note that each plugin is loaded in its own classloader, which has all JARs from plugins' lib/ directory and RadarGun main classloader as its parent. When some stage (see below) has a property that accepts class name, the class is usually loaded from this classloader in order to allow plugin-specific classes to be used.
+Note that each plugin is loaded in its own classloader, which has all JARs from plugins' lib/ directory and RadarGun main classloader as its parent. When some stage has a property that accepts class name, the class is usually loaded from this classloader in order to allow plugin-specific classes to be used.
+
+# Statistics and Reporters
+The statistics of tests executed and events detected throughout the benchmark are stored on Master node in-memory until all configurations (cluster sizes x configurations) are executed. Then these are passed to each of the configured reporters in order to create the desired output.
+
+Those methods on Traits that should be benchmarked are called Operations. Trait provides a constant Operation (uniquely identified with some name in form TraitName.MethodName) that is passed to the statistics to identify this operation. In some scenarios, we need to denote a special version of this operation (to be distinguished in the statistics) - you can use derive() method on the operation to create a suffixed version of this operation.
+
+The Statistics (collection of OperationStats) are write-only. When you want to read the data, you have to select a Representation that this statistics can convert its inner state to. Example of this Representation can be DefaultOutcome (simple struct containing number of requests, errors, mean and maximum time) or Histogram. Naturally, not all statistics types are compatible with all representations.
+
+The reporters are pluggable and implemented in a similar fashion as the plugins: each reporter module contains file plugin.properties with the reporter classes it provides. Currently implemented reporters can create HTML report or CSV files convenient for further processing, but storing the results in a database is one of expected contributions to the reporter system.
+
+# Extensions
+RadarGun is extensible in plugins, reporters and also in stages. If you don't want to include your stages in the core JAR, you can put your module into the extensions/ directory. Try
+
+mvn clean install -Pexample-extension
+
+You can also build your JAR separately and copy it into the lib/ directory afterwards - all JARs in this directory are scanned for the stages, although the XSD will not reflect it.
