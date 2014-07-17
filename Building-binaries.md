@@ -2,7 +2,7 @@
 
 Following tools are required to build RadarGun from sources
 * git >= 1.6.5, needed for obtaining the source code.  Alternatively, a ZIPped archive of the sources can be [used instead](https://github.com/radargun/radargun/zipball/master).
-* A [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/index.html).  We recommend version 1.6 or above.
+* A [Java Development Kit](http://www.oracle.com/technetwork/java/javase/downloads/index.html) version 1.7 or above is required.
 * [Apache Maven](http://maven.apache.org) >= 3.0, needed for downloading dependencies and building the source code
 
 ## Download source code
@@ -23,7 +23,7 @@ or
 
 This operation might take a few minutes, as it will download the dependencies needed by the various plugins (e.g., it will download Infinispan and its dependencies, EHCache and its dependencies, etc). Once the install is complete, you will find the distribution in `./target/distribution/RadarGun-<version>.zip`. Unzip this on the servers you wish to run RadarGun.
 
-## Distributions's content
+## Distributions's content (for RadarGun 1.x)
 
 The distribution has the following structure:
 ```
