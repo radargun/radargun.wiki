@@ -1,5 +1,6 @@
 ## 0. What is RadarGun?
 Radargun 1.x was a tool for comparing the performance of different clustering products (e.g. Infinispan, EHCache, Coherence). Since version 2.0 (not released yet) it has become a general distributed system testing tool, although the primary focus on implementation is still on clustered caches.
+
 RadarGun is based on the master-slave pattern and the concept of **stages**. The execution is controlled from the master node, which sequentially signalizes the slave nodes that a stage should be ran, all slaves run this stage in parallel and send results to the master to processes them. After that, another stage can be executed.
 
 ![Diagram](http://sourceforge.net/apps/trac/radargun/raw-attachment/wiki/FiveMinutesTutorial/benchmark_steps.png)
