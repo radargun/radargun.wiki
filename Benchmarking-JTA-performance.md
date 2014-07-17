@@ -1,3 +1,6 @@
+### Note: this document is related to RadarGun 1.x
+***
+
 # Context
 
 JTA Transactions are an important aspect of enterprise Java applications. Datagrid providers support transactions in various forms, even though there is a tendency to support standard JTA based transactions.
