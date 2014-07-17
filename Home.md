@@ -7,7 +7,7 @@ The goal is that end users configure the test framework based on their own cache
 Radargun has been successfully used for benchmarking performance under heavy load on clusters of 100+ nodes.
 
 ## Status
-Currently there is single release, [Radargun 1.1.0](https://github.com/radargun/radargun/releases/download/RadarGun-1.1.0.Final/RadarGun-1.1.0.Final.zip). The 1.x branch is maintained for bugfixes but no new features will be added.
+Currently there is a single release, [Radargun 1.1.0](https://github.com/radargun/radargun/releases/download/RadarGun-1.1.0.Final/RadarGun-1.1.0.Final.zip). The 1.x branch is maintained for bugfixes but no new features will be added.
 Version 2.0 (under development) should support both embedded and client-server scenarios, provide generic way of specifying the functionality (called traits) and pluggable mechanisms for both reporting and external tests. The expected release date is Q4 2014.
 
 You might also want to try our [[Five Minute Tutorial]] for getting in touch with RadarGun.
