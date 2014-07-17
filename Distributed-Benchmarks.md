@@ -1,4 +1,4 @@
-## Note: this document is related to RadarGun 1.x
+### Note: this document is related to RadarGun 1.x
 ***
 
 # Context
