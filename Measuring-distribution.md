@@ -1,3 +1,6 @@
+### Note: this document is related to RadarGun 1.x
+***
+
 # What is measuring distribution?
 
 RadarGun can measure the number of keys that map to each node in a cluster.  In an homogenous system an (ideally) equal distribution of keys across all nodes in a cluster is generally preferred - in order to avoid the overloaded nodes becoming bottlenecks.  RadarGun offers support for measuring the distribution of keys in two ways:
