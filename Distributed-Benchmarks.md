@@ -1,3 +1,6 @@
+## Note: this document is related to RadarGun 1.x
+***
+
 # Context
 
 One of the most important purposes of RadarGun is to support benchmarking of distributed caches/data grids.  Generally speaking, a benchmark on a distributed cache is performed as follows:
