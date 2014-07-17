@@ -1,3 +1,7 @@
+### Note: this document is related to RadarGun 1.x
+The reference is about to be updated for RadarGun 2.0
+***
+
 ## CheckBackgroundStressors
 Stage that checks the progress in background stressors and fails if something went wrong.
 * exitBenchmarkOnSlaveFailure [optional]: Should the benchmark fail if one of the slaves sends error acknowledgement? Default is false.
