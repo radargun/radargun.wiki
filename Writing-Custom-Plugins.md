@@ -1,3 +1,7 @@
+### Note: this document is related to RadarGun 1.x
+For RadarGun 2.0, the **CacheWrapper** was renamed to **Service** and the actual SPI was split into **Trait**s. See [Design documentation] for more information.
+***
+
 # Context
 
 RadarGun is meant to be a generic benchmarking mechanism in which both the benchmark (i.e. the data access pattern used) and the product that needs to be benchmarked are pluggable. This page describes the way in which new products (i.e. _plugins_, in RadarGun parlance) can be added to the framework.
