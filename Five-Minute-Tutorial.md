@@ -82,14 +82,6 @@ When the benchmark is finished you should see something line this:
 ## 6. See reports
 All the reports are generated in the ``results`` directory. Depending on the settings in ``reports`` element in configuration, it will contain directories with results in desired format, e.g. ``csv`` directory, ``html`` directory etc.
 
-For example, below is a graph as it was generated on my machine for this run.
-
-[[https://github.com/downloads/radargun/radargun/Replicated_PUT_for_5minsstartup.png]]
-
-The graphic contain a performance comparison between JBossCache and Infinispan, both configured for total replication. It shows performance PUT operation performance based on the number of nodes in the cluster.
-
-*Note* this benchmark was run on laptop and on a small data set. A real-world benchmark would distribute the nodes on several machines over a network. Such a benchmark will be added/can be found on the [infinispan blog](http://infinispan.blogspot.com/search/label/benchmarks).
-
 ## 7. Where do we go from here
 For more details on how to configure and run the benchmarks go to [[Distributed Benchmarks]] and [[Stress Test]].
 
