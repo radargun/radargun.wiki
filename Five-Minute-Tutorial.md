@@ -1,10 +1,12 @@
 ## 0. What is RadarGun?
-Radargun is a framework that allows you to compare the performance of different clustering products (e.g. Infinispan, EHCache, Coherence), in different scenarios (benchmarks). It is primarily intended to stress multiple nodes of a datagrid using a homogeneous data access pattern (in other words, the framework executes the same code to access data on every node at the same time). A sequence of steps (which RadarGun calls stages) are being executed at the same time on all the nodes of the datagrid. The diagram below depicts such a benchmark:
+Radargun 1.x was a tool for comparing the performance of different clustering products (e.g. Infinispan, EHCache, Coherence). Since version 2.0 (not released yet) it has become a general distributed system testing tool, although the primary focus on implementation is still on clustered caches.
+RadarGun is based on the master-slave pattern and the concept of **stages**. The execution is controlled from the master node, which sequentially signalizes the slave nodes that a stage should be ran, all slaves run this stage in parallel and send results to the master to processes them. After that, another stage can be executed.
 
 ![Diagram](http://sourceforge.net/apps/trac/radargun/raw-attachment/wiki/FiveMinutesTutorial/benchmark_steps.png)
 
 ## 1. Install
-There are no downloadable binaries at this stage.  Build RadarGun by checking out sources from git, or downloading the sources as a zip file from [here](https://github.com/radargun/radargun/zipball/master).  Then unzip and build, using:
+Radargun 1.1.0 has been released [here](https://github.com/radargun/radargun/releases/download/RadarGun-1.1.0.Final/RadarGun-1.1.0.Final.zip) - just unzip it.
+Radargun 2.0 is still under development, but you can check out sources from git and build, using:
 
     $ unzip radargun-*.zip
     $ cd radargun
