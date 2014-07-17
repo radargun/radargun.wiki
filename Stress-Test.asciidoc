@@ -1,3 +1,7 @@
+### Note: this document is related to RadarGun 1.x
+Conceptually, there are no major changes in RadarGun 2.0, but the configuration excerpts and names may have changed.
+***
+
 = Introduction
 
 This is a benchmark that simulates web session replication within a cluster of web container. On each node, several threads are started. These threads load some entries into the cache and execute requests on the keys.
