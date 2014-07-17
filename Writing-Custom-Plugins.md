@@ -1,5 +1,5 @@
 ### Note: this document is related to RadarGun 1.x
-For RadarGun 2.0, the **CacheWrapper** was renamed to **Service** and the actual SPI was split into **Trait**s. See [[Design Documentation]] for more information.
+For RadarGun 2.0, the **CacheWrapper** was renamed to **Service** and the actual SPI was split into **Traits**. See [[Design Documentation]] for more information.
 ***
 
 # Context
