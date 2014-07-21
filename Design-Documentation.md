@@ -54,3 +54,8 @@ RadarGun is extensible in plugins, reporters and also in stages. If you don't wa
 mvn clean install -Pexample-extension
 
 You can also build your JAR separately and copy it into the lib/ directory afterwards - all JARs in this directory are scanned for the stages, although the XSD will not reflect it.
+
+# Specific modules
+In directory specific/ you can find few modules that differ in the way that how these are built and used. These are classloaded in plugin's classloader, though they are not compiled against plugin-specific dependencies.
+One example is JPA module which has entities that are annotated with JPA annotations. During compilation, we use JPA specification dependency, but this is omitted in run time and plugin is expected to provide its own JPA dependencies. This allows us to reuse the entity classes for multiple plugins.
+Though the JpaValueGenerator
