@@ -1,6 +1,6 @@
 # Installing Coherence in your local Maven repository
 1. You need to compile from scratch in order to enable coherence support. Follow the steps from [[Building Binaries]] first.
-1. Go to [Coherence Download](http://www.oracle.com/technology/software/products/ias/htdocs/coherence.html) and download Coherence locally. You'll have to accept the OTN license agreement first.
+1. Go to [Coherence Download](http://www.oracle.com/technetwork/middleware/coherence/downloads/index.html) and download Coherence locally. You'll have to accept the OTN license agreement first.
 1. Before the download starts, you'll be asked for your oracle account. If you don't have one follow the `sign-up` link and create one.
 1. Unzip the archive and install Coherence in your local Maven repository:
 
