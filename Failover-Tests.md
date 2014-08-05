@@ -29,10 +29,26 @@ There's one more option 'ignoreDeadCheckers' that can be useful for elasticity t
 If property sharedKeys is set to false (this is the default), each stressor thread operates on its private set of keys. Basic operations (put, get, remove) are enough for that. However, when you set sharedKeys to true, all stressors update the same set concurrently. Here we need the conditional operations such as putIfAbsent, conditional replace and conditional remove. Also, the entry value (aka log value) has to keep stressorId along with each operationId.
 
 ## Private log logic
-This is the simplest mode: the stressor always first writes the value (either overwriting the primary key or backing up to complementary key) and then removes the other value.
+This is the simplest mode: the stressor retrieves primary value, and if it is null, it retrieves complementary key. Then it writes the new value (either overwriting the primary key or backing up to complementary entry) and then removes the other entry.
+
+The checker tries to retrieve primary value, and if it is null, retrieves the complementary one. There's a chance that the stressor managed to 'move' the value between those two gets, therefore, the checker tries the process above 100 times to make sure the value was really lost. When it manages to retrieve some value, it must contain the operationId (it doesn't matter whether this is the older or newer one).
 
 ## Shared log logic
+The stressor has to always retrieve both values (primary and complementary), and the new value is union of those two with the operationId appended. That's because we cannot update those two values atomically (without transactions), we have to deal with the fact that concurrent operations may fails.
+
+Later it tries to write the new value under appropriate key: however it has to use conditional operation to make sure that the entry was not overwritten after the old value was retrieved. If this conditional operation fails, we have to start from the beginning (just for this operation, naturally). The removal of the other entry is also conditional, but if this one fails, we don't repeat the operation - another thread has probably again moved the value.
+
+The checker has to cope with that: it tries to find the operationId for 100 times from either primary or complementary entry. When it is not successful after that many attempts, error is recorded.
 
 ## Transactions
+The basic difference is simple: we just execute begin() and commit() every few operations. If the commit fails, we have to start from the beginning of the transaction - we have to be able to rollback the stressor seed to this moment.
+
+However, there's one unexpected behaviour of Infinispan: reading two values (even within transaction) that are modified inside single transaction can retrieve one value before the transaction and second after that. Multiple writes are not atomic with respect to reads.
+
+That means, that we have to:
+- write the last stressor operation in separate transaction (after the transaction whose operations we are confirming is committed)
+- separate updates/inserts and removes to two transactions, execute updates first and removes only after that (otherwise, we could see the remove before insert, and the value would appear to be lost for a while)
+- we also have to make sure that when we separate the updates this way, we don't keep remove for both primary and complementary value in one transaction (that way we would remove the value instead of just moving it): only the last remove can win
 
 ## Clustered listeners
+Clustered listeners is quite a new feature, and support in RG was not thoroughly tested yet. However, the implementation is quite simple: we register clustered listener for every operation and then record those operations to the same record as regular confirmation from the checker thread. Then, check for this stressor cannot follow until the notification is receiver as well as the value through regular get.
