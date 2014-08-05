@@ -29,7 +29,7 @@ There's one more option 'ignoreDeadCheckers' that can be useful for elasticity t
 If property sharedKeys is set to false (this is the default), each stressor thread operates on its private set of keys. Basic operations (put, get, remove) are enough for that. However, when you set sharedKeys to true, all stressors update the same set concurrently. Here we need the conditional operations such as putIfAbsent, conditional replace and conditional remove. Also, the entry value (aka log value) has to keep stressorId along with each operationId.
 
 ## Private log logic
-
+This is the simplest mode: the stressor always first writes the value (either overwriting the primary key or backing up to complementary key) and then removes the other value.
 
 ## Shared log logic
 
