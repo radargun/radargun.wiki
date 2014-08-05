@@ -44,3 +44,4 @@ Outdated stuff:
 * [[Design Documentation]]
 * [[Building Binaries]]
 * [[Writing Custom Plugins]]
+* [[Failover Tests]]
