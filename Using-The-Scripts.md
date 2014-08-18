@@ -20,8 +20,11 @@ Designed to be run on the master node, in order to start the master. Default con
 ## local.sh
 Used for running local benchmarks. Default config used is ``conf/benchamrk-local.xml``
 
-## benchmark.sh
-Starts the master and then it starts all the slaves. For starting the master it relies on ```master.sh```, for slaves it relies on ``slave.sh``. In order to be able to start the slaves, it ssh on slaves's machine and runs ``slave.sh`` there. 
+## benchmark.sh (dist.sh)
+Starts the master and then it starts all the slaves. For starting the master it relies on ```master.sh```, for slaves it relies on ``slave.sh``. In order to be able to start the slaves, it ssh on slaves's machine and runs ``slave.sh`` there. Addresses of slaves can be specified in ``environment.sh``.
+
+## environment.sh
+Used by other scripts to set environment variables (JVM options, binding addresses of slaves , etc.).
 
 ## detect_slave_ips.sh
 
