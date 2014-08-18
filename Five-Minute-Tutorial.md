@@ -63,7 +63,23 @@ The number of slaves that need to be started is defined by settings in ``cluster
     This script is used to launch the local slave process.
     ... done! Slave process started on host spark.local!
 
-*Note* in this example we use ``slave.sh`` that starts a process on the same machine.  In real-world, you would most likely have multiple nodes running on multiple machines. For easily starting remote slave processes on remote machines, refer to ``dist.sh``: this knows how to ssh on remote nodes and run ``slave.sh`` there.
+*Note* in this example we use ``slave.sh`` that starts a process on the same machine.  In real-world, you would most likely have multiple nodes running on multiple machines. For easily starting remote slave processes on remote machines, refer to ``dist.sh``: this knows how to ssh on remote nodes and run ``slave.sh`` there. It can be configured via ``environment.sh``, where addresses of individual slaves need to be specified (SLAVE_ADDRESS). Optionally, addresses to which the slaves bind can be included (BIND_ADDRESS).
+
+    slave1_SLAVE_ADDRESS=127.0.0.1
+    slave1_BIND_ADDRESS=127.0.0.2
+    
+    slave2_SLAVE_ADDRESS=127.0.0.1
+    slave2_BIND_ADDRESS=127.0.0.3
+    
+    slave3_SLAVE_ADDRESS=127.0.0.1
+    slave3_BIND_ADDRESS=127.0.0.4
+    
+    slave4_SLAVE_ADDRESS=127.0.0.1
+    slave4_BIND_ADDRESS=127.0.0.5
+
+Running the master and slaves is then straightforward.
+
+    $ ./bin/dist.sh slave1 slave2 slave3 slave4
 
 See all available options by showing help with ``./bin/slave.sh -h``.
 
