@@ -45,3 +45,6 @@ Outdated stuff:
 * [[Building Binaries]]
 * [[Writing Custom Plugins]]
 * [[Failover Tests]]
+
+## Related projects
+Vojtěch Juránek has written a [[plugin for Jenkins CI|https://github.com/vjuranek/radargun-plugin]] to allow run RadarGun jobs automatically. This is a more convenient alternative to using dist.sh, master.sh and slave.sh scripts. In future, we'd like to incorporate SLURM node allocation for the jobs as well.
