@@ -54,6 +54,9 @@ That means, that we have to:
 Clustered listeners is quite a new feature, and support in RG was not thoroughly tested yet. However, the implementation is quite simple: we register clustered listener for every operation and then record those operations to the same record as regular confirmation from the checker thread. Then, check for this stressor cannot follow until the notification is receiver as well as the value through regular get.
 
 ## Component overview
+
+![Failover tests - Class diagram] (https://raw.githubusercontent.com/wiki/radargun/radargun/images/bg_class.png)
+
 - BackgroundOpsManager (BOM) - core component responsible for managing and orchestrating test run. BOM is is able to survive service restarts, as it is stored in slave state. Additionally, it is able to react to service restarts by automatically starting/stopping threads (by implementing ServiceListener).
 Its logic is delegated to separate classes:
 
