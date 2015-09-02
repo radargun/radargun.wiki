@@ -13,8 +13,6 @@ Version 3.0.0 (in development) will contain design improvements to extend our te
 
 [RadarGun 1.1.0](https://github.com/radargun/radargun/releases/download/RadarGun-1.1.0.Final/RadarGun-1.1.0.Final.zip). The 1.x branch is maintained for bugfixes but no new features will be added.
 
-You might also want to try our [[Five Minute Tutorial]] for getting in touch with RadarGun.
-
 ## Source Control
 
 We use GitHub for source control. You can get the source code [here](https://github.com/radargun/radargun).
@@ -24,7 +22,7 @@ We use GitHub for source control. You can get the source code [here](https://git
 Please use [GitHub's IssueTracker](https://github.com/radargun/radargun/issues).
 
 ## Documentation
-All documentation for the project is maintained on this wiki.
+All documentation for the project is maintained on this wiki. You might also want to try our [[Five Minute Tutorial]] for getting in touch with RadarGun.
 
 ### Users Documentation
 General:
