@@ -62,53 +62,56 @@ Master will open its sever socket at that address (host/port) and wait for conne
 
 This section contains definition of clusters, which specify number nodes that the benchmark will run on. In this example, the benchmark will initially run on 2 nodes (from - initial size), and then 3 nodes (to - final size). After each run, the cluster size is incremented with "inc", until the "to" is reached. If scaling is not required we omit ``scale`` element and use ``cluster`` element directly.  
 
-### Product configuration
+*Product configuration*
 	
 ```xml
-	<products>
-	      <infinispan4>
-	         <config name="repl-async.xml"/>
-	         <config name="repl-sync.xml"/>
-	         <config name="dist-sync.xml"/>
-	         <config name="dist-async.xml"/>
-	         <config name="dist-sync-l1.xml"/>
-	         <config name="dist-async-l1.xml"/>
-	      </infinispan4>
-	      <jbosscache3>
-	         <config name="mvcc/mvcc-repl-sync.xml"/>
-	         <config name="mvcc/mvcc-repl-async.xml"/>
-	      </jbosscache3>
-	</products>
+     <configurations>
+        <config name="Infinispan 5.2 - distributed">
+           <setup plugin="infinispan52">
+              <embedded xmlns="urn:radargun:plugins:infinispan52:2.2" file="dist-sync.xml"/>
+           </setup>
+        </config>
+        <config name="Infinispan 6.0 - distributed">
+           <setup plugin="infinispan60">
+              <embedded xmlns="urn:radargun:plugins:infinispan60:2.2" file="dist-sync.xml"/>
+           </setup>
+        </config>
+     </configurations>
 ```
 
 	
-In this section we configure what products we want to benchmark, and which configuration for this products we want to benchmark.
-In this example we benchmark two products: infinispan4 and jbosscache3. For each product we benchmark different configurations, each defined by an "config" element. The benchmark as defined in the previous section will be run against every (product, config) combo: infinispan4 configured with "repl-async.xml" file will be run on a cluster of 2, then 3, then 4 nodes. Once this is finished, RadarGun will run the next infinispan4 configuration (repl-sync.xml) on 2,3 the 4 nodes. After all infinispan4 configurations are done, jbosscache3's "mvcc/mvcc-repl-sync.xml" will be used on 2-4 nodes cluster, etc. There's no restriction on the number of configured products or configurations.
-In fact some cache wrappers may require additional wrapper-specific parameters, besides the configuration file. You can specify these as
-```xml
-<product name="infinispan52">
-    <config name="explicit" file="repl-udp-tx-pessimistic.xml">
-        <wrapper class="my.special.MyWrapper">
-            <property name="myProperty" value="foo" />
-        </wrapper>
-    </config>
-</product>
-```
-Alternatively, you may use the `<config name="..." wrapper="my.special.MyWrapper" myProperty="foo">` to inline this expression, but it the XML won't pass schema validation in this case.
+In this section we specify configurations we want to benchmark - our example uses two products: infinispan52 and infinispan60. The scenario will be run against every (config, cluster size) combo: infinispan52 configured with "dist-sync.xml" file will be run on a cluster of 2, then 3 nodes. Once this is finished, RadarGun will run the next infinispan60 configuration (dist-sync.xml) on 2 and 3 nodes. There's no restriction on the number of configured products or configurations.
 
-For some scenarios you may also want to pass different configuration to different slaves.
+For some scenarios you may also want to pass different configuration to different slaves. This can be achieved by configuring ``groups``.
 ```xml
-<product name="infinispan52">
-    <config name="three_sites">
-        <site name="LON" config="ispn-lon.xml" slaves="0,1,2" cache="lonCache"/>
-        <site name="NYC" config="ispn-nyc.xml" slaves="3,4,5" cache="nycCache"/>
-        <site name="SFO" config="ispn-sfo.xml" slaves="6,7" cache="sfoCache"/>
-    </config>
-</product>
+     <config name="Infinispan 5.2 - distributed">
+        <setup plugin="infinispan52" group="group-lon">
+           <embedded xmlns="urn:radargun:plugins:infinispan52:2.2" file="dist-sync-lon.xml"/>
+        </setup>
+        <setup plugin="infinispan52" group="group-nyc">
+           <embedded xmlns="urn:radargun:plugins:infinispan52:2.2" file="dist-sync-nyc.xml"/>
+        </setup>
+        <setup plugin="infinispan52" group="group-sfo">
+           <embedded xmlns="urn:radargun:plugins:infinispan52:2.2" file="dist-sync-sfo.xml"/>
+        </setup>
+     </config>
 ```
-However, the cache wrapper must understand this way of configuration.
+This requires groups to be explicitly specified in ``clusters`` definition
 
+```xml
+     <clusters>
+        <cluster>
+           <group name="group-lon" size="4"/>
+           <group name="group-nyc" size="4"/>
+           <group name="group-sfo" size="4"/>
+        </cluster>
+     </clusters>
+```
+
+Each stage (see the next section) can be restricted to run only on selected set of groups. For this purpose use ``groups`` attribute of any stage element.
 	
+# Scenario
+
 ```xml
      <scenario>
         <service-start />
@@ -148,42 +151,31 @@ However, the cache wrapper must understand this way of configuration.
 In this section we define sequence of stages:
 
 * The benchmark workflow is defined by the stages:
-  * DestroyWrapper: this will make sure that the cluster is shut down between runs, e.g. after the benchmark is run on 3 nodes, before starting the 4 nodes cluster make sure that the 3 nodes one is off.
-  * StartCluster: this will start the cluster on an appropriate number of nodes (initSize <= nr. nodes <= maxSize).
-  * ClusterValidation: verifies that the cluster is formed. Each nodes does a put in the cluster on a unique key, and makes sure that it sees the values added by all other nodes. If "partialReplication" is set to true, will not wait for all elements to replicate, but acknowledge cluster formation when at least a key is seen.
-  * StressTestWarmup: warmup is almost identical to the StressTest but statistics are not stored.
-  * [[StressTest|Stress Test]]: the actual benchmark. Follow the link for a closer description.
-  * CsvReportGeneration this will generate file _product_config_clusterSize_.csv with the result of the StressTest. After all benchmarks end, this file will be used for generating charts for each operation (put/get). See [Report generation](https://github.com/radargun/radargun/wiki/Distributed-Benchmarks#report-generation) section for the comparisons configuration.
+  * service-start: this will start the cluster on an appropriate number of nodes (from <= num. nodes <= to). Additionally it verifies that the cluster is formed.
+  * jvm-monitor-start: this starts monitoring of memory/cpu usage. For example, use this to examine effects of garbage collection on performance (provided there are unexpected spikes in report).
+  * load-data: loads specified number of entries into cache. Use nested cache-selector to define target cache (default cache is used instead), key-generator to define format of keys and value-generator to specify type of values inserted into cache.
+  * basic-operations-test: when name of this stage is set to ``warmup``, statistics are not stored. Applies to all types of tests (*-test). 
+  * [[basic-operations-test|Stress Test]]: the actual benchmark. Follow the link for a closer description. This stage performs randomly-selected operations against the cache (write/read/remove, ratio is configurable). Configure this stage to run for a specified period of time (``duration``), or define request count to be performed with ``num-requests`` parameter.
 * If you want to repeat a sequence of the stages, you can use the `Repeat` element. See [[Repeat]] description for details.
-* There are many other stages that you can use in your benchmark, and each has several configuration attributes. Here is a [[list of stages|Stages]] provided in the latest snapshot - however, this may be outdated. After you build RadarGun, a XML schema (XSD) is generated in *framework/src/main/resources/radargun-version.xml* with up-to-date list of stages and their attributes, including the documentation.
+* There are many other stages that you can use in your benchmark, and each has several configuration attributes. Here is a [[list of stages|Stages]] provided in the latest snapshot - however, this may be outdated. When you build RadarGun, XML schema files (XSD) are generated and placed in ``target/distribution/RadarGun.x.y.z/schema`` folder with up-to-date list of stages and their attributes, including the documentation.
 
 #Report generation
 	
 ```xml
-	<reports>
-	      <report name="sync-repl">
-	         <item product="infinispan4" config="repl-sync.xml"/>
-	         <item product="jbosscache3" config="mvcc/mvcc-repl-sync.xml"/>
-	      </report>
-	      <report name="async-repl">
-	         <item product="infinispan4" config="repl-async.xml"/>
-	         <item product="jbosscache3" config="mvcc/mvcc-repl-async.xml"/>
-	      </report>
-	      <report name="dist">
-	         <item product="infinispan4" config="dist-*"/>
-	      </report>
-	      <report name="all_included" includeAll="true"/>
-	 </reports>
+     <reports>
+        <reporter type="csv" />
+        <reporter type="html" />
+        <reporter type="serialized" />
+   </reports>
 ```
 
 
-In this last section report generation is configured. For each "report" element and graphical report will be generated that will only contain the specified items. The sample report presented in the Context section (at the top of the page) correspond to the first report configuration, named "sync-repl". This way of organizing reports, allows one to compare similar configuration of products, e.g.  
-it doesn't really makes sense to compare performance of sync replication for infinispan4 with the one of a async replication of jbosscache3. If you want all the items to be placed on the same report, use "includeAll" attribute - see "all-included" report.
+In this last section report generation is configured. Use ``csv`` reporter if you want to process the results outside of RadarGun. ``html`` reporter generates graphical output and includes JVM monitoring output, histograms, configuration properties and many more. It is a good practice to define ``serialized`` reporter in your ``reports`` section, as this enables you to rerun all the reporters without the need to run the benchmark again (e.g. if something goes wrong during reporting). Recently ``perfrepo`` reporter has been added, which enables you to store performance results into an external repository for further analysis. Please see README file located in ``reporter-perfrepo`` folder for configuration example.   
 
 # Running the benchmark
 The sequence in which RadarGun should be started is the following:
-- start the master. Once started, the master will block until all the slaves connected to it. The number of slaves expected to connect is equal to `maxSize` attribute, from the `benchmark` element
-- start `maxSize` (see below) slaves
+- start the master. Once started, the master will block until all the slaves connected to it. The number of slaves expected to connect is equal to `to` attribute, from the `scale` element, or `size` attribute of `cluster` element if you don't use scaling.
+- start `to/size` (see below) slaves
 - after all the slaves are started and connected to the master, the benchmark will start as described in the *Architecture* section
 - after the master is started and all the slaves are connected, it is not possible to add/remove/replace slaves
 - if one of the slave process fails unexpectedly, then master will shutdown itself and all slaves
