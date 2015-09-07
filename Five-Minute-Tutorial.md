@@ -64,7 +64,7 @@ The number of slaves that need to be started is defined by settings in ``cluster
     This script is used to launch the local slave process.
     ... done! Slave process started on host spark.local!
 
-*Note* in this example we use ``slave.sh`` that starts a process on the same machine.  In real-world, you would most likely have multiple nodes running on multiple machines. For easily starting remote slave processes on remote machines, refer to ``dist.sh``: this knows how to ssh on remote nodes and run ``slave.sh`` there. It can be configured via ``environment.sh``, where addresses of individual slaves need to be specified (SLAVE_ADDRESS). Optionally, addresses to which the slaves bind can be included (BIND_ADDRESS). Additionally RADARGUN_HOME environment variable which points to Radargun-x.y.z folder is required to be set on machines, where slaves are deployed. 
+*Note* in this example we use ``slave.sh`` that starts a process on the same machine.  In real-world, you would most likely have multiple nodes running on multiple machines. For easily starting remote slave processes on remote machines, refer to ``dist.sh``: this knows how to ssh on remote nodes and run ``slave.sh`` there. It can be configured via ``environment.sh``, where addresses of individual slaves need to be specified (SLAVE_ADDRESS). Optionally, addresses to which the slaves bind can be included (BIND_ADDRESS).
 
     slave1_SLAVE_ADDRESS=127.0.0.1
     slave1_BIND_ADDRESS=127.0.0.2
