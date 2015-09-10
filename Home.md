@@ -31,7 +31,7 @@ General:
 * [[Distributed Benchmarks]]
 * [[Stress Test]] - the most often used testing stage
 * [[Understanding StressTest results]]
-* [[Stages reference|Stages]]
+* [[List of stages|Stages]]
 * [[Measuring Distribution]] of entries across nodes
 * [[Benchmarking JTA Performance]]
 
