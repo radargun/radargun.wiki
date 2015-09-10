@@ -39,9 +39,7 @@ This operation might take a few minutes, as it will download the dependencies ne
    |-results (optional)
 ```
 
-The `bin` directory contains scripts for launching the master, the slaves and some other utility scripts.  This directory also contains scripts to run RadarGun in local mode.
-
-For details on how to run a distributed benchmark see [[Distributed Benchmarks]] and [[Using The Scripts]].
+The `bin` directory contains scripts for launching the master, the slaves and some other utility scripts.  This directory also contains scripts to run RadarGun in local mode. For details on how to run a distributed benchmark see [[Distributed Benchmarks]] and [[Using The Scripts]].
 
 The `conf` directory contains configuration files for running distributed benchmarks (`benchmark-dist.xml`), local benchmarks (`local-benchmark.xml`) and the log4j cofiguration file.
 
