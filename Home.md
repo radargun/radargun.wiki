@@ -30,16 +30,16 @@ General:
 * [[Using The Scripts]]
 * [[Distributed Benchmarks]]
 * [[Stress Test]] - the most often used testing stage
-* [[Understanding StressTest results]]
 * [[List of stages|Stages]]
-* [[Measuring Distribution]] of entries across nodes
-* [[Benchmarking JTA Performance]]
 
 Plugin-specific:
 * [[Coherence Plugin Setup]]
 
 Outdated stuff:
 * [Video](http://vimeo.com/album/1968418/video/44718099) presentation on RadarGun
+* [[Measuring Distribution]] of entries across nodes
+* [[Benchmarking JTA Performance]]
+* [[Understanding StressTest results]]
 
 ### Developer Documentation
 * [[Design Documentation]]
