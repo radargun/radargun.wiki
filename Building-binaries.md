@@ -39,14 +39,14 @@ This operation might take a few minutes, as it will download the dependencies ne
    |-results (optional)
 ```
 
-The `bin` directory contains scripts for launching the master, the slaves and some other utility scripts.  This directory also contains scripts to run RadarGun in local mode. For details on how to run a distributed benchmark see [[Distributed Benchmarks]] and [[Using The Scripts]].
+* The `bin` directory contains scripts for launching the master, the slaves and some other utility scripts.  This directory also contains scripts to run RadarGun in local mode. For details on how to run a distributed benchmark see [[Distributed Benchmarks]] and [[Using The Scripts]].
 
-The `conf` directory contains configuration files for running distributed benchmarks (`benchmark-dist.xml`), local benchmarks (`local-benchmark.xml`) and the log4j cofiguration file.
+* The `conf` directory contains configuration files for running distributed benchmarks (`benchmark-dist.xml`), local benchmarks (`local-benchmark.xml`) and the log4j cofiguration file.
 
-The `plugins` directory contains a directory for each (product,version) combo that can be benchmarked. `conf` folder contains configuration files used by the product, which can be referenced in benchmark configuration. `lib` folder contains all libraries and other resources needed to run selected product.
+* The `plugins` directory contains a directory for each (product,version) combo that can be benchmarked. `conf` folder contains configuration files used by the product, which can be referenced in benchmark configuration. `lib` folder contains all libraries and other resources needed to run selected product.
 
-The `reporters` directory includes reporters, which provide way to process and output statistics gathered during test runs.
+* The `reporters` directory includes reporters, which provide way to process and output statistics gathered during test runs.
 
-The `schema` directory includes XSD schema files which can be used to verify whether benchmark configuration is correct.
+* The `schema` directory includes XSD schema files which can be used to verify whether benchmark configuration is correct.
 
-By default the `results` directory is created once the test finishes and reporters generate results. Result location is configurable. 
+* By default the `results` directory is created once the test finishes and reporters generate results. Result location is configurable. 
