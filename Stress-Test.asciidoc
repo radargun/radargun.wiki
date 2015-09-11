@@ -1,7 +1,3 @@
-### Note: this document is related to RadarGun 1.x
-Conceptually, there are no major changes in RadarGun 2.0, but the configuration excerpts and names may have changed.
-***
-
 = Introduction
 
 This is a benchmark that simulates web session replication within a cluster of web container. On each node, several threads are started. These threads load some entries into the cache and execute requests on the keys.
@@ -14,14 +10,22 @@ Note that StressTest should be preceded by StressTestWarmup to heat up the cache
 This is the default configuration. Each of 10 stressor threads owns unique set of keys and randomly does requests to these keys. Therefore, no locking conflict can occur. As you have 10 threads, each owning 100 entries, the test uses 1000 entries per node. In a cluster of 4 nodes, the cache will contain 4000 entries.
 This test is executed for 5 minutes.
 -------------------
-<StressTest duration="5m" numThreads="10" numEntries="100"/>+
+<basic-operations-test test-name="stress-test" duration="5m" num-threads-per-node="10">
+    <key-selector>
+        <concurrent-keys total-entries="4000"/>
+    </key-selector>
+</basic-operations-test>
 -------------------
 
 == Conflicting keys
 If you want to test the performance if key conflicts occur, simply set +sharedKeys+ to +true+. Then all +numEntries+ will be accessed by all stressors in the cluster. The same number of entries but with conflicts will be used with this config:
 
 ---------------------
-<StressTest duration="5m" numThreads="10" numEntries="4000" sharedKeys="true"/>
+<basic-operations-test test-name="stress-test" duration="5m" num-threads-per-node="10">
+    <key-selector>
+        <colliding-keys num-entries="4000"/>
+    </key-selector>
+</basic-operations-test>
 ---------------------
 
 == Changing keys
