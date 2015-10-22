@@ -26,7 +26,12 @@ So, current stress tests don't report response times correctly. Do these provide
 
 In the past we also used tests with no request period whatsoever (this configuration option is preserved), just having fixed number of threads executing requests as fast as possible. This is a degenerated case of the above; we even don't attempt to set certain load on the servers, the response time defines the load through backpressure. So you can compare two services at certain _concurrency_, but not at given load. Another glitch is that you can execute different types of requests, with certain probabilities. If the same thread executes different requests, one slow type limits the number of executed requests of another type.
 
-When designing/configuring a benchmark, always ask yourselves: what do I want to measure? You can't measure just _performance_ that's not a _quantity_. Common things you'd like to see is:
+When designing/configuring a benchmark, always ask yourselves: what do I want to measure? You can't measure just _performance_ - that's not a _quantity_. Common things you'd like to see is:
 * response time (average and distribution) under certain load
 ** meeting certain threshold may be more important than the actual values; your SLA can tell e.g. 90% requests < 1ms, 99% < 100ms
-* maximum throughput: 
+* maximum throughput: in any test, you need to increase the load until the service can't handle that
+** not handling the load can either mean not meeting certain performance criteria (SLA), or just not getting the responses at all (usually you get an exceptional response such as timeout) - that means that you're not actually executing the desired load
+* compare different services/versions under the same load: backpressure must not affect the test itself, otherwise you are not comparing apples to apples
+* scale cluster size (or any resource that can be scaled)
+** keep the load constant or scale load along with the resources, and see how response times change
+* compare maximum throughput of different versions or with different number of responses: measure maximum throughput independently and compare the result values
