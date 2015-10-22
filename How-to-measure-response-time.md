@@ -35,3 +35,15 @@ When designing/configuring a benchmark, always ask yourselves: what do I want to
 * scale cluster size (or any resource that can be scaled)
 ** keep the load constant or scale load along with the resources, and see how response times change
 * compare maximum throughput of different versions or with different number of responses: measure maximum throughput independently and compare the result values
+
+## How to measure response time
+
+One user does not prevent another user from issuing a request, so we have to do the same. As the users keep coming, we would need unlimited number of threads - though, that's not really practical. [This PR](https://github.com/radargun/radargun/pull/236) tries to solve it.
+
+Each test requires at least two stages: _setup_ stage, in which we set the target throughput and start executing the requests and spawn threads, and _test_ stage when the test should be in _steady state_ - we execute the requests with requested frequency and do not spawn any additional threads. We measure and record response times only during the _test_, not in _setup_. These pairs of stages can be chained (for tests that seek the maximum throughput or just want to acquire data at different load levels).
+
+For each _conversation_ (sequence of requests), the setup stage specifies request period and number of invocations in this period. This is a base for the schedule (actually implemented in the `SchedulingSelector`); the threads are blocked in the selector until the schedule assigns them to execute a conversation. When the threads get its task assigned, it checks if there are another threads (configurable number, but at least 1) waiting for next conversation. If this condition is satisfied, it executes its conversation and waits for next one in the selector. If it is not satisfied, the behavior differs for `setup` and for `test`:
+
+During `setup`, the thread spawns another sibling, since no threads waiting for next conversation means that all threads are occupied and a scheduled conversation might be missed. Spawning a thread can take some time, but we don't care about missed operations during _setup_. The stage has configurable minimum duration and steady period: the setup is finished when there are no more threads created in last X seconds (defined by this steady period). There is also a cap on the number of threads that prevents RadarGun from running out of memory. This cap is reached when the requests stall too long and in this case the test fails.
+
+During `test`, we don't want to spawn any more threads. Attempt to create another thread means that we can't reach the desired throughput; the setup has not created enough threads as it has not experienced all the possible situations (it was too short). Therefore, the test fails and we need to reconfigure the benchmark.
