@@ -48,4 +48,6 @@ During _setup_, the thread spawns another sibling, since no threads waiting for 
 
 During _test_, we don't want to spawn any more threads. Attempt to create another thread means that we can't reach the desired throughput; the setup has not created enough threads as it has not experienced all the possible situations (it was too short). Therefore, the test fails and you need to reconfigure the benchmark.
 
+It can happen that the scheduled quantum of conversations is not retrieved from `SchedulingSelector` in target period, although there are threads waiting for next operations. This happens quite usually even if the CPU load on machine is low, in practice I have observed that about 2-3% of requests are not executed on time. We do not re-schedule those operations for later, just ignore them. In the report, you can then see that this lower number of requests - at this point it's up to the user to validate if the test is acceptable or not, in future we might issue more warnings/invalidate the test if we miss too many of them.
+
 At this point, old logic was mostly preserved and moved to `legacy` package, with stages having `legacy` in their names, too. We might consider keeping the old names and having them in separate legacy XML namespace.
