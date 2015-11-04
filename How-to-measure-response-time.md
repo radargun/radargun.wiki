@@ -53,3 +53,9 @@ It can happen that the scheduled quantum of conversations is not retrieved from 
 At this point, old logic was mostly preserved and moved to `legacy` package, with stages having `legacy` in their names, too. We might consider keeping the old names and having them in separate legacy XML namespace.
 
 For more information about the subject I highly recommend watching [Gil Tene's presentation about latency](https://www.youtube.com/watch?v=9MKY4KypBzg). It also gives hints for understanding the percentiles chart that RadarGun reports (when using histogram-based statistics). Note that in this presentation Gil mentions _service time_ and _response time_; in RadarGun we can measure only response time of the service implementation, if the request goes remotely, RadarGun can't know about that.
+
+## The concept mapped to the code
+
+As the test is spread over multiple stages, its state is preserved in `RunningTest`. This works as the thread-pool implementation;  it's the `RunningTest.ThreadPoolingSelector` checks the number of threads waiting for next conversation and possibly lets the `RunningTest` add a new thread.
+
+Conversations are mapped to `Conversation`. Stages do not define the `ConversationSelector` directly anymore, instead they use `SchedulingSelector.Builder` to define the frequency of conversations. When defining stress tests on new traits, inherit from `TestSetupStage`. `TestStage` needs to be overridden only in cases that you want to gather other information than just statistics (invocations' response times). When chaining multiple tests (changing the frequency of operations), set `&lt;test finish="false"&gt;` and then use `&lt;finish-test/&gt;` in the end.
