@@ -12,8 +12,8 @@ Artificial scenario of 2 different products (Product 1, Product 2) will be used 
 
 Configuration stress-test|requests|errors|mean|std.dev|net operation throughput
 -------------------------|--------|------|----|-------|------------------------|------------------------
-Product 1/Cluster[default=4]|6295856|0|530.13 us|668.76 us|104913 reqs/s
-Product 2/Cluster[default=4]|2839287|0|344.5 us|5.87 ms|46816 reqs/s
+Product 1 / Cluster[default=4]|6295856|0|530.13 us|668.76 us|104913 reqs/s
+Product 2 / Cluster[default=4]|2839287|0|344.5 us|5.87 ms|46816 reqs/s
 
 At first sight the results might look a bit confusing. How come Product 1 is able to achieve higher throughput than Product 2 (104913 reqs/s vs 46816 reqs/s), when the mean response time of Get requests is higher (530.13 us vs 344.5 us)? To understand this, we need to examine the results of Put operations at first.
 
@@ -25,8 +25,8 @@ At first sight the results might look a bit confusing. How come Product 1 is abl
 
 Configuration stress-test|requests|errors|mean|std.dev|net operation throughput
 -------------------------|--------|------|----|-------|------------------------|------------------------
-Product 1/Cluster[default=4]|1572984|0|906.56 us|913.04 us|26212 reqs/s
-Product 2/Cluster[default=4]|707001|0|5.4 ms|50.92 ms|11657 reqs/s
+Product 1 / Cluster[default=4]|1572984|0|906.56 us|913.04 us|26212 reqs/s
+Product 2 / Cluster[default=4]|707001|0|5.4 ms|50.92 ms|11657 reqs/s
 
 Product 1 was able to achieve higher throughput when performing Put operations (26212 reqs/s vs 11657 reqs/s). Put operations were also considerably slower than Gets for both products (Product 1 - Put: 906.56 us, Get: 530.13 us, Product 2 - Put: 5.4 ms, Get: 344.5 us). Important thing to notice here is that 4:1 Get:Put ratio is reflected in operation throughput (Product 1 - Put: 104913 reqs/s, Get: 26212 reqs/s, Product 2 - Put: 46816 reqs/s, Get: 11657 reqs/s). To proceed further, let's have a look at how the results are calculated.
 
