@@ -6,9 +6,8 @@ Artificial scenario of 2 different products (Product 1, Product 2) will be used 
 - Test duration - 60s
 
 **BasicOperations.Get**
-
-![BasicOperations.Get - Response time mean] (https://raw.githubusercontent.com/wiki/radargun/radargun/images/stress-test_BasicOperations.Get_mean_dev.png)
-![BasicOperations.Get - Throughput net] (https://raw.githubusercontent.com/wiki/radargun/radargun/images/stress-test_BasicOperations.Get_throughput_net.png)
+<img src="https://raw.githubusercontent.com/wiki/radargun/radargun/images/stress-test_BasicOperations.Get_mean_dev.png" alt="BasicOperations.Get - Response time mean" width="40%" height="40%"/>
+<img src="https://raw.githubusercontent.com/wiki/radargun/radargun/images/stress-test_BasicOperations.Get_throughput_net.png" alt="BasicOperations.Get - Throughput net" width="40%" height="40%"/>
 
 Configuration stress-test|requests|errors|mean|std.dev|net operation throughput
 -------------------------|--------|------|----|-------|------------------------|------------------------
@@ -19,8 +18,8 @@ At first sight the results might look a bit confusing. How come Product 1 is abl
 
 **BasicOperations.Put**
 
-![BasicOperations.Put - Response time mean] (https://raw.githubusercontent.com/wiki/radargun/radargun/images/stress-test_BasicOperations.Put_mean_dev.png)
-![BasicOperations.Put - Throughput net] (https://raw.githubusercontent.com/wiki/radargun/radargun/images/stress-test_BasicOperations.Put_throughput_net.png)
+<img src="https://raw.githubusercontent.com/wiki/radargun/radargun/images/stress-test_BasicOperations.Put_mean_dev.png" alt="BasicOperations.Put - Response time mean" width="40%" height="40%"/>
+<img src="https://raw.githubusercontent.com/wiki/radargun/radargun/images/stress-test_BasicOperations.Put_throughput_net.png" alt="BasicOperations.Put - Throughput net" width="40%" height="40%"/>
 
 Configuration stress-test|requests|errors|mean|std.dev|net operation throughput
 -------------------------|--------|------|----|-------|------------------------|------------------------
