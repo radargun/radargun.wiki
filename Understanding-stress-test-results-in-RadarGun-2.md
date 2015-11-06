@@ -6,8 +6,9 @@ Artificial scenario of 2 different products (Product 1, Product 2) will be used 
 - Test duration - 60s
 
 **BasicOperations.Get**
-<img src="https://raw.githubusercontent.com/wiki/radargun/radargun/images/stress-test_BasicOperations.Get_mean_dev.png" alt="BasicOperations.Get - Response time mean" width="40%" height="40%"/>
-<img src="https://raw.githubusercontent.com/wiki/radargun/radargun/images/stress-test_BasicOperations.Get_throughput_net.png" alt="BasicOperations.Get - Throughput net" width="40%" height="40%"/>
+<table><tr><td>
+<img src="https://raw.githubusercontent.com/wiki/radargun/radargun/images/stress-test_BasicOperations.Get_mean_dev.png" alt="BasicOperations.Get - Response time mean"/></td><td>
+<img src="https://raw.githubusercontent.com/wiki/radargun/radargun/images/stress-test_BasicOperations.Get_throughput_net.png" alt="BasicOperations.Get - Throughput net"/></td></tr></table>
 
 Configuration stress-test|requests|errors|mean|std.dev|net operation throughput
 -------------------------|--------|------|----|-------|------------------------|------------------------
@@ -18,8 +19,9 @@ At first sight the results might look a bit confusing. How come Product 1 is abl
 
 **BasicOperations.Put**
 
-<img src="https://raw.githubusercontent.com/wiki/radargun/radargun/images/stress-test_BasicOperations.Put_mean_dev.png" alt="BasicOperations.Put - Response time mean" width="40%" height="40%"/>
-<img src="https://raw.githubusercontent.com/wiki/radargun/radargun/images/stress-test_BasicOperations.Put_throughput_net.png" alt="BasicOperations.Put - Throughput net" width="40%" height="40%"/>
+<table><tr><td>
+<img src="https://raw.githubusercontent.com/wiki/radargun/radargun/images/stress-test_BasicOperations.Put_mean_dev.png" alt="BasicOperations.Put - Response time mean"/></td><td>
+<img src="https://raw.githubusercontent.com/wiki/radargun/radargun/images/stress-test_BasicOperations.Put_throughput_net.png" alt="BasicOperations.Put - Throughput net"/></td></tr></table>
 
 Configuration stress-test|requests|errors|mean|std.dev|net operation throughput
 -------------------------|--------|------|----|-------|------------------------|------------------------
