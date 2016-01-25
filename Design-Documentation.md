@@ -1,5 +1,5 @@
 # Introduction
-This document should describe the architecture of RadarGun 2.x. The architecture of previous versions won't be described.
+This document should describe the architecture of RadarGun 2.0+. The architecture of previous versions won't be described.
 
 # Master and Slaves
 RadarGun has two types of nodes:
@@ -11,7 +11,10 @@ There is always only one master. This loads the configuration, controls executio
 Slaves are nodes which execute the benchmark, gather statistics and other info. The slaves start a Service - this is the tested system (such as Infinispan, EHCache, Memcached client etc.). Naturally, there can be many slaves.
 
 ## Local mode
-In clustered scenario, there are separate JVMs for each Master and Slave. If you need only single Slave, you can start both Master and Slave in the same JVM - this is called the local mode and is triggered using &lt;local /&gt; instead of &lt;clusters&gt;...&lt;/clusters&gt; in the configuration.
+Local mode has been removed in RadarGun 3.0 which restarts slaves in order to isolate services, rather than using separate class loader.
+
+RadarGun 2.x:
+> In clustered scenario, there are separate JVMs for each Master and Slave. If you need only single Slave, you can start both Master and Slave in the same JVM - this is called the local mode and is triggered using &lt;local /&gt; instead of &lt;clusters&gt;...&lt;/clusters&gt; in the configuration.
 
 # Stages
 This is the core concept of RadarGun since its first days. After all Slaves connect to the Master, Master starts the scenario: a sequence of steps called Stages. Master synchronizes execution of these so that in every moment each Slave executes the same stage, in parallel.
@@ -61,5 +64,8 @@ mvn clean install -Pextension-example
 You can also build your JAR separately and copy it into the lib/ directory afterwards - all JARs in this directory are scanned for the stages, although the XSD will not reflect it.
 
 # Specific modules
-In directory specific/ you can find few modules that differ in the way that how these are built and used. These are classloaded in plugin's classloader, though they are not compiled against plugin-specific dependencies.
-One example is JPA module which has entities that are annotated with JPA annotations. During compilation, we use JPA specification dependency, but this is omitted in run time and plugin is expected to provide its own JPA dependencies. This allows us to reuse the entity classes for multiple plugins.
+This feature has been removed in RadarGun 3.0 as there's only single classpath (including both core libraries, stages and plugins). Specification-style dependencies use `provided` Maven dependency.
+
+RadarGun 2.x:
+> In directory specific/ you can find few modules that differ in the way that how these are built and used. These are classloaded in plugin's classloader, though they are not compiled against plugin-specific dependencies.
+> One example is JPA module which has entities that are annotated with JPA annotations. During compilation, we use JPA specification dependency, but this is omitted in run time and plugin is expected to provide its own JPA dependencies. This allows us to reuse the entity classes for multiple plugins.
