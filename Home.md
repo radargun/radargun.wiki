@@ -43,6 +43,7 @@ Outdated stuff:
 
 ### Developer Documentation
 * [[Design Documentation]]
+* [[Namespaces]]
 * [[Building Binaries]]
 * [[Writing Custom Plugins]]
 * [[Failover Tests]]
