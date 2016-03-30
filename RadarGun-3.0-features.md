@@ -14,7 +14,7 @@
  * + No thread/memory leaks
  * - Complicates debugging
 * Configuration
- * Can specify VM arguments (incl. helpers for memory, JFR, compilation control...)
+ * Can specify VM arguments (incl. helpers for memory, JFR, compilation control...) and env vars
  * Introduced namespaces (core/cache/query/jpa/legacy...)
 * Reporting
  * Percentiles + accumulated percentiles charts
