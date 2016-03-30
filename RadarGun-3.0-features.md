@@ -15,6 +15,13 @@
  * - Complicates debugging
 * Configuration
  * Can specify VM arguments (incl. helpers for memory, JFR, compilation control...)
+ * Introduced namespaces (core/cache/query/jpa/legacy...)
+* Reporting
+ * Percentiles + accumulated percentiles charts
+* Tests
+ * New stress-tests don't apply backpressure from the app
+ * Old stress-tests moved to legacy namespace
+
 ```xml
 <setup plugin="infinispan82">
    <vm-args unlock-diagnostic-vm-options="true">
@@ -33,14 +40,8 @@
    <embedded xmlns="urn:radargun:plugins:infinispan82:3.0" file="dist-sync.xml"/>
 </setup>
 ```
- * Introduced namespaces (core/cache/query/jpa/legacy...)
-* Reporting
- * Percentiles + accumulated percentiles charts
-![Percentiles chart example](https://raw.githubusercontent.com/wiki/radargun/radargun/images/percentiles_example.png)
-* Tests
- * New stress-tests don't apply backpressure from the app
- * Old stress-tests moved to legacy namespace
 
+![Percentiles chart example](https://raw.githubusercontent.com/wiki/radargun/radargun/images/percentiles_example.png)
 ## How did old stress-tests work
 * Set fixed number of threads
 * Issue requests as soon as the previous has ended
@@ -82,3 +83,5 @@
 * There are ~ 2 - 3% requests not executed
  * no test thread scheduled in given quantum?
  * pushing non-scheduled operations for later is not correct either
+
+ATM, we can't use new stress tests for Infinispan.
