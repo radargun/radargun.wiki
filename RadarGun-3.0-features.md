@@ -22,6 +22,8 @@
  * New stress-tests don't apply backpressure from the app
  * Old stress-tests moved to legacy namespace
 
+
+
 ## How did old stress-tests work
 * Set fixed number of threads
 * Issue requests as soon as the previous has ended
@@ -55,11 +57,11 @@
 
 ### In practice
 * Works quite well when request latency ~ jitter
-** Infinispan can execute thousands of reqs/s while pauses can be in seconds
-** For each ongoing request we need its own thread => we need too many threads
-** Infinispan must be able to handle ~unlimited concurrent requests => there should be a test for that
+ * Infinispan can execute thousands of reqs/s while pauses can be in seconds
+ * For each ongoing request we need its own thread => we need too many threads
+ * Infinispan must be able to handle ~unlimited concurrent requests => there should be a test for that
 * Async API would be more suitable for this
-** but not just push the load over to async pool
+ * but not just push the load over to async pool
 * There are ~ 2 - 3% requests not executed
-** no test thread scheduled in given quantum?
-** pushing non-scheduled operations for later is not correct either
+ * no test thread scheduled in given quantum?
+ * pushing non-scheduled operations for later is not correct either
