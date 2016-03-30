@@ -22,7 +22,7 @@
  * New stress-tests don't apply backpressure from the app
  * Old stress-tests moved to legacy namespace
 
-
+![Percentiles chart example](https://raw.githubusercontent.com/wiki/radargun/radargun/images/percentiles_example.png)
 
 ## How did old stress-tests work
 * Set fixed number of threads
