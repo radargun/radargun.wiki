@@ -15,14 +15,31 @@
  * - Complicates debugging
 * Configuration
  * Can specify VM arguments (incl. helpers for memory, JFR, compilation control...)
+```xml
+<setup plugin="infinispan82">
+   <vm-args unlock-diagnostic-vm-options="true">
+      <class-loading trace-class-loading="true"/>
+      <custom-arguments>
+         <custom arg="-Xfoo=bar"/>
+      </custom-arguments>
+      <flight-recorder enabled="true" filename="foo.jfr" settings="profile" />
+      <gc print-gc="true" print-gc-details="true" print-gc-timestamps="false"/>
+      <jit preserve-frame-pointer="true" print-compilation="true" freq-inline-size="450" />
+      <memory min="1G" max="4G" />
+      <properties>
+         <property name="foo" value="bar"/>
+      </properties>
+   </vm-args>
+   <embedded xmlns="urn:radargun:plugins:infinispan82:3.0" file="dist-sync.xml"/>
+</setup>
+```
  * Introduced namespaces (core/cache/query/jpa/legacy...)
 * Reporting
  * Percentiles + accumulated percentiles charts
+![Percentiles chart example](https://raw.githubusercontent.com/wiki/radargun/radargun/images/percentiles_example.png)
 * Tests
  * New stress-tests don't apply backpressure from the app
  * Old stress-tests moved to legacy namespace
-
-![Percentiles chart example](https://raw.githubusercontent.com/wiki/radargun/radargun/images/percentiles_example.png)
 
 ## How did old stress-tests work
 * Set fixed number of threads
