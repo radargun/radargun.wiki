@@ -21,6 +21,7 @@
 * Tests
  * New stress-tests don't apply backpressure from the app
  * Old stress-tests moved to legacy namespace
+ * many other tests (streams, continuous queries, listeners...)
 
 ```xml
 <setup plugin="infinispan82">
@@ -45,7 +46,7 @@
 ## How did old stress-tests work
 * Set fixed number of threads
 * Issue requests as soon as the previous has ended
-* Issue i-th request on time _(start_time + i * period)_
+* Issue i-th request if _current_time >= (start_time + i * period)_
 * Use one warmup stage and then reported stage
  * or more reported stages with increasing load
 * Check if we issued _(total_threads * (end_time - start_time) / period))_ requests
