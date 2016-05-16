@@ -18,6 +18,7 @@
  * Introduced namespaces (core/cache/query/jpa/legacy...)
 * Reporting
  * Percentiles + accumulated percentiles charts
+ * Latencies and throughput over time (improved periodic stats)
 * Tests
  * New stress-tests don't apply backpressure from the app
  * Old stress-tests moved to legacy namespace
